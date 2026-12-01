@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Portal Masuk — Edupath KampusLMS</title>
+    <title>Portal Login — KampusLMS</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -37,8 +37,8 @@
                 🎓
             </div>
             <div class="brand-text">
-                <h2>Edupath LMS</h2>
-                <p>Campus Academic Management System</p>
+                <h2>KampusLMS</h2>
+                <p>Sistem Manajemen Pembelajaran Kampus</p>
             </div>
         </div>
 
@@ -77,7 +77,7 @@
             <p class="description">
                 Sistem manajemen perkuliahan daring terpusat untuk seluruh civitas akademika.
                 Mempermudah mahasiswa, dosen, dan administrator dalam mengakses materi pembelajaran,
-                jadwal perkuliahan, pengumpulan tugas, dan evaluasi akademik secara transparan dan efisien.
+                jadwal perkuliahan, submission assignment, dan evaluasi grade secara transparan dan efisien.
             </p>
 
             <div class="features-grid">
@@ -88,7 +88,7 @@
                     </div>
                     <div class="feature-info">
                         <h4>Mahasiswa</h4>
-                        <p>Akses materi, kumpulkan tugas, dan pantau nilai mata kuliah.</p>
+                        <p>Akses materi, kirim submission assignment, dan pantau grade mata kuliah.</p>
                     </div>
                 </div>
 
@@ -98,7 +98,7 @@
                     </div>
                     <div class="feature-info">
                         <h4>Dosen</h4>
-                        <p>Unggah materi ajar, buat tugas, dan berikan penilaian berkas.</p>
+                        <p>Unggah materi ajar, buat assignment, dan berikan grade serta feedback.</p>
                     </div>
                 </div>
 
@@ -136,22 +136,24 @@
                             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                             <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                         </svg>
-                        <span>PORTAL MASUK TUNGGAL</span>
+                        <span>PORTAL LOGIN TUNGGAL</span>
                     </div>
 
                     @if(session('status'))
-                        <div style="background: #EBF9F1; color: #1B8A5A; border: 1.5px solid #C4EED0; padding: 12px 16px; border-radius: 12px; font-size: 13.5px; font-weight: 800; margin-bottom: 20px; text-align: center;">
-                            ✓ {{ session('status') }}
+                        <div style="background: #ECFDF5; color: #065F46; border-left: 4px solid #10B981; padding: 12px 16px; border-radius: 12px; font-size: 13.5px; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px;" role="status">
+                            <span>{{ session('status') }}</span>
+                            <button type="button" onclick="this.parentElement.remove()" style="background: none; border: none; color: #065F46; font-size: 18px; font-weight: 900; line-height: 1; cursor: pointer;" aria-label="Tutup pesan">&times;</button>
                         </div>
                     @endif
 
                     @if($errors->any())
-                        <div style="background: #FDECEC; color: #B42318; border: 1.5px solid #F8C9C4; padding: 12px 16px; border-radius: 12px; font-size: 13.5px; font-weight: 800; margin-bottom: 20px; text-align: center;">
-                            ⚠ {{ $errors->first() }}
+                        <div style="background: #FFF1F2; color: #9F1239; border-left: 4px solid #F43F5E; padding: 12px 16px; border-radius: 12px; font-size: 13.5px; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px;" role="alert">
+                            <span>{{ $errors->first() }}</span>
+                            <button type="button" onclick="this.parentElement.remove()" style="background: none; border: none; color: #9F1239; font-size: 18px; font-weight: 900; line-height: 1; cursor: pointer;" aria-label="Tutup pesan">&times;</button>
                         </div>
                     @endif
 
-                    <h2>Masuk ke Akun</h2>
+                    <h2>Login ke Akun</h2>
 
                     <p class="login-subtitle">
                         Silakan masukkan kredensial akun Anda untuk mengakses sistem pembelajaran kampus.
@@ -230,7 +232,7 @@
                             class="login-submit"
                             id="btnSubmitLogin"
                         >
-                            <span>Log In</span>
+                            <span>Login</span>
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                 <line x1="5" y1="12" x2="19" y2="12"></line>
                                 <polyline points="12 5 19 12 12 19"></polyline>
@@ -253,7 +255,7 @@
     ========================== -->
 
     <footer class="footer">
-        &copy; {{ date('Y') }} Edupath Kampus LMS &bull; Kelompok 02 Pemrograman Web
+        &copy; {{ date('Y') }} KampusLMS &bull; Kelompok 02 Pemrograman Web
     </footer>
 
 </body>

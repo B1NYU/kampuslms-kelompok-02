@@ -66,23 +66,23 @@
             </header>
 
             @if(session('success'))
-                <div class="text-xs sm:text-sm font-bold px-4 py-3 rounded-xl shadow-xs bg-emerald-50 text-emerald-700 border border-emerald-200/80 flex items-center gap-2">
-                    <span>✅</span>
+                <div class="text-xs sm:text-sm font-bold px-4 py-3 rounded-xl shadow-xs bg-emerald-50 text-emerald-800 border-l-4 border-emerald-500 flex items-center justify-between gap-3">
                     <span>{{ session('success') }}</span>
+                    <button type="button" onclick="this.parentElement.remove()" class="text-emerald-800 hover:text-emerald-950 text-lg font-black leading-none cursor-pointer" aria-label="Tutup pesan">&times;</button>
                 </div>
             @endif
 
             @if($errors->any() && !old('edit_id'))
-                <div class="text-xs sm:text-sm font-bold px-4 py-3 rounded-xl shadow-xs bg-rose-50 text-rose-700 border border-rose-200/80 flex flex-col gap-1">
-                    <div class="flex items-center gap-2">
-                        <span>❌</span>
+                <div class="text-xs sm:text-sm font-bold px-4 py-3 rounded-xl shadow-xs bg-rose-50 text-rose-800 border-l-4 border-rose-500 flex items-start justify-between gap-3">
+                    <div class="flex flex-col gap-1">
                         <span>Terdapat kesalahan pada formulir:</span>
+                        <ul class="list-disc pl-5 font-semibold text-xs text-rose-700 mt-0.5 space-y-0.5">
+                            @foreach ($errors->all() as $err)
+                                <li>{{ $err }}</li>
+                            @endforeach
+                        </ul>
                     </div>
-                    <ul class="list-disc pl-6 font-semibold text-xs text-rose-600 mt-1 space-y-0.5">
-                        @foreach ($errors->all() as $err)
-                            <li>{{ $err }}</li>
-                        @endforeach
-                    </ul>
+                    <button type="button" onclick="this.parentElement.remove()" class="text-rose-800 hover:text-rose-950 text-lg font-black leading-none cursor-pointer" aria-label="Tutup pesan">&times;</button>
                 </div>
             @endif
 
@@ -203,7 +203,7 @@
 
             <!-- Grid Kartu Materi -->
             <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5" id="materialsGrid">
-                @foreach ($materials as $m)
+                @forelse ($materials as $m)
                     @php
                         $courseCode = $m->course ? $m->course->code : 'UMUM';
                         $courseName = $m->course ? $m->course->name : 'Mata Kuliah Umum';
@@ -266,7 +266,7 @@
                                         <form action="{{ route('admin.materi.destroy', $m->id) }}" method="POST" onsubmit="return confirm('Hapus materi ini?')" class="inline-block m-0">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="p-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:text-rose-600 hover:border-rose-300 hover:bg-rose-50 transition-all cursor-pointer" title="Hapus Materi">
+                                            <button type="submit" class="p-1.5 rounded-lg border border-rose-200 bg-rose-50/70 text-rose-600 hover:text-white hover:border-rose-600 hover:bg-rose-600 transition-all cursor-pointer" title="Hapus Materi">
                                                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path></svg>
                                             </button>
                                         </form>
@@ -313,7 +313,21 @@
                             </div>
                         </div>
                     </div>
-                @endforeach
+                @empty
+                    <div class="col-span-full bg-white rounded-2xl border border-slate-200/80 py-10 px-4 text-center flex flex-col items-center justify-center" id="materiDbEmptyState">
+                        <svg class="w-10 h-10 text-slate-300 mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        </svg>
+                        <p class="text-sm font-extrabold text-slate-700">Belum ada materi perkuliahan.</p>
+                        <p class="text-xs text-slate-500 mt-1 max-w-sm">Klik 'Unggah Materi Baru' untuk mulai menambahkan dokumen atau tautan pembelajaran.</p>
+                        @can('create', [\App\Models\Material::class, null])
+                            <button type="button" class="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-600 hover:to-sky-700 transition-all cursor-pointer shadow-xs" onclick="document.getElementById('btnOpenUploadMaterialModal').click()">
+                                Unggah Materi Baru
+                            </button>
+                        @endcan
+                    </div>
+                @endforelse
 
                 {{-- Navigasi Pagination Laravel --}}
                 @if ($materials->hasPages())
@@ -322,14 +336,19 @@
                     </div>
                 @endif
 
-                <!-- Empty State -->
-                <div class="col-span-full bg-white rounded-2xl border border-slate-200/80 p-12 text-center" id="materiEmptyState" style="display: none;">
-                    <div class="text-4xl mb-3">📂</div>
-                    <div class="text-base font-black text-slate-800 mb-1">Tidak Ada Materi yang Cocok</div>
-                    <p class="text-xs font-semibold text-slate-500 max-w-sm mx-auto mb-4">Tidak ditemukan materi untuk filter atau kata kunci pencarian yang Anda pilih.</p>
-                    <button type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#039FFA] hover:bg-sky-600 transition-all cursor-pointer shadow-sm" onclick="resetFilters()">
-                        Reset Filter
-                    </button>
+                <!-- Filter Empty State -->
+                <div class="col-span-full bg-white rounded-2xl border border-slate-200/80 py-10 px-4 text-center" id="materiEmptyState" style="display: none;">
+                    <div class="flex flex-col items-center justify-center max-w-sm mx-auto">
+                        <svg class="w-10 h-10 text-slate-300 mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <p class="text-sm font-extrabold text-slate-700">Data tidak ditemukan untuk filter atau pencarian ini.</p>
+                        <p class="text-xs text-slate-500 mt-1">Coba ubah kata kunci pencarian atau pilih filter mata kuliah dan format lain.</p>
+                        <button type="button" class="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-all cursor-pointer" onclick="resetFilters()">
+                            Reset Filter
+                        </button>
+                    </div>
                 </div>
             </section>
 
@@ -417,7 +436,7 @@
                     </div>
 
                     <div id="fileUploadContainer">
-                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Unggah Berkas File (PDF / PPTX)</label>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Unggah Berkas File (PDF / PPTX / DOCX)</label>
                         <div class="relative border-2 border-dashed border-slate-200 hover:border-sky-400 bg-slate-50/60 rounded-2xl p-6 text-center transition-colors cursor-pointer" id="materialDropzone">
                             <svg class="w-8 h-8 text-sky-500 mx-auto mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>

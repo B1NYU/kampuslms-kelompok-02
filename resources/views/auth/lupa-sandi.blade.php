@@ -12,7 +12,10 @@
     </div>
 
     @if (session('status'))
-        <div class="auth-alert auth-alert-ok" role="status">✓ {{ session('status') }}</div>
+        <div class="auth-alert auth-alert-ok" role="status">
+            <span>{{ session('status') }}</span>
+            <button type="button" class="auth-alert-close" onclick="this.parentElement.remove()" aria-label="Tutup pesan">&times;</button>
+        </div>
     @endif
 
     <h2>Lupa Kata Sandi?</h2>
@@ -46,4 +49,6 @@
             <span>Kirim Tautan Reset</span>
         </button>
     </form>
+
+    <a href="{{ url('/') }}" class="auth-back">&larr; Kembali ke halaman Login</a>
 @endsection

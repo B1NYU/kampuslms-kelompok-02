@@ -13,8 +13,11 @@
 
     @if ($errors->has('email'))
         <div class="auth-alert auth-alert-err" role="alert">
-            ⚠ {{ $errors->first('email') }}
-            <div style="margin-top: 8px;"><a href="{{ route('password.request') }}" style="color: #B42318; text-decoration: underline;">Minta tautan baru</a></div>
+            <div>
+                {{ $errors->first('email') }}
+                <div style="margin-top: 8px;"><a href="{{ route('password.request') }}" style="color: #9F1239; text-decoration: underline;">Minta tautan baru</a></div>
+            </div>
+            <button type="button" class="auth-alert-close" onclick="this.parentElement.remove()" aria-label="Tutup pesan">&times;</button>
         </div>
     @endif
 
@@ -66,5 +69,5 @@
         <button type="submit" class="login-submit"><span>Simpan Kata Sandi Baru</span></button>
     </form>
 
-    <a href="{{ url('/') }}" class="auth-back">&larr; Kembali ke halaman login</a>
+    <a href="{{ url('/') }}" class="auth-back">&larr; Kembali ke halaman Login</a>
 @endsection

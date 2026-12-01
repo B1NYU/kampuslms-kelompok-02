@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Manajemen Tugas Perkuliahan — KampusLMS Admin</title>
+    <title>Manajemen Assignment — KampusLMS Admin</title>
 
     <!-- Google Fonts Nunito -->
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -59,7 +59,7 @@
             <!-- Topbar Header -->
             <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 pb-2 border-b border-slate-200/80">
                 <div>
-                    <h1 class="text-xl sm:text-2xl lg:text-3xl font-black text-slate-900 tracking-tight">Manajemen Tugas Perkuliahan</h1>
+                    <h1 class="text-xl sm:text-2xl lg:text-3xl font-black text-slate-900 tracking-tight">Manajemen Assignment</h1>
                 </div>
                 <div>
                     <button type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-600 hover:to-sky-700 shadow-md shadow-sky-500/20 hover:shadow-lg hover:shadow-sky-500/30 hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer" id="btnOpenAddModal">
@@ -67,28 +67,28 @@
                             <line x1="12" y1="5" x2="12" y2="19"></line>
                             <line x1="5" y1="12" x2="19" y2="12"></line>
                         </svg>
-                        <span>Buat Tugas Baru</span>
+                        <span>Buat Assignment Baru</span>
                     </button>
                 </div>
             </header>
 
             {{-- Flash Messages --}}
             @if (session('success'))
-                <div class="text-xs sm:text-sm font-bold px-4 py-3 rounded-xl shadow-xs bg-emerald-50 text-emerald-700 border border-emerald-200/80 flex items-center gap-2">
-                    <span>✅</span>
+                <div class="text-xs sm:text-sm font-bold px-4 py-3 rounded-xl shadow-xs bg-emerald-50 text-emerald-800 border-l-4 border-emerald-500 flex items-center justify-between gap-3">
                     <span>{{ session('success') }}</span>
+                    <button type="button" onclick="this.parentElement.remove()" class="text-emerald-800 hover:text-emerald-950 text-lg font-black leading-none cursor-pointer" aria-label="Tutup pesan">&times;</button>
                 </div>
             @endif
             @if (session('error'))
-                <div class="text-xs sm:text-sm font-bold px-4 py-3 rounded-xl shadow-xs bg-rose-50 text-rose-700 border border-rose-200/80 flex items-center gap-2">
-                    <span>⚠️</span>
+                <div class="text-xs sm:text-sm font-bold px-4 py-3 rounded-xl shadow-xs bg-rose-50 text-rose-800 border-l-4 border-rose-500 flex items-center justify-between gap-3">
                     <span>{{ session('error') }}</span>
+                    <button type="button" onclick="this.parentElement.remove()" class="text-rose-800 hover:text-rose-950 text-lg font-black leading-none cursor-pointer" aria-label="Tutup pesan">&times;</button>
                 </div>
             @endif
 
             <!-- Baris Statistik Metrik Cepat (4 Stat Asli) -->
             <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <!-- 1. Total Penugasan -->
+                <!-- 1. Total Assignment -->
                 <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-all flex items-center gap-4">
                     <div class="w-12 h-12 rounded-xl bg-sky-500/10 text-sky-500 flex items-center justify-center shrink-0">
                         <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -99,12 +99,12 @@
                         </svg>
                     </div>
                     <div class="flex flex-col">
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Penugasan</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Assignment</span>
                         <span class="text-2xl font-black text-slate-800" id="statTotalTugas">{{ $totalAssignments }}</span>
                     </div>
                 </div>
 
-                <!-- 2. Dipublikasikan -->
+                <!-- 2. Aktif -->
                 <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-all flex items-center gap-4">
                     <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0">
                         <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -112,12 +112,12 @@
                         </svg>
                     </div>
                     <div class="flex flex-col">
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Dipublikasikan</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Aktif</span>
                         <span class="text-2xl font-black text-slate-800" id="statPublishedTugas">{{ $totalPublished }}</span>
                     </div>
                 </div>
 
-                <!-- 3. Draf Tugas -->
+                <!-- 3. Draf -->
                 <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-all flex items-center gap-4">
                     <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center shrink-0">
                         <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -127,12 +127,12 @@
                         </svg>
                     </div>
                     <div class="flex flex-col">
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Draf Tugas</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Draf</span>
                         <span class="text-2xl font-black text-slate-800" id="statDraftTugas">{{ $totalDraft }}</span>
                     </div>
                 </div>
 
-                <!-- 4. Pengumpulan Masuk -->
+                <!-- 4. Submission Masuk -->
                 <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-all flex items-center gap-4">
                     <div class="w-12 h-12 rounded-xl bg-orange-500/10 text-orange-500 flex items-center justify-center shrink-0">
                         <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -140,7 +140,7 @@
                         </svg>
                     </div>
                     <div class="flex flex-col">
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Pengumpulan Masuk</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Submission Masuk</span>
                         <span class="text-2xl font-black text-slate-800" id="statTotalSubmissions">{{ $totalSubmissions }} <span class="text-sm font-bold text-slate-400">Berkas</span></span>
                     </div>
                 </div>
@@ -157,7 +157,7 @@
                         </svg>
                     </span>
                     <input type="text" id="inputSearchTugas"
-                           placeholder="Cari judul tugas, mata kuliah, atau instruksi..."
+                           placeholder="Cari judul assignment, mata kuliah, atau instruksi..."
                            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-xs sm:text-sm font-semibold text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 transition-all placeholder:text-slate-400">
                 </div>
 
@@ -187,13 +187,13 @@
                         <input type="hidden" id="selectFilterCourse" value="all">
                     </div>
 
-                    <!-- Dropdown Filter Status Tugas -->
+                    <!-- Dropdown Filter Status Assignment -->
                     <div class="relative">
                         <select id="selectFilterStatus"
                                 class="appearance-none pl-3.5 pr-8 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs sm:text-sm font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500/30 transition-all cursor-pointer">
                             <option value="all">Semua Status</option>
-                            <option value="published">🟢 Dipublikasikan</option>
-                            <option value="draft">⚪ Draf Tugas</option>
+                            <option value="published">Aktif</option>
+                            <option value="draft">Draf</option>
                         </select>
                         <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-slate-400">
                             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -202,7 +202,7 @@
                 </div>
             </section>
 
-            <!-- Grid Kartu Tugas -->
+            <!-- Grid Kartu Assignment -->
             <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="tugasCardsGrid">
                 @forelse ($assignments as $t)
                     @php
@@ -212,7 +212,7 @@
 
                         if (!$isPublished) {
                             $badgeClass = 'bg-slate-100 text-slate-600 border-slate-200';
-                            $badgeText = 'Draft';
+                            $badgeText = 'Draf';
                             $badgeIcon = '○';
                         } elseif ($isPast) {
                             $badgeClass = 'bg-slate-100 text-slate-600 border-slate-200';
@@ -224,7 +224,7 @@
                             $badgeIcon = '●';
                         } else {
                             $badgeClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
-                            $badgeText = 'Tugas Aktif';
+                            $badgeText = 'Aktif';
                             $badgeIcon = '●';
                         }
 
@@ -270,17 +270,17 @@
                                 </div>
                                 <div class="flex items-center gap-1.5">
                                     @can('update', $t)
-                                        <button type="button" class="btn-edit-tugas w-7 h-7 rounded-lg bg-sky-50 hover:bg-sky-500 text-sky-600 hover:text-white transition-all flex items-center justify-center cursor-pointer shadow-xs" title="Edit Tugas">
+                                        <button type="button" class="btn-edit-tugas w-7 h-7 rounded-lg bg-sky-50 hover:bg-sky-500 text-sky-600 hover:text-white transition-all flex items-center justify-center cursor-pointer shadow-xs" title="Edit Assignment">
                                             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
                                         </button>
                                     @endcan
                                     @can('delete', $t)
                                         <form action="{{ route('admin.tugas.destroy', $t) }}" method="POST"
-                                              onsubmit="return confirm('Hapus tugas &quot;{{ addslashes($t->title) }}&quot;? Tindakan ini tidak dapat dibatalkan.')"
+                                              onsubmit="return confirm('Hapus assignment &quot;{{ addslashes($t->title) }}&quot;? Tindakan ini tidak dapat dibatalkan.')"
                                               class="m-0 inline-flex">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="btn-delete-tugas w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-500 text-rose-600 hover:text-white transition-all flex items-center justify-center cursor-pointer shadow-xs" title="Hapus Tugas">
+                                            <button type="submit" class="btn-delete-tugas w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200/80 transition-all flex items-center justify-center cursor-pointer shadow-xs" title="Hapus Assignment">
                                                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path></svg>
                                             </button>
                                         </form>
@@ -303,7 +303,7 @@
                             <!-- Deskripsi Instruksi -->
                             <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed mb-3.5">{{ Str::limit($t->instructions, 140) }}</p>
 
-                            <!-- Kotak Batas Waktu Pengumpulan -->
+                            <!-- Kotak Deadline -->
                             <div class="bg-slate-50/80 rounded-xl p-3 border border-slate-200/60 flex items-center gap-3 mb-3.5">
                                 <div class="w-8 h-8 rounded-lg bg-sky-500/10 text-sky-600 flex items-center justify-center shrink-0">
                                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -312,15 +312,15 @@
                                     </svg>
                                 </div>
                                 <div class="flex flex-col">
-                                    <span class="text-[10.5px] font-bold uppercase tracking-wider text-slate-400">Batas Waktu{{ $t->allow_late ? ' (boleh terlambat)' : '' }}</span>
+                                    <span class="text-[10.5px] font-bold uppercase tracking-wider text-slate-400">Deadline{{ $t->allow_late ? ' (boleh terlambat)' : '' }}</span>
                                     <span class="text-xs font-extrabold text-slate-800">{{ $t->due_at->translatedFormat('d M Y, H:i') }} WITA</span>
                                 </div>
                             </div>
 
-                            <!-- Progress Pengumpulan -->
+                            <!-- Progres Submission -->
                             <div class="mb-2">
                                 <div class="flex justify-between items-center text-[11px] font-bold text-slate-500 mb-1.5">
-                                    <span>Progress Pengumpulan</span>
+                                    <span>Progres Submission</span>
                                     <span><strong class="text-slate-800">{{ $t->submissions_count }}</strong> / {{ $studentCount }} Mhs ({{ $pct }}%)</span>
                                 </div>
                                 <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
@@ -341,18 +341,23 @@
                             @can('view', $t)
                                 <a href="{{ route('assignments.show', $t) }}" class="btn-view-submissions inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-sky-600 bg-sky-50 hover:bg-sky-500 hover:text-white transition-all shadow-xs shrink-0">
                                     <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-                                    <span>Lihat Pengumpulan ({{ $t->submissions_count }}) &rarr;</span>
+                                    <span>Lihat Submission ({{ $t->submissions_count }}) &rarr;</span>
                                 </a>
                             @endcan
                         </div>
                     </div>
                 @empty
-                    <div class="col-span-full bg-white rounded-2xl border border-slate-200/80 p-8 sm:p-12 text-center shadow-xs flex flex-col items-center justify-center gap-3" id="tugasEmptyState">
-                        <div class="w-14 h-14 rounded-2xl bg-sky-500/10 text-sky-500 text-2xl flex items-center justify-center">📝</div>
-                        <h3 class="text-base font-extrabold text-slate-800">Belum Ada Tugas Perkuliahan</h3>
-                        <p class="text-xs sm:text-sm text-slate-500 max-w-md leading-relaxed">Belum ada penugasan yang dibuat pada sistem. Klik tombol di bawah untuk membuat tugas pertama.</p>
-                        <button type="button" class="mt-2 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-600 hover:to-sky-700 shadow-md shadow-sky-500/20 cursor-pointer transition-all" onclick="document.getElementById('btnOpenAddModal').click()">
-                            + Buat Tugas Pertama
+                    <div class="col-span-full bg-white rounded-2xl border border-slate-200/80 py-10 px-4 text-center shadow-xs flex flex-col items-center justify-center" id="tugasEmptyState">
+                        <svg class="w-10 h-10 text-slate-300 mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                        <p class="text-sm font-extrabold text-slate-700">Belum ada assignment.</p>
+                        <p class="text-xs text-slate-500 mt-1 max-w-sm">Klik 'Buat Assignment Baru' untuk mulai menambahkan penugasan pada mata kuliah.</p>
+                        <button type="button" class="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-xs text-white bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-600 hover:to-sky-700 shadow-xs cursor-pointer transition-all" onclick="document.getElementById('btnOpenAddModal').click()">
+                            Buat Assignment Baru
                         </button>
                     </div>
                 @endforelse
@@ -365,13 +370,18 @@
                 @endif
 
                 <!-- Filter Empty State (Hidden by default, shown by filter search) -->
-                <div class="col-span-full bg-white rounded-2xl border border-slate-200/80 p-8 sm:p-12 text-center shadow-xs flex flex-col items-center justify-center gap-3" id="tugasFilterEmptyState" style="display: none;">
-                    <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 text-2xl flex items-center justify-center">🔍</div>
-                    <h3 class="text-base font-extrabold text-slate-800">Tidak Ada Tugas yang Cocok</h3>
-                    <p class="text-xs sm:text-sm text-slate-500 max-w-md leading-relaxed">Tidak ditemukan penugasan kuliah untuk filter mata kuliah, status, atau kata kunci pencarian yang Anda pilih.</p>
-                    <button type="button" class="mt-2 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-slate-700 bg-slate-100 hover:bg-slate-200 cursor-pointer transition-all" onclick="resetFilters()">
-                        Reset Filter
-                    </button>
+                <div class="col-span-full bg-white rounded-2xl border border-slate-200/80 py-10 px-4 text-center shadow-xs" id="tugasFilterEmptyState" style="display: none;">
+                    <div class="flex flex-col items-center justify-center max-w-sm mx-auto">
+                        <svg class="w-10 h-10 text-slate-300 mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <p class="text-sm font-extrabold text-slate-700">Data tidak ditemukan untuk filter atau pencarian ini.</p>
+                        <p class="text-xs text-slate-500 mt-1">Coba ubah kata kunci pencarian atau pilih filter mata kuliah dan status lain.</p>
+                        <button type="button" class="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-xs text-slate-700 bg-slate-100 hover:bg-slate-200 cursor-pointer transition-all" onclick="resetFilters()">
+                            Reset Filter
+                        </button>
+                    </div>
                 </div>
             </section>
 
@@ -393,8 +403,8 @@
                         </svg>
                     </div>
                     <div>
-                        <h3 class="text-base font-extrabold text-slate-900" id="modalTitle">Buat Penugasan Baru</h3>
-                        <span class="text-xs text-slate-500 font-semibold" id="modalSubtitle">Kelola penugasan perkuliahan mahasiswa</span>
+                        <h3 class="text-base font-extrabold text-slate-900" id="modalTitle">Buat Assignment Baru</h3>
+                        <span class="text-xs text-slate-500 font-semibold" id="modalSubtitle">Kelola assignment perkuliahan mahasiswa</span>
                     </div>
                 </div>
                 <button type="button" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-600 flex items-center justify-center text-xl font-bold cursor-pointer transition-colors" id="btnCloseModal" aria-label="Tutup modal">&times;</button>
@@ -407,8 +417,8 @@
 
                 <div class="p-5 flex flex-col gap-4 max-h-[70vh] overflow-y-auto">
                     @if ($errors->any())
-                        <div class="bg-rose-50 border border-rose-200 text-rose-800 p-3 rounded-xl text-xs font-bold">
-                            Terdapat kesalahan pada input form:
+                        <div class="bg-rose-50 border-l-4 border-rose-500 text-rose-800 p-3 rounded-xl text-xs font-bold">
+                            Terdapat kesalahan pada isian formulir:
                             <ul class="mt-1 list-disc list-inside font-semibold text-rose-700">
                                 @foreach ($errors->all() as $err)
                                     <li>{{ $err }}</li>
@@ -444,11 +454,11 @@
                         </div>
                     </div>
 
-                    <!-- Judul Tugas -->
+                    <!-- Judul Assignment -->
                     <div>
-                        <label for="modalTugasTitle" class="block text-xs font-extrabold text-slate-700 mb-1.5">Judul Tugas <span class="text-rose-500">*</span></label>
+                        <label for="modalTugasTitle" class="block text-xs font-extrabold text-slate-700 mb-1.5">Judul Assignment <span class="text-rose-500">*</span></label>
                         <input type="text" id="modalTugasTitle" name="title"
-                               placeholder="Contoh: Tugas 02 - Pembuatan REST API Sanctum"
+                               placeholder="Contoh: Assignment 02 - Pembuatan REST API Sanctum"
                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-xs sm:text-sm font-semibold text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 transition-all placeholder:text-slate-400"
                                value="{{ old('title') }}" required>
                         @error('title') <span class="text-xs text-rose-500 font-bold mt-1 block">{{ $message }}</span> @enderror
@@ -458,22 +468,22 @@
                     <div>
                         <label for="modalTugasInstructions" class="block text-xs font-extrabold text-slate-700 mb-1.5">Instruksi / Petunjuk Pengerjaan <span class="text-rose-500">*</span></label>
                         <textarea id="modalTugasInstructions" name="instructions" rows="4"
-                                  placeholder="Jelaskan kebutuhan tugas, format berkas yang dikumpulkan, dan kriteria penilaian..."
+                                  placeholder="Jelaskan kebutuhan assignment, format berkas submission, dan kriteria grade..."
                                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-xs sm:text-sm font-semibold text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 transition-all placeholder:text-slate-400"
                                   required>{{ old('instructions') }}</textarea>
                         @error('instructions') <span class="text-xs text-rose-500 font-bold mt-1 block">{{ $message }}</span> @enderror
                     </div>
 
-                    <!-- Batas Tanggal & Batas Jam -->
+                    <!-- Tanggal & Jam Deadline -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label for="modalTugasDueDate" class="block text-xs font-extrabold text-slate-700 mb-1.5">Batas Tanggal (Deadline) <span class="text-rose-500">*</span></label>
+                            <label for="modalTugasDueDate" class="block text-xs font-extrabold text-slate-700 mb-1.5">Tanggal Deadline <span class="text-rose-500">*</span></label>
                             <input type="date" id="modalTugasDueDate" name="due_date"
                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-xs sm:text-sm font-semibold text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 transition-all cursor-pointer" required
                                    value="{{ old('due_date', now()->addWeek()->format('Y-m-d')) }}">
                         </div>
                         <div>
-                            <label for="modalTugasDueTime" class="block text-xs font-extrabold text-slate-700 mb-1.5">Batas Jam <span class="text-rose-500">*</span></label>
+                            <label for="modalTugasDueTime" class="block text-xs font-extrabold text-slate-700 mb-1.5">Jam Deadline (WITA) <span class="text-rose-500">*</span></label>
                             <input type="time" id="modalTugasDueTime" name="due_time"
                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-xs sm:text-sm font-semibold text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 transition-all cursor-pointer" required
                                    value="{{ old('due_time', '23:59') }}">
@@ -481,10 +491,10 @@
                     </div>
                     @error('due_at') <span class="text-xs text-rose-500 font-bold -mt-2 block">{{ $message }}</span> @enderror
 
-                    <!-- Nilai Maksimal & Status Publikasi -->
+                    <!-- Grade Maksimal & Status Publikasi -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label for="modalTugasMaxScore" class="block text-xs font-extrabold text-slate-700 mb-1.5">Nilai Maksimal <span class="text-rose-500">*</span></label>
+                            <label for="modalTugasMaxScore" class="block text-xs font-extrabold text-slate-700 mb-1.5">Grade Maksimal <span class="text-rose-500">*</span></label>
                             <input type="number" id="modalTugasMaxScore" name="max_score" min="1" max="100"
                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-xs sm:text-sm font-semibold text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 transition-all" required
                                    value="{{ old('max_score', 100) }}">
@@ -494,8 +504,8 @@
                             <label for="modalTugasStatus" class="block text-xs font-extrabold text-slate-700 mb-1.5">Status Publikasi <span class="text-rose-500">*</span></label>
                             <select id="modalTugasStatus" name="status"
                                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-xs sm:text-sm font-semibold text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 transition-all cursor-pointer" required>
-                                <option value="published" @selected(old('status', 'published') === 'published')>Terbit (terlihat mahasiswa)</option>
-                                <option value="draft" @selected(old('status') === 'draft')>Draft (belum terlihat mahasiswa)</option>
+                                <option value="published" @selected(old('status', 'published') === 'published')>Aktif (terlihat mahasiswa)</option>
+                                <option value="draft" @selected(old('status') === 'draft')>Draf (belum terlihat mahasiswa)</option>
                             </select>
                             @error('status') <span class="text-xs text-rose-500 font-bold mt-1 block">{{ $message }}</span> @enderror
                         </div>
@@ -507,7 +517,7 @@
                             <input type="checkbox" id="modalTugasAllowLate" name="allow_late" value="1"
                                    class="w-4 h-4 rounded text-sky-600 focus:ring-sky-500 border-slate-300 transition-all"
                                    @checked(old('allow_late', true))>
-                            <span>Izinkan pengumpulan terlambat (setelah deadline)</span>
+                            <span>Izinkan submission terlambat (setelah deadline)</span>
                         </label>
                     </div>
                 </div>
@@ -518,7 +528,7 @@
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                             <polyline points="20 6 9 17 4 12"></polyline>
                         </svg>
-                        <span id="btnSubmitText">Simpan Tugas</span>
+                        <span id="btnSubmitText">Simpan Assignment</span>
                     </button>
                 </div>
             </form>

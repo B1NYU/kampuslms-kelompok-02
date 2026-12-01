@@ -37,9 +37,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function applyEnrollFilters() {
         const q = (document.getElementById('searchEnrollInput')?.value || '').toLowerCase().trim();
+        const dataRows = document.querySelectorAll('#enrollTableBody tr[data-mk]');
         let visible = 0;
 
-        document.querySelectorAll('#enrollTableBody tr[data-mk]').forEach(row => {
+        dataRows.forEach(row => {
             const matchMk = (currentMkFilter === 'all' || row.dataset.mk === currentMkFilter);
             const matchSearch = !q || row.textContent.toLowerCase().includes(q);
             const show = matchMk && matchSearch;
@@ -50,6 +51,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const countEl = document.getElementById('enrollCount');
         if (countEl) countEl.textContent = visible;
+
+        const searchEmptyRow = document.getElementById('enrollSearchEmptyRow');
+        if (searchEmptyRow) {
+            searchEmptyRow.style.display = (dataRows.length > 0 && visible === 0) ? '' : 'none';
+        }
     }
 
     document.querySelectorAll('.btn-filter-mk').forEach(btn => {
@@ -62,6 +68,14 @@ document.addEventListener('DOMContentLoaded', function () {
     const searchInput = document.getElementById('searchEnrollInput');
     if (searchInput) {
         searchInput.addEventListener('input', applyEnrollFilters);
+    }
+
+    const btnResetEnrollSearch = document.getElementById('btnResetEnrollSearch');
+    if (btnResetEnrollSearch) {
+        btnResetEnrollSearch.addEventListener('click', function () {
+            if (searchInput) searchInput.value = '';
+            applyEnrollFilters();
+        });
     }
 
     // Terapkan filter awal saat halaman dimuat

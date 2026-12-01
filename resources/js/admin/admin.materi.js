@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         const emptyState = document.getElementById('materiEmptyState');
         if (emptyState) {
-            emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+            emptyState.style.display = (cards.length > 0 && visibleCount === 0) ? 'block' : 'none';
         }
     }
 
@@ -172,23 +172,23 @@ document.addEventListener('DOMContentLoaded', function() {
             }
 
             const ext = file.name.split('.').pop().toLowerCase();
-            if (!['pdf', 'ppt', 'pptx'].includes(ext)) {
+            if (!['pdf', 'ppt', 'pptx', 'docx'].includes(ext)) {
                 materialFileInput.value = '';
                 if (dropzoneText) dropzoneText.textContent = defaultDropzoneText;
-                showFileStatus(false, '✕ Format tidak didukung. Pilih berkas PDF, PPT, atau PPTX.');
+                showFileStatus(false, 'Format tidak didukung. Pilih berkas PDF, PPT, PPTX, atau DOCX.');
                 return;
             }
 
-            if (file.size > 50 * 1024 * 1024) {
+            if (file.size > 20 * 1024 * 1024) {
                 materialFileInput.value = '';
                 if (dropzoneText) dropzoneText.textContent = defaultDropzoneText;
-                showFileStatus(false, '✕ Ukuran berkas maksimal 50 MB.');
+                showFileStatus(false, 'Ukuran berkas maksimal 20 MB.');
                 return;
             }
 
             const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
             if (dropzoneText) dropzoneText.textContent = file.name;
-            showFileStatus(true, `✓ Berkas dipilih: ${file.name} (${sizeMb} MB)`);
+            showFileStatus(true, `Berkas dipilih: ${file.name} (${sizeMb} MB).`);
         });
     }
 

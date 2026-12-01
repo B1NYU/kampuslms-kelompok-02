@@ -73,11 +73,28 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function showPageAlert(message, type = 'success') {
         if (!pageAlertBox) return;
-        pageAlertBox.style.display = 'block';
-        pageAlertBox.style.background = type === 'error' ? '#FEE2E2' : '#DCFCE7';
-        pageAlertBox.style.color = type === 'error' ? '#B91C1C' : '#166534';
-        pageAlertBox.style.border = type === 'error' ? '1px solid #FECACA' : '1px solid #A7F3D0';
-        pageAlertBox.textContent = (type === 'error' ? '⚠️ ' : '✅ ') + message;
+        const isErr = type === 'error';
+        pageAlertBox.className = `text-xs sm:text-sm font-bold px-4 py-3 rounded-xl shadow-xs border-l-4 flex items-center justify-between gap-3 transition-all ${
+            isErr
+                ? 'bg-rose-50 text-rose-800 border-rose-500'
+                : 'bg-emerald-50 text-emerald-800 border-emerald-500'
+        }`;
+        pageAlertBox.style.display = 'flex';
+        pageAlertBox.innerHTML = '';
+
+        const msgSpan = document.createElement('span');
+        msgSpan.textContent = message;
+
+        const closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = isErr
+            ? 'text-rose-800 hover:text-rose-950 text-lg font-black leading-none cursor-pointer'
+            : 'text-emerald-800 hover:text-emerald-950 text-lg font-black leading-none cursor-pointer';
+        closeBtn.innerHTML = '&times;';
+        closeBtn.addEventListener('click', () => { pageAlertBox.style.display = 'none'; });
+
+        pageAlertBox.appendChild(msgSpan);
+        pageAlertBox.appendChild(closeBtn);
         setTimeout(() => { pageAlertBox.style.display = 'none'; }, 4000);
     }
 
@@ -131,7 +148,7 @@ document.addEventListener('DOMContentLoaded', function () {
                             <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
                         </svg>
                     </button>
-                    <button type="button" class="btn-delete-user p-2 rounded-xl border border-slate-200/80 bg-white text-slate-600 hover:text-rose-600 hover:border-rose-300 hover:bg-rose-50/60 shadow-xs transition-all cursor-pointer" title="Hapus pengguna">
+                    <button type="button" class="btn-delete-user p-2 rounded-xl border border-rose-200 bg-rose-50/70 text-rose-600 hover:text-white hover:border-rose-600 hover:bg-rose-600 shadow-xs transition-all cursor-pointer" title="Hapus pengguna">
                         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                             <polyline points="3 6 5 6 21 6"></polyline>
                             <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path>
@@ -306,7 +323,15 @@ document.addEventListener('DOMContentLoaded', function () {
                     showPageAlert(result.message, 'success');
 
                     if (tbody && !tbody.querySelector('tr[data-id]')) {
-                        tbody.innerHTML = `<tr id="userEmptyRow"><td colspan="4" style="text-align:center;padding:20px;color:#94A3B8;">Belum ada pengguna terdaftar.</td></tr>`;
+                        tbody.innerHTML = `
+                            <tr id="userEmptyRow">
+                                <td colspan="4" class="text-center py-10 px-4">
+                                    <div class="flex flex-col items-center justify-center max-w-sm mx-auto">
+                                        <p class="text-sm font-extrabold text-slate-700">Belum ada pengguna terdaftar.</p>
+                                        <p class="text-xs text-slate-500 mt-1">Klik 'Tambah Pengguna' untuk mulai membuat akun baru.</p>
+                                    </div>
+                                </td>
+                            </tr>`;
                     }
                 } catch (err) {
                     showPageAlert('Gagal terhubung ke server.', 'error');

@@ -52,20 +52,21 @@
 
             {{-- Flash Messages --}}
             @if (session('success'))
-                <div class="text-xs sm:text-sm font-bold px-4 py-3 rounded-xl shadow-xs bg-emerald-50 text-emerald-700 border border-emerald-200/80 flex items-center gap-2">
-                    <span>✅</span>
+                <div class="text-xs sm:text-sm font-bold px-4 py-3 rounded-xl shadow-xs bg-emerald-50 text-emerald-800 border-l-4 border-emerald-500 flex items-center justify-between gap-3">
                     <span>{{ session('success') }}</span>
+                    <button type="button" onclick="this.parentElement.remove()" class="text-emerald-800 hover:text-emerald-950 text-lg font-black leading-none cursor-pointer" aria-label="Tutup pesan">&times;</button>
                 </div>
             @endif
             @if (session('error'))
-                <div class="text-xs sm:text-sm font-bold px-4 py-3 rounded-xl shadow-xs bg-rose-50 text-rose-700 border border-rose-200/80 flex items-center gap-2">
-                    <span>⚠️</span>
+                <div class="text-xs sm:text-sm font-bold px-4 py-3 rounded-xl shadow-xs bg-rose-50 text-rose-800 border-l-4 border-rose-500 flex items-center justify-between gap-3">
                     <span>{{ session('error') }}</span>
+                    <button type="button" onclick="this.parentElement.remove()" class="text-rose-800 hover:text-rose-950 text-lg font-black leading-none cursor-pointer" aria-label="Tutup pesan">&times;</button>
                 </div>
             @endif
 
             @php
                 $isEditing = (bool) old('id');
+                $hasMatkulFilter = (bool) ($filters['q'] || $filters['status'] || $filters['lecturer_id']);
             @endphp
 
             <!-- Card Utama: Tabel Mata Kuliah -->
@@ -106,7 +107,7 @@
                             <option value="">Semua Status</option>
                             @foreach (['draft', 'active', 'archived'] as $s)
                                 <option value="{{ $s }}" @selected($filters['status'] === $s)>
-                                    {{ ['draft' => 'Draft', 'active' => 'Aktif', 'archived' => 'Diarsipkan'][$s] ?? ucfirst($s) }}
+                                    {{ ['draft' => 'Draf', 'active' => 'Aktif', 'archived' => 'Diarsipkan'][$s] ?? ucfirst($s) }}
                                 </option>
                             @endforeach
                         </select>
@@ -120,14 +121,14 @@
                             @endforeach
                         </select>
 
-                        {{-- Tombol Reset --}}
-                        @if ($filters['q'] || $filters['status'] || $filters['lecturer_id'])
+                        {{-- Tombol Reset Filter --}}
+                        @if ($hasMatkulFilter)
                             <a href="{{ url()->current() }}" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200/70 transition-all cursor-pointer">
                                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                                     <line x1="18" y1="6" x2="6" y2="18"></line>
                                     <line x1="6" y1="6" x2="18" y2="18"></line>
                                 </svg>
-                                <span>Reset</span>
+                                <span>Reset Filter</span>
                             </a>
                         @endif
                     </form>
@@ -187,7 +188,7 @@
                                         </span>
                                     @elseif ($mk->status === 'draft')
                                         <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-50 text-amber-600 border border-amber-200/70">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>DRAFT
+                                            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>DRAF
                                         </span>
                                     @else
                                         <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-100 text-slate-500 border border-slate-200/70">
@@ -213,7 +214,7 @@
                                                 <input type="hidden" name="redirect_q" value="{{ $filters['q'] }}">
                                                 <input type="hidden" name="redirect_status" value="{{ $filters['status'] }}">
                                                 <input type="hidden" name="redirect_lecturer_id" value="{{ $filters['lecturer_id'] }}">
-                                                <button type="submit" class="p-2 rounded-xl border border-slate-200/80 bg-white text-slate-600 hover:text-rose-600 hover:border-rose-300 hover:bg-rose-50/60 shadow-xs transition-all cursor-pointer" title="Hapus mata kuliah">
+                                                <button type="submit" class="p-2 rounded-xl border border-rose-200 bg-rose-50/70 text-rose-600 hover:text-white hover:border-rose-600 hover:bg-rose-600 shadow-xs transition-all cursor-pointer" title="Hapus mata kuliah">
                                                     <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                                         <polyline points="3 6 5 6 21 6"></polyline>
                                                         <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path>
@@ -226,13 +227,26 @@
                             </tr>
                             @empty
                             <tr id="mkEmptyRow">
-                                <td colspan="6" class="text-center py-12 text-slate-400 font-semibold">
-                                    <div class="flex flex-col items-center justify-center gap-2">
-                                        <svg class="w-8 h-8 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-                                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-                                        </svg>
-                                        <span>Belum ada data mata kuliah.</span>
+                                <td colspan="6" class="text-center py-10 px-4">
+                                    <div class="flex flex-col items-center justify-center max-w-sm mx-auto">
+                                        @if ($hasMatkulFilter)
+                                            <svg class="w-10 h-10 text-slate-300 mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                <circle cx="11" cy="11" r="8"></circle>
+                                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                            </svg>
+                                            <p class="text-sm font-extrabold text-slate-700">Data tidak ditemukan untuk filter atau pencarian ini.</p>
+                                            <p class="text-xs text-slate-500 mt-1">Coba ubah kata kunci pencarian atau pilih filter lain.</p>
+                                            <a href="{{ url()->current() }}" class="mt-3 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-all">
+                                                Reset Filter
+                                            </a>
+                                        @else
+                                            <svg class="w-10 h-10 text-slate-300 mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                                            </svg>
+                                            <p class="text-sm font-extrabold text-slate-700">Belum ada mata kuliah.</p>
+                                            <p class="text-xs text-slate-500 mt-1">Klik 'Tambah Mata Kuliah' untuk mulai membuat.</p>
+                                        @endif
                                     </div>
                                 </td>
                             </tr>
@@ -265,7 +279,7 @@
                         </div>
                         <div>
                             <h3 id="formMkTitle" class="text-sm sm:text-base font-black text-slate-900 m-0">
-                                <span>{{ $isEditing ? 'Form Edit Mata Kuliah' : 'Form Tambah / Edit MK' }}</span>
+                                <span>{{ $isEditing ? 'Edit Mata Kuliah' : 'Tambah Mata Kuliah' }}</span>
                             </h3>
                         </div>
                     </div>
@@ -280,8 +294,8 @@
                 <!-- Modal Body -->
                 <div class="p-5 sm:p-6 overflow-y-auto flex-1">
                     @if ($errors->any())
-                        <div class="mb-4 text-xs font-bold px-3.5 py-2.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200">
-                            ⚠️ {{ $errors->first() }}
+                        <div class="mb-4 text-xs font-bold px-3.5 py-2.5 rounded-xl bg-rose-50 text-rose-800 border-l-4 border-rose-500">
+                            {{ $errors->first() }}
                         </div>
                     @endif
 
@@ -339,7 +353,7 @@
                         <div>
                             <label for="mkStatus" class="block text-xs font-bold text-slate-700 mb-1.5">Status</label>
                             <select id="mkStatus" name="status" class="w-full px-3.5 py-2.5 bg-slate-50/80 border border-slate-200 rounded-xl text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-[#039FFA] focus:bg-white transition-all cursor-pointer">
-                                <option value="draft" {{ old('status') == 'draft' ? 'selected' : '' }}>Draft</option>
+                                <option value="draft" {{ old('status') == 'draft' ? 'selected' : '' }}>Draf</option>
                                 <option value="active" {{ old('status', 'active') == 'active' ? 'selected' : '' }}>Aktif</option>
                                 <option value="archived" {{ old('status') == 'archived' ? 'selected' : '' }}>Diarsipkan</option>
                             </select>

@@ -10,7 +10,7 @@
                     <circle cx="24" cy="20" r="11" stroke="#F9B804" stroke-width="3.5" fill="none" opacity="0.95" />
                 </svg>
                 <div class="flex flex-col shrink-0">
-                    <span class="text-sm font-black text-slate-900 tracking-wider leading-none">KAMPUS LMS</span>
+                    <span class="text-sm font-black text-slate-900 tracking-wider leading-none">KampusLMS</span>
                     <span class="text-[9px] font-extrabold tracking-widest uppercase bg-gradient-to-r from-[#039FFA] to-[#32B3F1] text-white px-2 py-0.5 rounded-full w-fit mt-1 leading-none shadow-sm">
                         PORTAL ADMIN
                     </span>
@@ -26,8 +26,8 @@
                         ['route' => 'admin.matkul', 'is_active' => request()->is('admin/mata-kuliah*'), 'label' => 'Mata Kuliah', 'icon' => 'book'],
                         ['route' => 'admin.pendaftaran', 'is_active' => request()->is('admin/pendaftaran*'), 'label' => 'Pendaftaran MK', 'icon' => 'check-circle'],
                         ['route' => 'admin.materi', 'is_active' => request()->is('admin/materi*'), 'label' => 'Materi Kuliah', 'icon' => 'file-text'],
-                        ['route' => 'admin.tugas', 'is_active' => request()->is('admin/tugas*'), 'label' => 'Tugas Kuliah', 'icon' => 'calendar'],
-                        ['route' => Route::has('admin.nilai') ? 'admin.nilai' : null, 'url' => url('/admin/nilai'), 'is_active' => request()->is('admin/nilai*'), 'label' => 'Rekap Nilai', 'icon' => 'award'],
+                        ['route' => 'admin.tugas', 'is_active' => request()->is('admin/tugas*'), 'label' => 'Assignment', 'icon' => 'calendar'],
+                        ['route' => Route::has('admin.nilai') ? 'admin.nilai' : null, 'url' => url('/admin/nilai'), 'is_active' => request()->is('admin/nilai*'), 'label' => 'Rekap Grade', 'icon' => 'award'],
                     ];
                 @endphp
 
@@ -101,8 +101,8 @@
                      id="adminProfileDropdown">
                     <form id="logout-form" action="{{ route('logout') }}" method="POST" class="hidden">@csrf</form>
                     <a href="#" 
-                       class="flex items-center justify-center gap-2 px-3 py-2 text-xs font-extrabold text-red-500 bg-red-50 hover:bg-red-500 hover:text-white rounded-lg border border-red-100 hover:border-red-500 transition duration-150" 
-                       title="Keluar dari Portal Admin" 
+                       class="flex items-center justify-center gap-2 px-3 py-2 text-xs font-extrabold text-rose-600 bg-rose-50 hover:bg-rose-600 hover:text-white rounded-lg border border-rose-200 hover:border-rose-600 transition duration-150" 
+                       title="Logout dari Portal Admin" 
                        onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
@@ -175,8 +175,8 @@
         </div>
         <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
             <span class="text-[11px] font-bold text-slate-500">{{ $adminName }}</span>
-            <button onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="text-xs font-bold text-red-600 hover:text-red-700 py-1 px-2.5 rounded-lg bg-red-50 cursor-pointer">
-                Keluar
+            <button onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="text-xs font-bold text-rose-600 hover:text-rose-700 py-1 px-2.5 rounded-lg bg-rose-50 cursor-pointer">
+                Logout
             </button>
         </div>
     </div>

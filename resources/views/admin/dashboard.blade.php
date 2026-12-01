@@ -119,7 +119,7 @@
                     $activities->push([
                         'time_sort' => $a->created_at ?? now(),
                         'dot' => '#F96305',
-                        'title' => 'Tugas kuliah dibuat',
+                        'title' => 'Assignment dibuat',
                         'desc' => e($a->title) . ($a->course_code ? ' &bull; ' . e($a->course_code) : ''),
                         'time' => $a->created_at ? $a->created_at->diffForHumans() : 'Baru saja',
                     ]);
@@ -143,8 +143,8 @@
                     $activities->push([
                         'time_sort' => $subTime,
                         'dot' => '#8B5CF6',
-                        'title' => 'Pengumpulan tugas masuk',
-                        'desc' => e($s->student_name ?? 'Mahasiswa') . ' &mdash; ' . e($s->assignment_title ?? 'Tugas'),
+                        'title' => 'Submission masuk',
+                        'desc' => e($s->student_name ?? 'Mahasiswa') . ' &mdash; ' . e($s->assignment_title ?? 'Assignment'),
                         'time' => $subTime->diffForHumans(),
                     ]);
                 }
@@ -207,7 +207,7 @@
                     <div class="flex flex-col min-w-0 pr-3">
                         <span class="text-[11px] font-extrabold text-slate-400 uppercase tracking-wider">Pendaftaran</span>
                         <span class="text-3xl font-black text-slate-900 leading-tight mt-1">{{ $dbEnrollCount }}</span>
-                        <span class="text-[11px] font-semibold text-slate-400 truncate mt-0.5">Total enrollment aktif</span>
+                        <span class="text-[11px] font-semibold text-slate-400 truncate mt-0.5">Total pendaftaran aktif</span>
                     </div>
                     <div class="w-13 h-13 rounded-2xl bg-orange-50 text-orange-500 flex items-center justify-center shrink-0 border border-orange-100 group-hover:scale-105 transition-transform duration-200">
                         <svg class="w-6 h-6 stroke-current" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -249,8 +249,12 @@
                                     <span class="text-[11px] font-bold text-slate-400 whitespace-nowrap bg-white px-2 py-0.5 rounded-md border border-slate-200/60">{{ $act['time'] }}</span>
                                 </div>
                             @empty
-                                <div class="py-12 text-center text-slate-400 text-xs font-semibold">
-                                    Belum ada aktivitas baru tercatat pada sistem.
+                                <div class="text-center py-10 px-4 flex flex-col items-center justify-center">
+                                    <svg class="w-10 h-10 text-slate-300 mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                                    </svg>
+                                    <p class="text-sm font-extrabold text-slate-700">Belum ada aktivitas sistem.</p>
+                                    <p class="text-xs text-slate-500 mt-1">Riwayat pendaftaran, materi, assignment, dan submission terbaru akan muncul di sini.</p>
                                 </div>
                             @endforelse
                         </div>
@@ -287,12 +291,12 @@
                                 </span>
                             </div>
 
-                            <!-- Item 2: Progres Penilaian -->
+                            <!-- Item 2: Progres Grade -->
                             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 flex flex-col gap-2">
                                 <div class="flex items-center justify-between gap-3">
                                     <div class="flex flex-col">
-                                        <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">Progres Penilaian</span>
-                                        <strong class="text-xs sm:text-[13px] font-extrabold text-slate-800 mt-0.5">{{ $dbGradeCount }} dari {{ $dbSubmissCount }} berkas</strong>
+                                        <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">Progres Grade</span>
+                                        <strong class="text-xs sm:text-[13px] font-extrabold text-slate-800 mt-0.5">{{ $dbGradeCount }} dari {{ $dbSubmissCount }} submission</strong>
                                     </div>
                                     <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-50 text-[#10B981] border border-emerald-200 shrink-0">
                                         {{ $gradePercent }}% Selesai
@@ -300,7 +304,7 @@
                                 </div>
                                 <!-- Progress Bar -->
                                 <div class="w-full bg-slate-200/70 h-2 rounded-full overflow-hidden">
-                                    <div class="bg-gradient-to-r from-emerald-400 to-[#10B981] h-full rounded-full transition-all duration-500" style="width: {{ min(100, max(5, $gradePercent)) }}%"></div>
+                                    <div class="bg-gradient-to-r from-emerald-400 to-[#10B981] h-full rounded-full transition-all duration-500" style="width: {{ $dbSubmissCount > 0 ? min(100, max(5, $gradePercent)) : 0 }}%"></div>
                                 </div>
                             </div>
 

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Rekapitulasi Nilai Mahasiswa — KampusLMS Admin</title>
+    <title>Rekapitulasi Grade Mahasiswa — KampusLMS Admin</title>
 
     <!-- Google Fonts Nunito -->
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -74,7 +74,7 @@
             <!-- Topbar Header -->
             <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 pb-2 border-b border-slate-200/80">
                 <div>
-                    <h1 class="text-xl sm:text-2xl lg:text-3xl font-black text-slate-900 tracking-tight">Rekapitulasi Nilai Mahasiswa</h1>
+                    <h1 class="text-xl sm:text-2xl lg:text-3xl font-black text-slate-900 tracking-tight">Rekapitulasi Grade Mahasiswa</h1>
                 </div>
                 <div>
                     <button type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/80 shadow-xs hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer" id="btnExportCsv" title="Unduh data dalam format CSV untuk diolah di Excel">
@@ -83,7 +83,7 @@
                             <polyline points="7 10 12 15 17 10"></polyline>
                             <line x1="12" y1="15" x2="12" y2="3"></line>
                         </svg>
-                        <span>Ekspor Nilai (CSV)</span>
+                        <span>Ekspor Grade (CSV)</span>
                     </button>
                 </div>
             </header>
@@ -113,7 +113,7 @@
                         </svg>
                     </div>
                     <div class="flex flex-col">
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Rata-rata Nilai</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Rata-rata Grade</span>
                         <span class="text-2xl font-black text-slate-800">{{ $avgScore }}</span>
                     </div>
                 </div>
@@ -171,7 +171,7 @@
                         </svg>
                     </span>
                     <input type="text" id="searchNilaiInput"
-                           placeholder="Cari nama mahasiswa, NIM, atau tugas..."
+                           placeholder="Cari nama mahasiswa, NIM, atau assignment..."
                            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-xs sm:text-sm font-semibold text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 transition-all placeholder:text-slate-400">
                 </div>
 
@@ -226,12 +226,12 @@
                 <!-- Header Card Tabel -->
                 <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-slate-50/50">
                     <div>
-                        <h2 class="text-base font-extrabold text-slate-900">Daftar Evaluasi &amp; Penilaian</h2>
-                        <p class="text-xs text-slate-500 font-semibold">Klik baris tabel untuk melihat detail lembar penilaian dan catatan umpan balik dosen</p>
+                        <h2 class="text-base font-extrabold text-slate-900">Daftar Evaluasi &amp; Grade</h2>
+                        <p class="text-xs text-slate-500 font-semibold">Klik baris tabel untuk melihat detail grade dan catatan feedback dosen</p>
                     </div>
                     <div>
                         <span id="badgeTotalCount" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-sky-50 text-sky-700 border border-sky-200/80">
-                            Menampilkan {{ $totalCount }} Pengumpulan
+                            Menampilkan {{ $totalCount }} Submission
                         </span>
                     </div>
                 </div>
@@ -244,8 +244,8 @@
                                 <th class="py-3 px-4 sm:px-5">Mahasiswa</th>
                                 <th class="py-3 px-4">NIM</th>
                                 <th class="py-3 px-4">Mata Kuliah</th>
-                                <th class="py-3 px-4">Tugas Kuliah</th>
-                                <th class="py-3 px-4 text-center">Nilai</th>
+                                <th class="py-3 px-4">Assignment</th>
+                                <th class="py-3 px-4 text-center">Grade</th>
                                 <th class="py-3 px-4">Feedback Dosen</th>
                                 <th class="py-3 px-4 sm:px-5 text-center">Status</th>
                             </tr>
@@ -327,27 +327,31 @@
                                 </tr>
                             @empty
                                 <tr id="emptyDbRow">
-                                    <td colspan="7" class="text-center py-12 px-4 text-slate-400">
-                                        <div class="flex flex-col items-center gap-2.5 max-w-sm mx-auto">
-                                            <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-500 flex items-center justify-center text-2xl">
-                                                📝
-                                            </div>
-                                            <span class="text-sm font-extrabold text-slate-800">Belum Ada Data Pengumpulan &amp; Nilai</span>
-                                            <span class="text-xs text-slate-500 leading-relaxed">Saat ini belum ada riwayat tugas yang dikumpulkan mahasiswa atau dievaluasi oleh dosen pengampu di database.</span>
+                                    <td colspan="7" class="text-center py-10 px-4">
+                                        <div class="flex flex-col items-center justify-center max-w-sm mx-auto">
+                                            <svg class="w-10 h-10 text-slate-300 mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                <circle cx="12" cy="8" r="7"></circle>
+                                                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                                            </svg>
+                                            <p class="text-sm font-extrabold text-slate-700">Belum ada data submission dan grade.</p>
+                                            <p class="text-xs text-slate-500 mt-1">Riwayat submission mahasiswa serta grade dan feedback dosen akan muncul di sini.</p>
                                         </div>
                                     </td>
                                 </tr>
                             @endforelse
 
                             <tr id="emptySearchRow" style="display: none;">
-                                <td colspan="7" class="text-center py-10 px-4 text-slate-400">
-                                    <div class="flex flex-col items-center gap-2 max-w-sm mx-auto">
-                                        <svg class="w-8 h-8 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <td colspan="7" class="text-center py-10 px-4">
+                                    <div class="flex flex-col items-center justify-center max-w-sm mx-auto">
+                                        <svg class="w-10 h-10 text-slate-300 mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                             <circle cx="11" cy="11" r="8"></circle>
                                             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                                         </svg>
-                                        <span class="text-xs font-bold text-slate-700">Tidak ada data penilaian yang cocok dengan filter</span>
-                                        <span class="text-[11.5px] text-slate-400">Coba ubah kata kunci pencarian atau sesuaikan opsi filter di atas.</span>
+                                        <p class="text-sm font-extrabold text-slate-700">Data tidak ditemukan untuk filter atau pencarian ini.</p>
+                                        <p class="text-xs text-slate-500 mt-1">Coba ubah kata kunci pencarian atau pilih filter lain.</p>
+                                        <button type="button" id="btnResetNilaiFilter" class="mt-3 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-all cursor-pointer">
+                                            Reset Filter
+                                        </button>
                                     </div>
                                 </td>
                             </tr>
@@ -377,7 +381,7 @@
                         <circle cx="12" cy="8" r="7"></circle>
                         <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
                     </svg>
-                    Lembar Penilaian &amp; Evaluasi Mahasiswa
+                    Lembar Grade &amp; Feedback Mahasiswa
                 </h3>
                 <button type="button" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-600 flex items-center justify-center text-xl font-bold cursor-pointer transition-colors" id="btnCloseModal" title="Tutup Modal">&times;</button>
             </div>
@@ -414,21 +418,21 @@
                         <div class="text-xs font-extrabold text-slate-800" id="modalLecturer">Dr. Hendra Gunawan, M.T.</div>
                     </div>
                     <div class="p-3 bg-slate-50/60 rounded-xl border border-slate-100 flex flex-col gap-0.5">
-                        <div class="text-[10.5px] font-bold uppercase tracking-wider text-slate-400">Tugas Kuliah</div>
-                        <div class="text-xs font-extrabold text-slate-800" id="modalAssignment">Tugas 1: Implementasi Blade Template</div>
+                        <div class="text-[10.5px] font-bold uppercase tracking-wider text-slate-400">Assignment</div>
+                        <div class="text-xs font-extrabold text-slate-800" id="modalAssignment">Assignment 1: Implementasi Blade Template</div>
                     </div>
                     <div class="p-3 bg-slate-50/60 rounded-xl border border-slate-100 flex flex-col gap-0.5">
-                        <div class="text-[10.5px] font-bold uppercase tracking-wider text-slate-400">Waktu Pengumpulan</div>
+                        <div class="text-[10.5px] font-bold uppercase tracking-wider text-slate-400">Waktu Submission</div>
                         <div class="text-xs font-extrabold text-slate-800" id="modalSubmittedAt">04 Okt 2026, 21:15 WITA (Tepat Waktu)</div>
                     </div>
                 </div>
 
-                <!-- Box Umpan Balik Dosen -->
+                <!-- Box Feedback Dosen -->
                 <div class="p-4 bg-emerald-50/50 rounded-xl border border-emerald-100 flex flex-col gap-2" id="modalFeedbackBox">
                     <div class="flex items-center justify-between text-xs font-bold text-emerald-800">
                         <span class="flex items-center gap-1.5">
                             <svg class="w-4 h-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-                            Catatan Umpan Balik &amp; Evaluasi Dosen
+                            Catatan Feedback &amp; Evaluasi Dosen
                         </span>
                         <span id="modalGradedAt" class="text-[11px] font-semibold text-emerald-700">05 Okt 2026, 14:20 WITA</span>
                     </div>

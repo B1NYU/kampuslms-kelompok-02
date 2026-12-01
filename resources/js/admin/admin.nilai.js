@@ -54,10 +54,10 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 
         if (badgeTotalCount) {
-            badgeTotalCount.textContent = `Menampilkan ${visibleCount} dari ${rows.length} Pengumpulan`;
+            badgeTotalCount.textContent = `Menampilkan ${visibleCount} dari ${rows.length} Submission`;
         }
         if (emptyRow) {
-            emptyRow.style.display = visibleCount === 0 ? '' : 'none';
+            emptyRow.style.display = (rows.length > 0 && visibleCount === 0) ? '' : 'none';
         }
     }
 
@@ -65,6 +65,17 @@ document.addEventListener('DOMContentLoaded', function () {
     if (courseSelect) courseSelect.addEventListener('change', applyFilters);
     if (statusSelect) statusSelect.addEventListener('change', applyFilters);
     if (gradeSelect) gradeSelect.addEventListener('change', applyFilters);
+
+    const btnResetNilaiFilter = document.getElementById('btnResetNilaiFilter');
+    if (btnResetNilaiFilter) {
+        btnResetNilaiFilter.addEventListener('click', function () {
+            if (searchInput) searchInput.value = '';
+            if (courseSelect) courseSelect.value = 'all';
+            if (statusSelect) statusSelect.value = 'all';
+            if (gradeSelect) gradeSelect.value = 'all';
+            applyFilters();
+        });
+    }
 
     applyFilters();
 
@@ -188,12 +199,12 @@ document.addEventListener('DOMContentLoaded', function () {
                 'Kode MK',
                 'Mata Kuliah',
                 'Dosen Pengampu',
-                'Tugas Kuliah',
-                'Waktu Pengumpulan',
+                'Assignment',
+                'Waktu Submission',
                 'Status Waktu',
-                'Nilai Angka',
+                'Grade Angka',
                 'Predikat Huruf',
-                'Status Penilaian',
+                'Status Grade',
                 'Feedback Dosen'
             ].map(val => `"${val}"`).join(','));
 
@@ -232,7 +243,7 @@ document.addEventListener('DOMContentLoaded', function () {
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
 
-            showToast('Berkas rekap nilai CSV berhasil diunduh!');
+            showToast('Berkas rekap grade CSV berhasil diunduh.');
         });
     }
 });
