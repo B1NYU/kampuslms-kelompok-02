@@ -419,7 +419,7 @@
                     </div>
                     <div class="p-3 bg-slate-50/60 rounded-xl border border-slate-100 flex flex-col gap-0.5">
                         <div class="text-[10.5px] font-bold uppercase tracking-wider text-slate-400">Waktu Pengumpulan</div>
-                        <div class="text-xs font-extrabold text-slate-800" id="modalSubmittedAt">04 Okt 2026, 21:15 (Tepat Waktu)</div>
+                        <div class="text-xs font-extrabold text-slate-800" id="modalSubmittedAt">04 Okt 2026, 21:15 WITA (Tepat Waktu)</div>
                     </div>
                 </div>
 
@@ -430,7 +430,7 @@
                             <svg class="w-4 h-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
                             Catatan Umpan Balik &amp; Evaluasi Dosen
                         </span>
-                        <span id="modalGradedAt" class="text-[11px] font-semibold text-emerald-700">05 Okt 2026, 14:20</span>
+                        <span id="modalGradedAt" class="text-[11px] font-semibold text-emerald-700">05 Okt 2026, 14:20 WITA</span>
                     </div>
                     <p class="text-xs text-emerald-900 leading-relaxed font-medium italic" id="modalFeedbackText">
                         Implementasi arsitektur Blade rapi, pemisahan komponen dan styling terstruktur sangat baik.

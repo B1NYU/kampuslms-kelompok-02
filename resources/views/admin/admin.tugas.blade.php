@@ -313,7 +313,7 @@
                                 </div>
                                 <div class="flex flex-col">
                                     <span class="text-[10.5px] font-bold uppercase tracking-wider text-slate-400">Batas Waktu{{ $t->allow_late ? ' (boleh terlambat)' : '' }}</span>
-                                    <span class="text-xs font-extrabold text-slate-800">{{ $t->due_at->translatedFormat('d M Y') }} &middot; {{ $t->due_at->format('H:i') }} WITA</span>
+                                    <span class="text-xs font-extrabold text-slate-800">{{ $t->due_at->translatedFormat('d M Y, H:i') }} WITA</span>
                                 </div>
                             </div>
 

@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Course;
 use App\Models\Submission;
-use Carbon\Carbon;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
@@ -83,14 +83,14 @@ class AdminGradeController extends Controller
                 'course_name' => $sub->course_name ?? 'Mata Kuliah',
                 'lecturer_name' => $sub->lecturer_name ?? ($sub->grader_name ?? 'Dosen Pengampu'),
                 'assignment_title' => $sub->assignment_title ?? 'Tugas Kuliah',
-                'submitted_at' => $sub->submitted_at ? Carbon::parse($sub->submitted_at)->format('d M Y, H:i') : '-',
+                'submitted_at' => $sub->submitted_at ? Carbon::parse($sub->submitted_at)->translatedFormat('d M Y, H:i') . ' WITA' : '-',
                 'is_late' => (bool) $sub->is_late,
                 'score' => $score !== null ? number_format($score, 1) : null,
                 'letter' => $letter,
                 'letter_class' => $getGradeClass($letter),
                 'status' => $score !== null ? 'graded' : 'pending',
                 'feedback' => $sub->grade_feedback ?? 'Belum ada catatan umpan balik.',
-                'graded_at' => $sub->grade_graded_at ? Carbon::parse($sub->grade_graded_at)->format('d M Y, H:i') : '-',
+                'graded_at' => $sub->grade_graded_at ? Carbon::parse($sub->grade_graded_at)->translatedFormat('d M Y, H:i') . ' WITA' : '-',
                 'file_name' => $sub->original_name ?? 'tugas_mahasiswa.pdf',
                 'file_size' => $sub->file_size ? number_format($sub->file_size / 1024, 1) . ' KB' : '1.4 MB',
             ];

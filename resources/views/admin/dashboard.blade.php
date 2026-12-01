@@ -139,7 +139,7 @@
                     ]);
 
                 foreach ($pengumpulanBaru as $s) {
-                    $subTime = $s->submitted_at ? \Carbon\Carbon::parse($s->submitted_at) : ($s->created_at ?? now());
+                    $subTime = $s->submitted_at ? \Illuminate\Support\Carbon::parse($s->submitted_at) : ($s->created_at ?? now());
                     $activities->push([
                         'time_sort' => $subTime,
                         'dot' => '#8B5CF6',
