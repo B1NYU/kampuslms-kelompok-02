@@ -11,7 +11,7 @@ class EnsureUserHasRole
     /**
      * Handle an incoming request.
      *
-     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
+     * @param  Closure(Request): (Response)  $next
      */
     public function handle(Request $request, Closure $next, string ...$roles): Response
     {
@@ -22,7 +22,7 @@ class EnsureUserHasRole
             // Jika request ditujukan ke endpoint API (/api/*) atau meminta JSON, paksa kembalikan JSON 401
             if ($request->is('api/*') || $request->expectsJson()) {
                 return response()->json([
-                    'message' => 'Unauthenticated.'
+                    'message' => 'Unauthenticated.',
                 ], 401);
             }
 
@@ -33,7 +33,7 @@ class EnsureUserHasRole
         if (! in_array($user->role, $roles, true)) {
             if ($request->is('api/*') || $request->expectsJson()) {
                 return response()->json([
-                    'message' => 'Anda tidak memiliki akses ke sumber daya ini.'
+                    'message' => 'Anda tidak memiliki akses ke sumber daya ini.',
                 ], 403);
             }
 

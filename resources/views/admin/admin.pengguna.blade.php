@@ -49,7 +49,7 @@
             </header>
 
             <!-- Alert Box Halaman -->
-            <div id="userPageAlert" style="display:none;" class="text-xs sm:text-sm font-bold px-4 py-3 rounded-xl shadow-sm transition-all"></div>
+            <div id="userPageAlert" style="display:none;" class="text-xs sm:text-sm font-bold px-4 py-3 rounded-xl shadow-xs border-l-4 flex items-center justify-between gap-3 transition-all"></div>
 
             <!-- Card Utama: Tabel Pengguna -->
             <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden flex flex-col">
@@ -77,18 +77,28 @@
                     </div>
 
                     <!-- Search Input Box -->
-                    <form method="GET" action="{{ route('admin.pengguna') }}" class="relative w-full md:w-80">
+                    @php
+                        $hasUserFilter = !empty($search) || (!empty($role) && $role !== 'all');
+                    @endphp
+                    <form method="GET" action="{{ route('admin.pengguna') }}" class="flex items-center gap-2 w-full md:w-auto">
                         @if (!empty($role))
                             <input type="hidden" name="role" value="{{ $role }}">
                         @endif
-                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="11" cy="11" r="8"></circle>
-                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                            </svg>
+                        <div class="relative flex-1 md:w-72">
+                            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                </svg>
+                            </div>
+                            <input type="text" name="q" value="{{ $search ?? '' }}" id="searchUserInput" placeholder="Cari nama, NIM/NIP, atau email..."
+                                   class="w-full pl-10 pr-4 py-2 bg-slate-50/80 border border-slate-200/80 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-[#039FFA] focus:bg-white transition-all shadow-xs">
                         </div>
-                        <input type="text" name="q" value="{{ $search ?? '' }}" id="searchUserInput" placeholder="Cari nama, NIM/NIP, atau email..."
-                               class="w-full pl-10 pr-4 py-2 bg-slate-50/80 border border-slate-200/80 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-[#039FFA] focus:bg-white transition-all shadow-xs">
+                        @if ($hasUserFilter)
+                            <a href="{{ route('admin.pengguna') }}" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200/70 transition-all whitespace-nowrap shrink-0">
+                                Reset Filter
+                            </a>
+                        @endif
                     </form>
                 </div>
 
@@ -165,7 +175,7 @@
                                                 <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
                                             </svg>
                                         </button>
-                                        <button type="button" class="btn-delete-user p-2 rounded-xl border border-slate-200/80 bg-white text-slate-600 hover:text-rose-600 hover:border-rose-300 hover:bg-rose-50/60 shadow-xs transition-all cursor-pointer" title="Hapus pengguna">
+                                        <button type="button" class="btn-delete-user p-2 rounded-xl border border-rose-200 bg-rose-50/70 text-rose-600 hover:text-white hover:border-rose-600 hover:bg-rose-600 shadow-xs transition-all cursor-pointer" title="Hapus pengguna">
                                             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                                 <polyline points="3 6 5 6 21 6"></polyline>
                                                 <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path>
@@ -176,13 +186,26 @@
                             </tr>
                             @empty
                             <tr id="userEmptyRow">
-                                <td colspan="4" class="text-center py-12 text-slate-400 font-semibold">
-                                    <div class="flex flex-col items-center justify-center gap-2">
-                                        <svg class="w-8 h-8 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                                            <circle cx="12" cy="12" r="10"></circle>
-                                            <line x1="8" y1="12" x2="16" y2="12"></line>
-                                        </svg>
-                                        <span>Belum ada pengguna terdaftar.</span>
+                                <td colspan="4" class="text-center py-10 px-4">
+                                    <div class="flex flex-col items-center justify-center max-w-sm mx-auto">
+                                        @if ($hasUserFilter)
+                                            <svg class="w-10 h-10 text-slate-300 mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                <circle cx="11" cy="11" r="8"></circle>
+                                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                            </svg>
+                                            <p class="text-sm font-extrabold text-slate-700">Data tidak ditemukan untuk filter atau pencarian ini.</p>
+                                            <p class="text-xs text-slate-500 mt-1">Coba ubah kata kunci pencarian atau pilih peran lain.</p>
+                                            <a href="{{ route('admin.pengguna') }}" class="mt-3 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-all">
+                                                Reset Filter
+                                            </a>
+                                        @else
+                                            <svg class="w-10 h-10 text-slate-300 mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                                <circle cx="9" cy="7" r="4"></circle>
+                                            </svg>
+                                            <p class="text-sm font-extrabold text-slate-700">Belum ada pengguna terdaftar.</p>
+                                            <p class="text-xs text-slate-500 mt-1">Klik 'Tambah Pengguna' untuk mulai membuat akun baru.</p>
+                                        @endif
                                     </div>
                                 </td>
                             </tr>

@@ -56,13 +56,13 @@ class SubmissionController extends Controller
 
         try {
             $submission = $assignment->submissions()->create([
-                'user_id'       => $request->user()->id,
-                'file_path'     => $path,
+                'user_id' => $request->user()->id,
+                'file_path' => $path,
                 'original_name' => $file->getClientOriginalName(),
-                'file_size'     => $file->getSize(),
-                'note'          => $request->validated('note'),
-                'submitted_at'  => now(),
-                'is_late'       => now()->greaterThan($assignment->due_at),
+                'file_size' => $file->getSize(),
+                'note' => $request->validated('note'),
+                'submitted_at' => now(),
+                'is_late' => now()->greaterThan($assignment->due_at),
             ]);
         } catch (UniqueConstraintViolationException) {
             // Permintaan ganda yang lolos bersamaan: pagar terakhir adalah unique (assignment_id, user_id).
@@ -89,8 +89,8 @@ class SubmissionController extends Controller
             ['submission_id' => $submission->id],
             [
                 'graded_by' => $request->user()->id,
-                'score'     => $data['score'],
-                'feedback'  => $data['feedback'],
+                'score' => $data['score'],
+                'feedback' => $data['feedback'],
                 'graded_at' => now(),
             ]
         );

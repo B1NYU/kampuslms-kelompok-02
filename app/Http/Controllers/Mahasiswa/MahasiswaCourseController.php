@@ -114,14 +114,14 @@ class MahasiswaCourseController extends Controller
     private function formatCourseMetadata(Course $course): array
     {
         return [
-            'id'             => $course->id,
-            'kode'           => $course->code,
-            'nama'           => $course->name,
-            'sks'            => $course->sks,
-            'dosen'          => $course->lecturer?->name ?? 'Dosen Pengampu',
-            'deskripsi'      => $course->description ?: 'Mata kuliah kurikulum aktif semester ini.',
+            'id' => $course->id,
+            'kode' => $course->code,
+            'nama' => $course->name,
+            'sks' => $course->sks,
+            'dosen' => $course->lecturer?->name ?? 'Dosen Pengampu',
+            'deskripsi' => $course->description ?: 'Mata kuliah kurikulum aktif semester ini.',
             'students_count' => $course->students_count,
-            'status'         => $course->status ?? 'active',
+            'status' => $course->status ?? 'active',
         ];
     }
 
@@ -153,13 +153,13 @@ class MahasiswaCourseController extends Controller
 
             $tanggalKumpul = 'Jadwal Belum Ditentukan';
             if ($submission && $submission->submitted_at) {
-                $tanggalKumpul = $submission->submitted_at->translatedFormat('d M Y, H:i') . ' WITA';
+                $tanggalKumpul = $submission->submitted_at->translatedFormat('d M Y, H:i').' WITA';
             } elseif ($assignment->due_at) {
-                $tanggalKumpul = 'Batas: ' . $assignment->due_at->translatedFormat('d M Y, H:i') . ' WITA';
+                $tanggalKumpul = 'Batas: '.$assignment->due_at->translatedFormat('d M Y, H:i').' WITA';
             }
 
             $feedback = 'Silakan selesaikan dan kumpulkan sebelum batas waktu.';
-            if ($grade && !empty($grade->feedback)) {
+            if ($grade && ! empty($grade->feedback)) {
                 $feedback = $grade->feedback;
             } elseif ($submission) {
                 // Sebelumnya selalu tertulis "tepat waktu" walau pengumpulan terlambat.
@@ -168,22 +168,22 @@ class MahasiswaCourseController extends Controller
                     : 'Tugas telah dikumpulkan tepat waktu. Sedang dalam proses evaluasi oleh dosen pengampu.';
             } elseif ($status === 'Lewat Deadline') {
                 $feedback = 'Tenggat waktu pengumpulan telah berakhir. Hubungi dosen pengampu jika memerlukan dispensasi.';
-            } elseif (!empty($assignment->instructions)) {
-                $feedback = 'Instruksi: ' . $assignment->instructions;
+            } elseif (! empty($assignment->instructions)) {
+                $feedback = 'Instruksi: '.$assignment->instructions;
             }
 
             $items[] = [
-                'id'             => $assignment->id,
-                'url'            => route('assignments.show', $assignment),
-                'pertemuan'      => 'Sesi ' . ($assignment->session ?? ($index + 1)),
-                'tipe'           => 'Tugas Kuliah',
-                'judul'          => $assignment->title,
+                'id' => $assignment->id,
+                'url' => route('assignments.show', $assignment),
+                'pertemuan' => 'Sesi '.($assignment->session ?? ($index + 1)),
+                'tipe' => 'Tugas Kuliah',
+                'judul' => $assignment->title,
                 'tanggal_kumpul' => $tanggalKumpul,
-                'status'         => $status,
-                'terlambat'      => (bool) $submission?->is_late,   // untuk badge "Terlambat" di view
-                'bobot'          => round(100 / max(1, $totalAssignments)) . '%',
-                'nilai'          => $grade ? round((float) $grade->score, 1) : null,
-                'feedback'       => $feedback,
+                'status' => $status,
+                'terlambat' => (bool) $submission?->is_late,   // untuk badge "Terlambat" di view
+                'bobot' => round(100 / max(1, $totalAssignments)).'%',
+                'nilai' => $grade ? round((float) $grade->score, 1) : null,
+                'feedback' => $feedback,
             ];
         }
 
@@ -192,11 +192,11 @@ class MahasiswaCourseController extends Controller
 
         return [
             'stats' => [
-                'rata_rata'      => $avg !== null ? number_format($avg, 1) : '-',
-                'indeks'         => $indeksPredikat['indeks'],
-                'predikat'       => $indeksPredikat['predikat'],
-                'tugas_dinilai'  => "{$gradedCount} dari {$totalAssignments}",
-                'bobot_tercapai' => $totalAssignments > 0 ? round(($gradedCount / $totalAssignments) * 100) . '%' : '0%',
+                'rata_rata' => $avg !== null ? number_format($avg, 1) : '-',
+                'indeks' => $indeksPredikat['indeks'],
+                'predikat' => $indeksPredikat['predikat'],
+                'tugas_dinilai' => "{$gradedCount} dari {$totalAssignments}",
+                'bobot_tercapai' => $totalAssignments > 0 ? round(($gradedCount / $totalAssignments) * 100).'%' : '0%',
             ],
             'items' => $items,
         ];
@@ -208,12 +208,24 @@ class MahasiswaCourseController extends Controller
             return ['indeks' => '-', 'predikat' => 'Belum Ada Penilaian'];
         }
 
-        if ($avg >= 85) { return ['indeks' => 'A',  'predikat' => 'Sangat Memuaskan']; }
-        if ($avg >= 75) { return ['indeks' => 'B+', 'predikat' => 'Memuaskan']; }
-        if ($avg >= 70) { return ['indeks' => 'B',  'predikat' => 'Baik']; }
-        if ($avg >= 65) { return ['indeks' => 'C+', 'predikat' => 'Cukup Baik']; }
-        if ($avg >= 60) { return ['indeks' => 'C',  'predikat' => 'Cukup']; }
-        if ($avg >= 50) { return ['indeks' => 'D',  'predikat' => 'Kurang']; }
+        if ($avg >= 85) {
+            return ['indeks' => 'A',  'predikat' => 'Sangat Memuaskan'];
+        }
+        if ($avg >= 75) {
+            return ['indeks' => 'B+', 'predikat' => 'Memuaskan'];
+        }
+        if ($avg >= 70) {
+            return ['indeks' => 'B',  'predikat' => 'Baik'];
+        }
+        if ($avg >= 65) {
+            return ['indeks' => 'C+', 'predikat' => 'Cukup Baik'];
+        }
+        if ($avg >= 60) {
+            return ['indeks' => 'C',  'predikat' => 'Cukup'];
+        }
+        if ($avg >= 50) {
+            return ['indeks' => 'D',  'predikat' => 'Kurang'];
+        }
 
         return ['indeks' => 'E', 'predikat' => 'Tidak Lulus'];
     }

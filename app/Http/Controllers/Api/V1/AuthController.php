@@ -7,7 +7,6 @@ use App\Http\Resources\UserResource;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
@@ -25,12 +24,12 @@ class AuthController extends Controller
     {
         $data = $request->validate([
             'identifier' => ['required', 'string', 'max:255'],
-            'password'   => ['required', 'string', 'max:255'],
+            'password' => ['required', 'string', 'max:255'],
         ]);
 
         // Dua pembatas: per identitas+IP (5/menit) dan per IP saja (20/menit).
-        $perIdentity = 'api-login|' . strtolower($data['identifier']) . '|' . $request->ip();
-        $perIp       = 'api-login-ip|' . $request->ip();
+        $perIdentity = 'api-login|'.strtolower($data['identifier']).'|'.$request->ip();
+        $perIp = 'api-login-ip|'.$request->ip();
 
         if (RateLimiter::tooManyAttempts($perIdentity, 5) || RateLimiter::tooManyAttempts($perIp, 20)) {
             $detik = max(RateLimiter::availableIn($perIdentity), RateLimiter::availableIn($perIp));
@@ -47,7 +46,7 @@ class AuthController extends Controller
 
         // Hash::check SELALU dijalankan, walau pengguna tidak ada, supaya waktu respons
         // tidak membocorkan apakah identitas itu terdaftar.
-        $hash  = $user?->password ?? Hash::make(Str::random(16));
+        $hash = $user?->password ?? Hash::make(Str::random(16));
         $valid = Hash::check($data['password'], $hash);
 
         if (! $user || ! $valid) {
@@ -66,10 +65,10 @@ class AuthController extends Controller
 
         return response()->json([
             'data' => [
-                'token'      => $token->plainTextToken,
+                'token' => $token->plainTextToken,
                 'token_type' => 'Bearer',
                 'expires_at' => $token->accessToken->expires_at?->toIso8601String(),
-                'user'       => (new UserResource($user))->resolve(),
+                'user' => (new UserResource($user))->resolve(),
             ],
         ]);
     }
@@ -81,7 +80,7 @@ class AuthController extends Controller
         $request->user()->currentAccessToken()->delete();
 
         return response()->json([
-            'message' => 'Berhasil keluar.'
+            'message' => 'Berhasil keluar.',
         ]);
     }
 

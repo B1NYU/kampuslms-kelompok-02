@@ -18,8 +18,8 @@ return [
 
     // email akun demo => kata sandi baru dari variabel lingkungan
     'accounts' => [
-        'admin@kampuslms.test'     => env('DEMO_ADMIN_PASSWORD'),
-        'dosen@kampuslms.test'     => env('DEMO_DOSEN_PASSWORD'),
+        'admin@kampuslms.test' => env('DEMO_ADMIN_PASSWORD'),
+        'dosen@kampuslms.test' => env('DEMO_DOSEN_PASSWORD'),
         'mahasiswa@kampuslms.test' => env('DEMO_MAHASISWA_PASSWORD'),
     ],
 

@@ -14,10 +14,15 @@ class AttendanceTest extends TestCase
     use RefreshDatabase;
 
     private User $dosen;
+
     private User $dosenLain;
+
     private User $mahasiswaEnrolled;
+
     private User $mahasiswaOutsider;
+
     private Course $course;
+
     private Course $courseLain;
 
     protected function setUp(): void
@@ -33,12 +38,12 @@ class AttendanceTest extends TestCase
 
         $this->course = Course::factory()->create([
             'lecturer_id' => $this->dosen->id,
-            'status'      => 'active',
+            'status' => 'active',
         ]);
 
         $this->courseLain = Course::factory()->create([
             'lecturer_id' => $this->dosenLain->id,
-            'status'      => 'active',
+            'status' => 'active',
         ]);
 
         $this->course->students()->attach($this->mahasiswaEnrolled->id, ['enrolled_at' => now()]);
@@ -54,17 +59,17 @@ class AttendanceTest extends TestCase
     public function test_dosen_bisa_membuat_sesi_presensi_dengan_kode_unik_dan_masa_berlaku(): void
     {
         $response = $this->actingAs($this->dosen)->post(route('dosen.presensi.store'), [
-            'course_id'        => $this->course->id,
-            'title'            => 'Pertemuan 1 - Pengantar Basis Data',
-            'code'             => 'TEST01',
+            'course_id' => $this->course->id,
+            'title' => 'Pertemuan 1 - Pengantar Basis Data',
+            'code' => 'TEST01',
             'duration_minutes' => 30,
-            'description'      => 'Silakan isi presensi dalam 30 menit perkuliahan.',
+            'description' => 'Silakan isi presensi dalam 30 menit perkuliahan.',
         ]);
 
         $this->assertDatabaseHas('attendance_sessions', [
             'course_id' => $this->course->id,
-            'title'     => 'Pertemuan 1 - Pengantar Basis Data',
-            'code'      => 'TEST01',
+            'title' => 'Pertemuan 1 - Pengantar Basis Data',
+            'code' => 'TEST01',
             'is_active' => true,
         ]);
 
@@ -79,8 +84,8 @@ class AttendanceTest extends TestCase
     public function test_dosen_tidak_bisa_membuat_sesi_di_mata_kuliah_dosen_lain(): void
     {
         $response = $this->actingAs($this->dosen)->post(route('dosen.presensi.store'), [
-            'course_id'        => $this->courseLain->id,
-            'title'            => 'Percobaan Ilegal',
+            'course_id' => $this->courseLain->id,
+            'title' => 'Percobaan Ilegal',
             'duration_minutes' => 30,
         ]);
 
@@ -90,13 +95,13 @@ class AttendanceTest extends TestCase
     public function test_mahasiswa_terdaftar_bisa_presensi_dengan_kode_unik_yang_masih_berlaku(): void
     {
         $session = AttendanceSession::create([
-            'course_id'   => $this->course->id,
-            'created_by'  => $this->dosen->id,
-            'title'       => 'Pertemuan 2',
-            'code'        => 'HADIR9',
-            'start_time'  => now(),
-            'expires_at'  => now()->addMinutes(20),
-            'is_active'   => true,
+            'course_id' => $this->course->id,
+            'created_by' => $this->dosen->id,
+            'title' => 'Pertemuan 2',
+            'code' => 'HADIR9',
+            'start_time' => now(),
+            'expires_at' => now()->addMinutes(20),
+            'is_active' => true,
         ]);
 
         $response = $this->actingAs($this->mahasiswaEnrolled)->post(route('mahasiswa.presensi.store'), [
@@ -108,21 +113,21 @@ class AttendanceTest extends TestCase
 
         $this->assertDatabaseHas('attendances', [
             'attendance_session_id' => $session->id,
-            'user_id'               => $this->mahasiswaEnrolled->id,
-            'status'                => 'hadir',
+            'user_id' => $this->mahasiswaEnrolled->id,
+            'status' => 'hadir',
         ]);
     }
 
     public function test_mahasiswa_tidak_bisa_presensi_jika_masa_berlaku_sudah_habis(): void
     {
         $session = AttendanceSession::create([
-            'course_id'   => $this->course->id,
-            'created_by'  => $this->dosen->id,
-            'title'       => 'Pertemuan Selesai',
-            'code'        => 'EXPIRE1',
-            'start_time'  => now()->subHours(2),
-            'expires_at'  => now()->subMinutes(10), // sudah lewat masa berlaku
-            'is_active'   => true,
+            'course_id' => $this->course->id,
+            'created_by' => $this->dosen->id,
+            'title' => 'Pertemuan Selesai',
+            'code' => 'EXPIRE1',
+            'start_time' => now()->subHours(2),
+            'expires_at' => now()->subMinutes(10), // sudah lewat masa berlaku
+            'is_active' => true,
         ]);
 
         $response = $this->actingAs($this->mahasiswaEnrolled)->post(route('mahasiswa.presensi.store'), [
@@ -133,20 +138,20 @@ class AttendanceTest extends TestCase
 
         $this->assertDatabaseMissing('attendances', [
             'attendance_session_id' => $session->id,
-            'user_id'               => $this->mahasiswaEnrolled->id,
+            'user_id' => $this->mahasiswaEnrolled->id,
         ]);
     }
 
     public function test_mahasiswa_tidak_bisa_presensi_jika_sesi_ditutup_manual_oleh_dosen(): void
     {
         $session = AttendanceSession::create([
-            'course_id'   => $this->course->id,
-            'created_by'  => $this->dosen->id,
-            'title'       => 'Sesi Ditutup',
-            'code'        => 'CLOSED2',
-            'start_time'  => now(),
-            'expires_at'  => now()->addMinutes(30),
-            'is_active'   => false, // ditutup dosen
+            'course_id' => $this->course->id,
+            'created_by' => $this->dosen->id,
+            'title' => 'Sesi Ditutup',
+            'code' => 'CLOSED2',
+            'start_time' => now(),
+            'expires_at' => now()->addMinutes(30),
+            'is_active' => false, // ditutup dosen
         ]);
 
         $response = $this->actingAs($this->mahasiswaEnrolled)->post(route('mahasiswa.presensi.store'), [
@@ -157,27 +162,27 @@ class AttendanceTest extends TestCase
 
         $this->assertDatabaseMissing('attendances', [
             'attendance_session_id' => $session->id,
-            'user_id'               => $this->mahasiswaEnrolled->id,
+            'user_id' => $this->mahasiswaEnrolled->id,
         ]);
     }
 
     public function test_mahasiswa_tidak_bisa_presensi_dua_kali_pada_sesi_yang_sama(): void
     {
         $session = AttendanceSession::create([
-            'course_id'   => $this->course->id,
-            'created_by'  => $this->dosen->id,
-            'title'       => 'Pertemuan Dobel',
-            'code'        => 'DOBEL1',
-            'start_time'  => now(),
-            'expires_at'  => now()->addMinutes(30),
-            'is_active'   => true,
+            'course_id' => $this->course->id,
+            'created_by' => $this->dosen->id,
+            'title' => 'Pertemuan Dobel',
+            'code' => 'DOBEL1',
+            'start_time' => now(),
+            'expires_at' => now()->addMinutes(30),
+            'is_active' => true,
         ]);
 
         Attendance::create([
             'attendance_session_id' => $session->id,
-            'user_id'               => $this->mahasiswaEnrolled->id,
-            'status'                => 'hadir',
-            'attended_at'           => now(),
+            'user_id' => $this->mahasiswaEnrolled->id,
+            'status' => 'hadir',
+            'attended_at' => now(),
         ]);
 
         $response = $this->actingAs($this->mahasiswaEnrolled)->post(route('mahasiswa.presensi.store'), [
@@ -191,13 +196,13 @@ class AttendanceTest extends TestCase
     public function test_mahasiswa_yang_tidak_terdaftar_tidak_bisa_presensi(): void
     {
         $session = AttendanceSession::create([
-            'course_id'   => $this->course->id,
-            'created_by'  => $this->dosen->id,
-            'title'       => 'Pertemuan Khusus',
-            'code'        => 'OUTSIDE',
-            'start_time'  => now(),
-            'expires_at'  => now()->addMinutes(30),
-            'is_active'   => true,
+            'course_id' => $this->course->id,
+            'created_by' => $this->dosen->id,
+            'title' => 'Pertemuan Khusus',
+            'code' => 'OUTSIDE',
+            'start_time' => now(),
+            'expires_at' => now()->addMinutes(30),
+            'is_active' => true,
         ]);
 
         $response = $this->actingAs($this->mahasiswaOutsider)->post(route('mahasiswa.presensi.store'), [
@@ -207,20 +212,20 @@ class AttendanceTest extends TestCase
         $response->assertSessionHasErrors('code');
         $this->assertDatabaseMissing('attendances', [
             'attendance_session_id' => $session->id,
-            'user_id'               => $this->mahasiswaOutsider->id,
+            'user_id' => $this->mahasiswaOutsider->id,
         ]);
     }
 
     public function test_dosen_bisa_menutup_dan_membuka_kembali_sesi_presensi(): void
     {
         $session = AttendanceSession::create([
-            'course_id'   => $this->course->id,
-            'created_by'  => $this->dosen->id,
-            'title'       => 'Pertemuan Toggle',
-            'code'        => 'TOGGLE1',
-            'start_time'  => now(),
-            'expires_at'  => now()->addMinutes(30),
-            'is_active'   => true,
+            'course_id' => $this->course->id,
+            'created_by' => $this->dosen->id,
+            'title' => 'Pertemuan Toggle',
+            'code' => 'TOGGLE1',
+            'start_time' => now(),
+            'expires_at' => now()->addMinutes(30),
+            'is_active' => true,
         ]);
 
         $this->actingAs($this->dosen)->post(route('dosen.presensi.toggle', $session));
@@ -233,13 +238,13 @@ class AttendanceTest extends TestCase
     public function test_dosen_bisa_memperpanjang_masa_berlaku_sesi(): void
     {
         $session = AttendanceSession::create([
-            'course_id'   => $this->course->id,
-            'created_by'  => $this->dosen->id,
-            'title'       => 'Pertemuan Extend',
-            'code'        => 'EXTEND1',
-            'start_time'  => now(),
-            'expires_at'  => now()->addMinutes(10),
-            'is_active'   => true,
+            'course_id' => $this->course->id,
+            'created_by' => $this->dosen->id,
+            'title' => 'Pertemuan Extend',
+            'code' => 'EXTEND1',
+            'start_time' => now(),
+            'expires_at' => now()->addMinutes(10),
+            'is_active' => true,
         ]);
 
         $origExpires = $session->expires_at->timestamp;
@@ -255,39 +260,39 @@ class AttendanceTest extends TestCase
     public function test_dosen_bisa_mengubah_status_kehadiran_mahasiswa_secara_manual(): void
     {
         $session = AttendanceSession::create([
-            'course_id'   => $this->course->id,
-            'created_by'  => $this->dosen->id,
-            'title'       => 'Pertemuan Manual',
-            'code'        => 'MANUAL1',
-            'start_time'  => now(),
-            'expires_at'  => now()->addMinutes(30),
-            'is_active'   => true,
+            'course_id' => $this->course->id,
+            'created_by' => $this->dosen->id,
+            'title' => 'Pertemuan Manual',
+            'code' => 'MANUAL1',
+            'start_time' => now(),
+            'expires_at' => now()->addMinutes(30),
+            'is_active' => true,
         ]);
 
         $this->actingAs($this->dosen)->post(route('dosen.presensi.manual', $session), [
             'user_id' => $this->mahasiswaEnrolled->id,
-            'status'  => 'izin',
-            'notes'   => 'Izin ada keperluan keluarga',
+            'status' => 'izin',
+            'notes' => 'Izin ada keperluan keluarga',
         ]);
 
         $this->assertDatabaseHas('attendances', [
             'attendance_session_id' => $session->id,
-            'user_id'               => $this->mahasiswaEnrolled->id,
-            'status'                => 'izin',
-            'notes'                 => 'Izin ada keperluan keluarga',
+            'user_id' => $this->mahasiswaEnrolled->id,
+            'status' => 'izin',
+            'notes' => 'Izin ada keperluan keluarga',
         ]);
     }
 
     public function test_mahasiswa_bisa_presensi_langsung_pada_halaman_mata_kuliah_yang_dibuka(): void
     {
         $session = AttendanceSession::create([
-            'course_id'   => $this->course->id,
-            'created_by'  => $this->dosen->id,
-            'title'       => 'Pertemuan Halaman MK',
-            'code'        => 'MKVALID1',
-            'start_time'  => now(),
-            'expires_at'  => now()->addMinutes(25),
-            'is_active'   => true,
+            'course_id' => $this->course->id,
+            'created_by' => $this->dosen->id,
+            'title' => 'Pertemuan Halaman MK',
+            'code' => 'MKVALID1',
+            'start_time' => now(),
+            'expires_at' => now()->addMinutes(25),
+            'is_active' => true,
         ]);
 
         $response = $this->actingAs($this->mahasiswaEnrolled)
@@ -300,8 +305,8 @@ class AttendanceTest extends TestCase
 
         $this->assertDatabaseHas('attendances', [
             'attendance_session_id' => $session->id,
-            'user_id'               => $this->mahasiswaEnrolled->id,
-            'status'                => 'hadir',
+            'user_id' => $this->mahasiswaEnrolled->id,
+            'status' => 'hadir',
         ]);
     }
 
@@ -312,13 +317,13 @@ class AttendanceTest extends TestCase
 
         // Buat sesi di courseLain
         $sessionLain = AttendanceSession::create([
-            'course_id'   => $this->courseLain->id,
-            'created_by'  => $this->dosenLain->id,
-            'title'       => 'Pertemuan Matkul Lain',
-            'code'        => 'OTHERMK',
-            'start_time'  => now(),
-            'expires_at'  => now()->addMinutes(25),
-            'is_active'   => true,
+            'course_id' => $this->courseLain->id,
+            'created_by' => $this->dosenLain->id,
+            'title' => 'Pertemuan Matkul Lain',
+            'code' => 'OTHERMK',
+            'start_time' => now(),
+            'expires_at' => now()->addMinutes(25),
+            'is_active' => true,
         ]);
 
         // Mahasiswa mencoba memasukkan kode OTHERMK saat berada di halaman $this->course!
@@ -334,7 +339,7 @@ class AttendanceTest extends TestCase
         // Pastikan tidak ada data kehadiran yang tersimpan di sesi courseLain
         $this->assertDatabaseMissing('attendances', [
             'attendance_session_id' => $sessionLain->id,
-            'user_id'               => $this->mahasiswaEnrolled->id,
+            'user_id' => $this->mahasiswaEnrolled->id,
         ]);
     }
 

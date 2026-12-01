@@ -26,12 +26,12 @@ class AssignmentController extends Controller
         abort_unless($course->isViewableBy($user), 403);
 
         $request->validate([
-            'status'   => ['nullable', Rule::in(['draft', 'published'])],
+            'status' => ['nullable', Rule::in(['draft', 'published'])],
             'per_page' => ['nullable', 'integer', 'min:1', 'max:50'],
         ]);
 
         $isStudent = $user->role === 'mahasiswa';
-        $perPage   = max(1, min(50, $request->integer('per_page', 15)));
+        $perPage = max(1, min(50, $request->integer('per_page', 15)));
 
         $query = $course->assignments()
             ->when($isStudent, fn ($q) => $q->where('status', 'published')) // draft tak terlihat mahasiswa
@@ -71,13 +71,13 @@ class AssignmentController extends Controller
 
         // 3. BARU JALANKAN VALIDASI DATA
         $data = $request->validate([
-            'course_id'    => ['required', 'integer', 'exists:courses,id'],
-            'title'        => ['required', 'string', 'max:255'],
+            'course_id' => ['required', 'integer', 'exists:courses,id'],
+            'title' => ['required', 'string', 'max:255'],
             'instructions' => ['required', 'string'],
-            'due_at'       => ['required', 'date'],
-            'max_score'    => ['sometimes', 'integer', 'between:1,100'],
-            'allow_late'   => ['sometimes', 'boolean'],
-            'status'       => ['sometimes', Rule::in(['draft', 'published'])],
+            'due_at' => ['required', 'date'],
+            'max_score' => ['sometimes', 'integer', 'between:1,100'],
+            'allow_late' => ['sometimes', 'boolean'],
+            'status' => ['sometimes', Rule::in(['draft', 'published'])],
         ]);
 
         // Ambil ulang instance course dari data yang ter-validasi
@@ -85,11 +85,11 @@ class AssignmentController extends Controller
 
         // 4. Simpan assignment
         $assignment = $course->assignments()->create([
-            'created_by'   => $request->user()->id,
-            'title'        => $data['title'],
+            'created_by' => $request->user()->id,
+            'title' => $data['title'],
             'instructions' => $data['instructions'],
-            'due_at'       => $data['due_at'],
-            'status'       => $data['status'] ?? 'draft',
+            'due_at' => $data['due_at'],
+            'status' => $data['status'] ?? 'draft',
         ] + Arr::only($data, ['max_score', 'allow_late']));
 
         AssignmentPublished::dispatchIfNewlyPublished($assignment);
@@ -112,12 +112,12 @@ class AssignmentController extends Controller
 
         // course_id sengaja tidak ada: tugas tidak boleh dipindah antar mata kuliah.
         $data = $request->validate([
-            'title'        => [...$presence, 'string', 'max:255'],
+            'title' => [...$presence, 'string', 'max:255'],
             'instructions' => [...$presence, 'string'],
-            'due_at'       => [...$presence, 'date'],
-            'max_score'    => [...$presence, 'integer', 'between:1,100'],
-            'allow_late'   => [...$presence, 'boolean'],
-            'status'       => [...$presence, Rule::in(['draft', 'published'])],
+            'due_at' => [...$presence, 'date'],
+            'max_score' => [...$presence, 'integer', 'between:1,100'],
+            'allow_late' => [...$presence, 'boolean'],
+            'status' => [...$presence, Rule::in(['draft', 'published'])],
         ]);
 
         $statusSebelumnya = $assignment->status;

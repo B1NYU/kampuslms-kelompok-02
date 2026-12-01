@@ -13,8 +13,6 @@ export default defineConfig({
                 'resources/css/mahasiswa/anggota.css',
                 // Fallbacks & JS
                 'resources/css/welcome.css',
-                'resources/css/index.css',
-                'resources/css/course-show.css',
                 'resources/js/app.js',
                 // Mode Mahasiswa JS
                 'resources/js/mahasiswa/anggota.js',

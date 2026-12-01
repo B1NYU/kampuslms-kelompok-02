@@ -60,6 +60,7 @@ class RekapNilaiService
         foreach ($allSubmissions as $sub) {
             if (! $sub->grade) {
                 $waitingCells++;
+
                 continue;
             }
 
@@ -76,7 +77,7 @@ class RekapNilaiService
         $pageStudentIds = $students->pluck('id')->flip();
         $submissions = $allSubmissions
             ->filter(fn ($s) => $pageStudentIds->has($s->user_id))
-            ->keyBy(fn ($s) => $s->user_id . '-' . $s->assignment_id);
+            ->keyBy(fn ($s) => $s->user_id.'-'.$s->assignment_id);
 
         $rows = $students->through(function ($student) use ($assignments, $submissions) {
             $cells = [];
@@ -85,10 +86,11 @@ class RekapNilaiService
             $sumPercent = 0.0;
 
             foreach ($assignments as $assignment) {
-                $sub = $submissions->get($student->id . '-' . $assignment->id);
+                $sub = $submissions->get($student->id.'-'.$assignment->id);
 
                 if (! $sub) {
                     $cells[] = ['state' => 'none'];
+
                     continue;
                 }
 
@@ -96,10 +98,11 @@ class RekapNilaiService
 
                 if (! $sub->grade) {
                     $cells[] = [
-                        'state'         => 'waiting',
-                        'late'          => (bool) $sub->is_late,
+                        'state' => 'waiting',
+                        'late' => (bool) $sub->is_late,
                         'submission_id' => $sub->id,
                     ];
+
                     continue;
                 }
 
@@ -110,28 +113,28 @@ class RekapNilaiService
                 $sumPercent += $percent;
 
                 $cells[] = [
-                    'state'         => 'graded',
-                    'score'         => $score,
-                    'late'          => (bool) $sub->is_late,
+                    'state' => 'graded',
+                    'score' => $score,
+                    'late' => (bool) $sub->is_late,
                     'submission_id' => $sub->id,
                 ];
             }
 
             return [
-                'student'   => $student,
-                'cells'     => $cells,
+                'student' => $student,
+                'cells' => $cells,
                 'submitted' => $submitted,
-                'graded'    => $graded,
-                'average'   => $graded > 0 ? round($sumPercent / $graded, 1) : null,
+                'graded' => $graded,
+                'average' => $graded > 0 ? round($sumPercent / $graded, 1) : null,
             ];
         });
 
         $stats = [
-            'students'    => $students->total(),
+            'students' => $students->total(),
             'assignments' => $assignments->count(),
-            'graded'      => $gradedCells,
-            'waiting'     => $waitingCells,
-            'average'     => $gradedCells > 0 ? round($sumPercentAll / $gradedCells, 1) : null,
+            'graded' => $gradedCells,
+            'waiting' => $waitingCells,
+            'average' => $gradedCells > 0 ? round($sumPercentAll / $gradedCells, 1) : null,
         ];
 
         return compact('courses', 'assignments', 'rows', 'stats');

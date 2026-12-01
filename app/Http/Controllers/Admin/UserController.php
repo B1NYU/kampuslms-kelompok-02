@@ -12,7 +12,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
-
 class UserController extends Controller
 {
     private const ROLES = ['admin', 'dosen', 'mahasiswa'];
@@ -25,7 +24,7 @@ class UserController extends Controller
         $userList = User::withTrashed()
             ->when(in_array($role, self::ROLES, true), fn ($q) => $q->where('role', $role))
             ->when($search !== '', function ($q) use ($search) {
-                $like = '%' . $search . '%';
+                $like = '%'.$search.'%';
                 $q->where(function ($sq) use ($like) {
                     $sq->where('name', 'like', $like)
                         ->orWhere('nim_nip', 'like', $like)

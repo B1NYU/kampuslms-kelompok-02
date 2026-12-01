@@ -21,9 +21,9 @@ class AkunKataSandiController extends Controller
     {
         $request->validate([
             'current_password' => ['required', 'current_password'],
-            'password'         => ['required', 'confirmed', 'different:current_password', KataSandi::aturan()],
+            'password' => ['required', 'confirmed', 'different:current_password', KataSandi::aturan()],
         ], KataSandi::pesan() + [
-            'current_password.required'         => 'Kata sandi saat ini wajib diisi.',
+            'current_password.required' => 'Kata sandi saat ini wajib diisi.',
             'current_password.current_password' => 'Kata sandi saat ini salah.',
         ]);
 

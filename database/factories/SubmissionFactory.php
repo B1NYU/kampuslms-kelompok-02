@@ -13,8 +13,8 @@ class SubmissionFactory extends Factory
         return [
             'assignment_id' => Assignment::factory(),
             'user_id' => User::factory()->mahasiswa(),
-            'file_path' => 'submissions/' . fake()->uuid() . '.pdf',
-            'original_name' => fake()->slug(3) . '.pdf',
+            'file_path' => 'submissions/'.fake()->uuid().'.pdf',
+            'original_name' => fake()->slug(3).'.pdf',
             'file_size' => fake()->numberBetween(50_000, 5_000_000),
             'note' => fake()->optional(0.4)->sentence(),
             'submitted_at' => now(),

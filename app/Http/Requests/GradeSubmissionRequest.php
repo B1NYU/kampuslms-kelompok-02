@@ -19,7 +19,7 @@ class GradeSubmissionRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'score'    => ['required', 'numeric', 'min:0', 'max:'.$this->maxScore()],
+            'score' => ['required', 'numeric', 'min:0', 'max:'.$this->maxScore()],
             'feedback' => ['required', 'string', 'max:2000'],
         ];
     }
@@ -27,12 +27,12 @@ class GradeSubmissionRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'score.required'    => 'Nilai wajib diisi.',
-            'score.numeric'     => 'Nilai harus berupa angka.',
-            'score.min'         => 'Nilai minimal 0.',
-            'score.max'         => 'Nilai maksimal '.$this->maxScore().'.',
+            'score.required' => 'Nilai wajib diisi.',
+            'score.numeric' => 'Nilai harus berupa angka.',
+            'score.min' => 'Nilai minimal 0.',
+            'score.max' => 'Nilai maksimal '.$this->maxScore().'.',
             'feedback.required' => 'Feedback wajib diisi.',
-            'feedback.max'      => 'Feedback maksimal 2000 karakter.',
+            'feedback.max' => 'Feedback maksimal 2000 karakter.',
         ];
     }
 

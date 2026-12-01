@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Support\DosenDashboardStats;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
@@ -39,16 +40,16 @@ class StudentController extends Controller
         $students = $currentCourse
             ? $currentCourse->students()
                 ->when($search !== '', function ($q) use ($search) {
-                    $like = '%' . $search . '%';
+                    $like = '%'.$search.'%';
                     $q->where(function ($sq) use ($like) {
                         $sq->where('users.name', 'like', $like)
-                           ->orWhere('users.nim_nip', 'like', $like);
+                            ->orWhere('users.nim_nip', 'like', $like);
                     });
                 })
                 ->orderBy('users.name')
                 ->paginate(10)
                 ->withQueryString()
-            : new \Illuminate\Pagination\LengthAwarePaginator([], 0, 10);
+            : new LengthAwarePaginator([], 0, 10);
 
         return view('dosen.mahasiswa', compact('courses', 'registeredStudents', 'selectedCode', 'students', 'search'));
     }
@@ -61,11 +62,11 @@ class StudentController extends Controller
     {
         $data = $request->validate([
             'course_id' => ['required', 'integer', 'exists:courses,id'],
-            'nim'       => ['required', 'string', 'max:50'],
+            'nim' => ['required', 'string', 'max:50'],
         ], [
             'course_id.required' => 'Silakan pilih mata kuliah.',
-            'course_id.exists'   => 'Mata kuliah yang dipilih tidak ditemukan.',
-            'nim.required'       => 'NIM wajib diisi.',
+            'course_id.exists' => 'Mata kuliah yang dipilih tidak ditemukan.',
+            'nim.required' => 'NIM wajib diisi.',
         ]);
 
         $course = Course::findOrFail($data['course_id']);

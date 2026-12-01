@@ -33,7 +33,7 @@ class AssignmentPolicy
         $course = $assignment->course;
 
         // Jika course tidak ditemukan (misal: assignment dummy/orphan), tolak akses (403)
-        if (!$course) {
+        if (! $course) {
             return false;
         }
 
@@ -54,7 +54,7 @@ class AssignmentPolicy
 
     public function update(User $user, Assignment $assignment): bool
     {
-        if (!$assignment->course) {
+        if (! $assignment->course) {
             return false;
         }
 
@@ -68,7 +68,7 @@ class AssignmentPolicy
      */
     public function delete(User $user, Assignment $assignment): bool|Response
     {
-        if (!$assignment->course || !$this->canManageCourseContent($user, $assignment->course)) {
+        if (! $assignment->course || ! $this->canManageCourseContent($user, $assignment->course)) {
             return false;
         }
 

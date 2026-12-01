@@ -35,12 +35,19 @@ class NotifikasiTest extends TestCase
     use RefreshDatabase;
 
     private User $dosen;
+
     private User $dosenLain;
+
     private User $admin;
+
     private User $mhs1;
+
     private User $mhs2;
+
     private User $mhs3;
+
     private User $luar;
+
     private Course $course;
 
     protected function setUp(): void
@@ -48,13 +55,13 @@ class NotifikasiTest extends TestCase
         parent::setUp();
         $this->withoutVite();
 
-        $this->dosen     = User::factory()->dosen()->create();
+        $this->dosen = User::factory()->dosen()->create();
         $this->dosenLain = User::factory()->dosen()->create();
-        $this->admin     = User::factory()->admin()->create();
-        $this->mhs1      = User::factory()->mahasiswa()->create(['name' => 'Mhs Satu']);
-        $this->mhs2      = User::factory()->mahasiswa()->create();
-        $this->mhs3      = User::factory()->mahasiswa()->create();
-        $this->luar      = User::factory()->mahasiswa()->create();
+        $this->admin = User::factory()->admin()->create();
+        $this->mhs1 = User::factory()->mahasiswa()->create(['name' => 'Mhs Satu']);
+        $this->mhs2 = User::factory()->mahasiswa()->create();
+        $this->mhs3 = User::factory()->mahasiswa()->create();
+        $this->luar = User::factory()->mahasiswa()->create();
 
         $this->course = Course::factory()->create(['lecturer_id' => $this->dosen->id, 'status' => 'active', 'name' => 'Pemrograman Web']);
         foreach ([$this->mhs1, $this->mhs2, $this->mhs3] as $m) {
@@ -76,7 +83,7 @@ class NotifikasiTest extends TestCase
     {
         return Assignment::factory()->create([
             'course_id' => ($course ?? $this->course)->id, 'created_by' => $this->dosen->id,
-            'status' => $status, 'due_at' => now()->addWeek(), 'title' => 'Judul ' . Str::random(5),
+            'status' => $status, 'due_at' => now()->addWeek(), 'title' => 'Judul '.Str::random(5),
         ]);
     }
 
@@ -153,7 +160,7 @@ class NotifikasiTest extends TestCase
         Event::assertDispatchedTimes(AssignmentPublished::class, 1);
 
         $draft = $this->buatTugas('draft');
-        $this->sebagai($this->admin)->put('/admin/tugas/' . $draft->id, ['course_id' => $this->course->id] + $this->dataTugas('published'));
+        $this->sebagai($this->admin)->put('/admin/tugas/'.$draft->id, ['course_id' => $this->course->id] + $this->dataTugas('published'));
         Event::assertDispatchedTimes(AssignmentPublished::class, 2);
 
         // API: buat published, lalu PATCH draft -> published.
@@ -164,7 +171,7 @@ class NotifikasiTest extends TestCase
 
         $draft2 = $this->buatTugas('draft');
         $this->app['auth']->forgetGuards();
-        $this->withToken($token)->patchJson('/api/v1/assignments/' . $draft2->id, ['status' => 'published'])->assertOk();
+        $this->withToken($token)->patchJson('/api/v1/assignments/'.$draft2->id, ['status' => 'published'])->assertOk();
         Event::assertDispatchedTimes(AssignmentPublished::class, 4);
     }
 
@@ -214,7 +221,7 @@ class NotifikasiTest extends TestCase
             'course_name' => 'Pemrograman Web', 'title' => 'Tugas Baru Uji',
             'due_at' => $tugas->due_at->toIso8601String(),
             'message' => 'Tugas baru di Pemrograman Web: Tugas Baru Uji',
-            'url' => '/assignments/' . $tugas->id,
+            'url' => '/assignments/'.$tugas->id,
         ], $n->data);
         $this->assertNull($n->read_at);
     }
@@ -363,7 +370,7 @@ class NotifikasiTest extends TestCase
         $this->assertSame(GradeReceivedNotification::class, $n->type);
         $this->assertSame('grade_received', $n->data['kind']);
         $this->assertFalse($n->data['regraded']);
-        $this->assertSame('/submissions/' . $sub->id, $n->data['url']);
+        $this->assertSame('/submissions/'.$sub->id, $n->data['url']);
 
         // Pemeriksaan pada data MENTAH di database, bukan pada objek.
         $mentah = DB::table('notifications')->where('id', $n->id)->value('data');

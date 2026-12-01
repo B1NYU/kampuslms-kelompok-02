@@ -14,7 +14,7 @@ class AssignmentFactory extends Factory
             'course_id' => Course::factory(),
             'session' => fake()->numberBetween(1, 7),
             'created_by' => User::factory()->dosen(),
-            'title' => 'Tugas ' . ucfirst(fake()->words(3, true)),
+            'title' => 'Tugas '.ucfirst(fake()->words(3, true)),
             'instructions' => fake()->paragraphs(2, true),
             'due_at' => fake()->dateTimeBetween('-1 week', '+2 weeks'),
             'max_score' => 100,

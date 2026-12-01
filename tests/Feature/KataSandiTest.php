@@ -23,10 +23,13 @@ class KataSandiTest extends TestCase
     use RefreshDatabase;
 
     private const LAMA = 'passwordlama1';
+
     private const BARU = 'KataBaru2026';
 
     private User $mhs;
+
     private User $dosen;
+
     private User $admin;
 
     protected function setUp(): void
@@ -34,7 +37,7 @@ class KataSandiTest extends TestCase
         parent::setUp();
         $this->withoutVite();
 
-        $this->mhs   = User::factory()->mahasiswa()->create(['password' => self::LAMA, 'nim_nip' => '10240001']);
+        $this->mhs = User::factory()->mahasiswa()->create(['password' => self::LAMA, 'nim_nip' => '10240001']);
         $this->dosen = User::factory()->dosen()->create(['password' => self::LAMA, 'nim_nip' => 'NIP-777']);
         $this->admin = User::factory()->admin()->create(['password' => self::LAMA]);
     }
@@ -86,7 +89,7 @@ class KataSandiTest extends TestCase
 
             $this->assertSame('Atur Ulang Kata Sandi KampusLMS', $mail->subject);
             $this->assertSame('Atur Ulang Kata Sandi', $mail->actionText);
-            $this->assertStringContainsString('/reset-sandi/' . $n->token, $mail->actionUrl);
+            $this->assertStringContainsString('/reset-sandi/'.$n->token, $mail->actionUrl);
             $this->assertStringContainsString(urlencode($this->mhs->email), $mail->actionUrl);
 
             return true;
@@ -161,10 +164,10 @@ class KataSandiTest extends TestCase
 
     public function test_form_reset_tampil_dengan_token_dan_tidak_membocorkan_referer(): void
     {
-        $this->get(route('password.reset', ['token' => 'abc123']) . '?email=' . urlencode($this->mhs->email))
+        $this->get(route('password.reset', ['token' => 'abc123']).'?email='.urlencode($this->mhs->email))
             ->assertOk()
             ->assertSee('name="token" value="abc123"', false)
-            ->assertSee('name="email" value="' . $this->mhs->email . '"', false)
+            ->assertSee('name="email" value="'.$this->mhs->email.'"', false)
             ->assertSee('<meta name="referrer" content="no-referrer">', false);
     }
 
@@ -388,7 +391,7 @@ class KataSandiTest extends TestCase
         $kode = [];
         for ($i = 0; $i < 7; $i++) {
             $kode[] = $this->actingAs($this->mhs)->put(route('akun.kata-sandi.update'), [
-                'current_password' => 'tebakan' . $i, 'password' => self::BARU, 'password_confirmation' => self::BARU,
+                'current_password' => 'tebakan'.$i, 'password' => self::BARU, 'password_confirmation' => self::BARU,
             ])->status();
         }
 

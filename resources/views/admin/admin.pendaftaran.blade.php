@@ -59,19 +59,19 @@
 
             {{-- Pesan hasil aksi --}}
             @if (session('success'))
-                <div class="text-xs sm:text-sm font-bold px-4 py-3 rounded-xl shadow-xs bg-emerald-50 text-emerald-700 border border-emerald-200/80 flex items-center gap-2">
-                    <span>✅</span>
+                <div class="text-xs sm:text-sm font-bold px-4 py-3 rounded-xl shadow-xs bg-emerald-50 text-emerald-800 border-l-4 border-emerald-500 flex items-center justify-between gap-3">
                     <span>{{ session('success') }}</span>
+                    <button type="button" onclick="this.parentElement.remove()" class="text-emerald-800 hover:text-emerald-950 text-lg font-black leading-none cursor-pointer" aria-label="Tutup pesan">&times;</button>
                 </div>
             @endif
             @if ($errors->any())
-                <div class="text-xs sm:text-sm font-bold px-4 py-3 rounded-xl shadow-xs bg-rose-50 text-rose-700 border border-rose-200/80 flex flex-col gap-1">
-                    @foreach ($errors->all() as $error)
-                        <div class="flex items-center gap-2">
-                            <span>⚠️</span>
+                <div class="text-xs sm:text-sm font-bold px-4 py-3 rounded-xl shadow-xs bg-rose-50 text-rose-800 border-l-4 border-rose-500 flex items-start justify-between gap-3">
+                    <div class="flex flex-col gap-1">
+                        @foreach ($errors->all() as $error)
                             <span>{{ $error }}</span>
-                        </div>
-                    @endforeach
+                        @endforeach
+                    </div>
+                    <button type="button" onclick="this.parentElement.remove()" class="text-rose-800 hover:text-rose-950 text-lg font-black leading-none cursor-pointer" aria-label="Tutup pesan">&times;</button>
                 </div>
             @endif
 
@@ -169,7 +169,7 @@
                                                       onsubmit="return confirm('Batalkan pendaftaran {{ e($row->name) }} dari {{ e($mkCode) }}?')">
                                                     @csrf
                                                     @method('DELETE')
-                                                    <button type="submit" class="p-2 rounded-xl border border-slate-200/80 bg-white text-slate-600 hover:text-rose-600 hover:border-rose-300 hover:bg-rose-50/60 shadow-xs transition-all cursor-pointer" title="Batalkan pendaftaran">
+                                                    <button type="submit" class="p-2 rounded-xl border border-rose-200 bg-rose-50/70 text-rose-600 hover:text-white hover:border-rose-600 hover:bg-rose-600 shadow-xs transition-all cursor-pointer" title="Batalkan pendaftaran">
                                                         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                                             <polyline points="3 6 5 6 21 6"></polyline>
                                                             <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path>
@@ -182,19 +182,47 @@
                                 </td>
                             </tr>
                             @empty
-                            <tr>
-                                <td colspan="4" class="text-center py-12 text-slate-400 font-semibold">
-                                    <div class="flex flex-col items-center justify-center gap-2">
-                                        <svg class="w-8 h-8 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                                            <circle cx="9" cy="7" r="4"></circle>
-                                            <polyline points="16 11 18 13 22 9"></polyline>
-                                        </svg>
-                                        <span>Belum ada pendaftaran mata kuliah.</span>
+                            <tr id="enrollEmptyDbRow">
+                                <td colspan="4" class="text-center py-10 px-4">
+                                    <div class="flex flex-col items-center justify-center max-w-sm mx-auto">
+                                        @if ($selectedCode !== 'all')
+                                            <svg class="w-10 h-10 text-slate-300 mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                <circle cx="11" cy="11" r="8"></circle>
+                                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                            </svg>
+                                            <p class="text-sm font-extrabold text-slate-700">Data tidak ditemukan untuk filter mata kuliah ini.</p>
+                                            <p class="text-xs text-slate-500 mt-1">Belum ada mahasiswa terdaftar pada mata kuliah {{ $selectedCode }}.</p>
+                                            <a href="{{ route('admin.pendaftaran') }}" class="mt-3 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-all">
+                                                Reset Filter
+                                            </a>
+                                        @else
+                                            <svg class="w-10 h-10 text-slate-300 mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                                <circle cx="9" cy="7" r="4"></circle>
+                                                <polyline points="16 11 18 13 22 9"></polyline>
+                                            </svg>
+                                            <p class="text-sm font-extrabold text-slate-700">Belum ada pendaftaran mata kuliah.</p>
+                                            <p class="text-xs text-slate-500 mt-1">Klik 'Daftarkan Mahasiswa' untuk menambahkan peserta kelas.</p>
+                                        @endif
                                     </div>
                                 </td>
                             </tr>
                             @endforelse
+                            <tr id="enrollSearchEmptyRow" style="display: none;">
+                                <td colspan="4" class="text-center py-10 px-4">
+                                    <div class="flex flex-col items-center justify-center max-w-sm mx-auto">
+                                        <svg class="w-10 h-10 text-slate-300 mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="11" cy="11" r="8"></circle>
+                                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                        </svg>
+                                        <p class="text-sm font-extrabold text-slate-700">Data tidak ditemukan untuk filter atau pencarian ini.</p>
+                                        <p class="text-xs text-slate-500 mt-1">Coba ubah kata kunci pencarian mahasiswa atau mata kuliah.</p>
+                                        <button type="button" id="btnResetEnrollSearch" class="mt-3 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-all cursor-pointer">
+                                            Reset Filter
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -247,12 +275,9 @@
                 <!-- Modal Body -->
                 <div class="p-5 sm:p-6 overflow-y-auto flex-1">
                     @if ($errors->any())
-                        <div class="mb-4 text-xs font-bold px-3.5 py-2.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200">
+                        <div class="mb-4 text-xs font-bold px-3.5 py-2.5 rounded-xl bg-rose-50 text-rose-800 border-l-4 border-rose-500 flex flex-col gap-1">
                             @foreach ($errors->all() as $error)
-                                <div class="flex items-center gap-2">
-                                    <span>⚠️</span>
-                                    <span>{{ $error }}</span>
-                                </div>
+                                <span>{{ $error }}</span>
                             @endforeach
                         </div>
                     @endif

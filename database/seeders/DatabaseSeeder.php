@@ -63,7 +63,7 @@ class DatabaseSeeder extends Seeder
         $semuaMahasiswa = collect([$demoMahasiswa])->merge($mahasiswaLain);
 
         $this->command?->info(
-            'Users: 1 admin, ' . $semuaDosen->count() . ' dosen, ' . $semuaMahasiswa->count() . ' mahasiswa.'
+            'Users: 1 admin, '.$semuaDosen->count().' dosen, '.$semuaMahasiswa->count().' mahasiswa.'
         );
 
         // Mata kuliah 1 diampu Dosen Demo, mata kuliah 2 diampu Dosen B (tetap, agar
@@ -188,8 +188,8 @@ class DatabaseSeeder extends Seeder
 
                 $submittedAt = $isPastDeadline
                     ? ($isLate
-                        ? (clone $assignment->due_at)->modify('+' . random_int(1, 4) . ' days')
-                        : (clone $assignment->due_at)->modify('-' . random_int(1, 6) . ' days'))
+                        ? (clone $assignment->due_at)->modify('+'.random_int(1, 4).' days')
+                        : (clone $assignment->due_at)->modify('-'.random_int(1, 6).' days'))
                     : now()->subDays(random_int(0, 5));
 
                 $submission = Submission::factory()->create([
@@ -203,7 +203,7 @@ class DatabaseSeeder extends Seeder
             }
         }
 
-        $this->command?->info('Total submission dibuat: ' . $allSubmissions->count());
+        $this->command?->info('Total submission dibuat: '.$allSubmissions->count());
 
         $jumlahDinilai = (int) round($allSubmissions->count() * 0.6);
         $jumlahDinilai = min($jumlahDinilai, $allSubmissions->count());
@@ -215,7 +215,7 @@ class DatabaseSeeder extends Seeder
             Grade::factory()->create([
                 'submission_id' => $submission->id,
                 'graded_by' => $assignment->created_by,
-                'graded_at' => (clone $submission->submitted_at)->modify('+' . random_int(1, 5) . ' days'),
+                'graded_at' => (clone $submission->submitted_at)->modify('+'.random_int(1, 5).' days'),
             ]);
         }
 
@@ -236,7 +236,7 @@ class DatabaseSeeder extends Seeder
             '<< /Type /Catalog /Pages 2 0 R >>',
             '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
             '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>',
-            '<< /Length ' . strlen($isi) . " >>\nstream\n{$isi}\nendstream",
+            '<< /Length '.strlen($isi)." >>\nstream\n{$isi}\nendstream",
             '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
         ];
 
@@ -244,14 +244,14 @@ class DatabaseSeeder extends Seeder
         $offset = [];
         foreach ($objek as $i => $o) {
             $offset[$i + 1] = strlen($pdf);
-            $pdf .= ($i + 1) . " 0 obj\n{$o}\nendobj\n";
+            $pdf .= ($i + 1)." 0 obj\n{$o}\nendobj\n";
         }
         $xref = strlen($pdf);
-        $pdf .= "xref\n0 " . (count($objek) + 1) . "\n0000000000 65535 f \n";
+        $pdf .= "xref\n0 ".(count($objek) + 1)."\n0000000000 65535 f \n";
         foreach ($offset as $o) {
             $pdf .= sprintf("%010d 00000 n \n", $o);
         }
 
-        return $pdf . "trailer\n<< /Size " . (count($objek) + 1) . " /Root 1 0 R >>\nstartxref\n{$xref}\n%%EOF";
+        return $pdf."trailer\n<< /Size ".(count($objek) + 1)." /Root 1 0 R >>\nstartxref\n{$xref}\n%%EOF";
     }
 }

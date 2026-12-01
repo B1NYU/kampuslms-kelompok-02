@@ -10,7 +10,6 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class AttendanceController extends Controller
@@ -61,18 +60,18 @@ class AttendanceController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([
-            'course_id'        => ['required', 'integer', 'exists:courses,id'],
-            'title'            => ['required', 'string', 'max:255'],
-            'code'             => ['nullable', 'string', 'min:6', 'max:16', 'alpha_num', 'unique:attendance_sessions,code'],
+            'course_id' => ['required', 'integer', 'exists:courses,id'],
+            'title' => ['required', 'string', 'max:255'],
+            'code' => ['nullable', 'string', 'min:6', 'max:16', 'alpha_num', 'unique:attendance_sessions,code'],
             'duration_minutes' => ['required', 'integer', 'min:1', 'max:1440'],
-            'description'      => ['nullable', 'string', 'max:1000'],
+            'description' => ['nullable', 'string', 'max:1000'],
         ], [
-            'course_id.required'        => 'Mata kuliah wajib dipilih.',
-            'title.required'            => 'Judul atau topik pertemuan wajib diisi.',
-            'code.min'                  => 'Kode unik presensi minimal terdiri dari 6 karakter.',
-            'code.unique'               => 'Kode unik presensi sudah digunakan. Silakan gunakan kode lain atau kosongkan untuk otomatis.',
+            'course_id.required' => 'Mata kuliah wajib dipilih.',
+            'title.required' => 'Judul atau topik pertemuan wajib diisi.',
+            'code.min' => 'Kode unik presensi minimal terdiri dari 6 karakter.',
+            'code.unique' => 'Kode unik presensi sudah digunakan. Silakan gunakan kode lain atau kosongkan untuk otomatis.',
             'duration_minutes.required' => 'Masa berlaku wajib ditentukan.',
-            'duration_minutes.min'      => 'Masa berlaku minimal 1 menit.',
+            'duration_minutes.min' => 'Masa berlaku minimal 1 menit.',
         ]);
 
         $course = Course::findOrFail($data['course_id']);
@@ -89,14 +88,14 @@ class AttendanceController extends Controller
         $expiresAt = $startTime->copy()->addMinutes($duration);
 
         $session = AttendanceSession::create([
-            'course_id'   => $course->id,
-            'created_by'  => $request->user()->id,
-            'title'       => trim($data['title']),
-            'code'        => $code,
+            'course_id' => $course->id,
+            'created_by' => $request->user()->id,
+            'title' => trim($data['title']),
+            'code' => $code,
             'description' => $data['description'] ? trim($data['description']) : null,
-            'start_time'  => $startTime,
-            'expires_at'  => $expiresAt,
-            'is_active'   => true,
+            'start_time' => $startTime,
+            'expires_at' => $expiresAt,
+            'is_active' => true,
         ]);
 
         return redirect()
@@ -130,11 +129,11 @@ class AttendanceController extends Controller
             if ($attendancesByUser->has($student->id)) {
                 $att = $attendancesByUser->get($student->id);
                 $attendedList[] = [
-                    'student'     => $student,
-                    'status'      => $att->status,
+                    'student' => $student,
+                    'status' => $att->status,
                     'attended_at' => $att->attended_at,
-                    'notes'       => $att->notes,
-                    'attendance'  => $att,
+                    'notes' => $att->notes,
+                    'attendance' => $att,
                 ];
             } else {
                 $unattendedList[] = [
@@ -213,8 +212,8 @@ class AttendanceController extends Controller
 
         $data = $request->validate([
             'user_id' => ['required', 'integer', 'exists:users,id'],
-            'status'  => ['required', 'string', 'in:hadir,izin,sakit,alpa'],
-            'notes'   => ['nullable', 'string', 'max:255'],
+            'status' => ['required', 'string', 'in:hadir,izin,sakit,alpa'],
+            'notes' => ['nullable', 'string', 'max:255'],
         ]);
 
         $student = User::where('id', $data['user_id'])->where('role', 'mahasiswa')->firstOrFail();
@@ -227,16 +226,16 @@ class AttendanceController extends Controller
         Attendance::updateOrCreate(
             [
                 'attendance_session_id' => $session->id,
-                'user_id'               => $student->id,
+                'user_id' => $student->id,
             ],
             [
-                'status'      => $data['status'],
+                'status' => $data['status'],
                 'attended_at' => now(),
-                'notes'       => $data['notes'] ? trim($data['notes']) : null,
+                'notes' => $data['notes'] ? trim($data['notes']) : null,
             ]
         );
 
-        return back()->with('success', "Kehadiran untuk {$student->name} ({$student->nim_nip}) berhasil diperbarui menjadi " . strtoupper($data['status']) . ".");
+        return back()->with('success', "Kehadiran untuk {$student->name} ({$student->nim_nip}) berhasil diperbarui menjadi ".strtoupper($data['status']).'.');
     }
 
     /**

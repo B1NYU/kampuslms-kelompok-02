@@ -21,13 +21,21 @@ class MahasiswaMateriTugasTest extends TestCase
     use RefreshDatabase;
 
     private User $dosen;
+
     private User $dosenLain;
+
     private User $admin;
+
     private User $budi;
+
     private User $outsider;
+
     private Course $course;
+
     private Course $courseLain;
+
     private Assignment $tugas;
+
     private Assignment $draft;
 
     protected function setUp(): void
@@ -36,13 +44,13 @@ class MahasiswaMateriTugasTest extends TestCase
         Storage::fake('local');
         $this->withoutVite(); // tes tidak butuh hasil build npm
 
-        $this->dosen     = User::factory()->dosen()->create();
+        $this->dosen = User::factory()->dosen()->create();
         $this->dosenLain = User::factory()->dosen()->create();
-        $this->admin     = User::factory()->admin()->create();
-        $this->budi      = User::factory()->mahasiswa()->create(['name' => 'Budi']);
-        $this->outsider  = User::factory()->mahasiswa()->create(['name' => 'Orang Luar']);
+        $this->admin = User::factory()->admin()->create();
+        $this->budi = User::factory()->mahasiswa()->create(['name' => 'Budi']);
+        $this->outsider = User::factory()->mahasiswa()->create(['name' => 'Orang Luar']);
 
-        $this->course     = Course::factory()->create(['lecturer_id' => $this->dosen->id, 'name' => 'Pemrograman Web']);
+        $this->course = Course::factory()->create(['lecturer_id' => $this->dosen->id, 'name' => 'Pemrograman Web']);
         $this->courseLain = Course::factory()->create(['lecturer_id' => $this->dosenLain->id, 'name' => 'Kecerdasan Buatan']);
         $this->course->students()->attach($this->budi->id, ['enrolled_at' => now()]);
 
@@ -56,7 +64,7 @@ class MahasiswaMateriTugasTest extends TestCase
 
     private function materi(array $override = []): Material
     {
-        $path = 'materials/' . $this->course->id . '/modul.pdf';
+        $path = 'materials/'.$this->course->id.'/modul.pdf';
         Storage::disk('local')->put($path, '%PDF-1.4 isi-materi');
 
         return Material::factory()->create(array_merge([
@@ -362,10 +370,10 @@ class MahasiswaMateriTugasTest extends TestCase
     {
         $this->actingAs($this->dosen)->post(route('dosen.materi.store'), [
             'course_id' => $this->course->id,
-            'session'   => 5,
-            'title'     => 'Modul Lima',
-            'type'      => 'file',
-            'file'      => UploadedFile::fake()->createWithContent('lima.pdf', "%PDF-1.4\n%%EOF"),
+            'session' => 5,
+            'title' => 'Modul Lima',
+            'type' => 'file',
+            'file' => UploadedFile::fake()->createWithContent('lima.pdf', "%PDF-1.4\n%%EOF"),
         ])->assertSessionHasNoErrors();
 
         $this->assertDatabaseHas('materials', ['title' => 'Modul Lima', 'session' => 5]);

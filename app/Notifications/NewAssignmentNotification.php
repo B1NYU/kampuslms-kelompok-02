@@ -34,14 +34,14 @@ class NewAssignmentNotification extends Notification implements ShouldQueue
     public function toDatabase(object $notifiable): array
     {
         return [
-            'kind'          => 'assignment_published',
+            'kind' => 'assignment_published',
             'assignment_id' => $this->assignment->id,
-            'course_id'     => $this->assignment->course_id,
-            'course_name'   => $this->assignment->course->name,
-            'title'         => $this->assignment->title,
-            'due_at'        => $this->assignment->due_at->toIso8601String(),
-            'message'       => "Tugas baru di {$this->assignment->course->name}: {$this->assignment->title}",
-            'url'           => route('assignments.show', $this->assignment, false),
+            'course_id' => $this->assignment->course_id,
+            'course_name' => $this->assignment->course->name,
+            'title' => $this->assignment->title,
+            'due_at' => $this->assignment->due_at->toIso8601String(),
+            'message' => "Tugas baru di {$this->assignment->course->name}: {$this->assignment->title}",
+            'url' => route('assignments.show', $this->assignment, false),
         ];
     }
 
@@ -49,7 +49,7 @@ class NewAssignmentNotification extends Notification implements ShouldQueue
     {
         Log::error('Notifikasi tugas baru gagal dikirim.', [
             'assignment_id' => $this->assignment->getKey(),
-            'error'         => $exception->getMessage(),
+            'error' => $exception->getMessage(),
         ]);
     }
 }

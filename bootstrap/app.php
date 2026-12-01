@@ -1,11 +1,13 @@
 <?php
 
+use App\Http\Middleware\EnsureUserHasRole;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -17,7 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->alias([
-            'role' => \App\Http\Middleware\EnsureUserHasRole::class,
+            'role' => EnsureUserHasRole::class,
         ]);
         $middleware->trustProxies(at: '*');
     })
@@ -32,7 +34,7 @@ return Application::configure(basePath: dirname(__DIR__))
             if ($request->is('api/*')) {
                 return response()->json([
                     'message' => 'Data yang diberikan tidak valid.',
-                    'errors'  => $e->errors(),
+                    'errors' => $e->errors(),
                 ], 422);
             }
         });
@@ -48,7 +50,7 @@ return Application::configure(basePath: dirname(__DIR__))
         //       lewat Response::denyWithStatus(409, ...). Pesannya sudah ramah pengguna:
         //       API → JSON {"message": ...}; web → kembali ke halaman asal dengan flash 'error'
         //       (konvensi yang sama dengan controller lama).
-        $exceptions->render(function (\Symfony\Component\HttpKernel\Exception\HttpExceptionInterface $e, Request $request) {
+        $exceptions->render(function (HttpExceptionInterface $e, Request $request) {
             if ($e->getStatusCode() !== 409) {
                 return null;
             }
@@ -62,7 +64,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // 403 / 429 / 405 — dari abort(), AuthorizationException, throttle, dll.
         // Selalu JSON bersih tanpa stack trace (walau APP_DEBUG=true).
-        $exceptions->render(function (\Symfony\Component\HttpKernel\Exception\HttpExceptionInterface $e, Request $request) {
+        $exceptions->render(function (HttpExceptionInterface $e, Request $request) {
             if (! $request->is('api/*')) {
                 return null;
             }

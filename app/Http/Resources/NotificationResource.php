@@ -18,15 +18,15 @@ class NotificationResource extends JsonResource
         $data = (array) $this->data;
 
         return [
-            'id'            => $this->id,
-            'kind'          => (string) ($data['kind'] ?? 'umum'),
-            'message'       => (string) ($data['message'] ?? 'Notifikasi baru'),
-            'course'        => (string) ($data['course_name'] ?? ''),
+            'id' => $this->id,
+            'kind' => (string) ($data['kind'] ?? 'umum'),
+            'message' => (string) ($data['message'] ?? 'Notifikasi baru'),
+            'course' => (string) ($data['course_name'] ?? ''),
             'assignment_id' => $data['assignment_id'] ?? null,
             'submission_id' => $data['submission_id'] ?? null,
-            'is_read'       => $this->read_at !== null,
-            'read_at'       => $this->read_at?->toIso8601String(),
-            'created_at'    => $this->created_at?->toIso8601String(),
+            'is_read' => $this->read_at !== null,
+            'read_at' => $this->read_at?->toIso8601String(),
+            'created_at' => $this->created_at?->toIso8601String(),
         ];
     }
 }

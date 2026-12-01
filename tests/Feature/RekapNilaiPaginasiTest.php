@@ -21,13 +21,13 @@ class RekapNilaiPaginasiTest extends TestCase
         $dosen = User::factory()->dosen()->create();
         $course = Course::factory()->create([
             'lecturer_id' => $dosen->id,
-            'status'      => 'active',
+            'status' => 'active',
         ]);
 
         $assignment = Assignment::factory()->active()->create([
-            'course_id'  => $course->id,
+            'course_id' => $course->id,
             'created_by' => $dosen->id,
-            'max_score'  => 100,
+            'max_score' => 100,
         ]);
 
         // Buat 11 mahasiswa (melebihi PER_HALAMAN = 10 sehingga terpecah menjadi 2 halaman).
@@ -44,20 +44,20 @@ class RekapNilaiPaginasiTest extends TestCase
         foreach ($students as $index => $mhs) {
             $submission = Submission::create([
                 'assignment_id' => $assignment->id,
-                'user_id'       => $mhs->id,
-                'file_path'     => 'submissions/dummy-' . $mhs->id . '.pdf',
-                'original_name' => 'tugas-' . $mhs->id . '.pdf',
-                'file_size'     => 1024,
-                'submitted_at'  => now(),
-                'is_late'       => false,
+                'user_id' => $mhs->id,
+                'file_path' => 'submissions/dummy-'.$mhs->id.'.pdf',
+                'original_name' => 'tugas-'.$mhs->id.'.pdf',
+                'file_size' => 1024,
+                'submitted_at' => now(),
+                'is_late' => false,
             ]);
 
             if ($index < 9) {
                 Grade::create([
                     'submission_id' => $submission->id,
-                    'graded_by'     => $dosen->id,
-                    'score'         => 80,
-                    'graded_at'     => now(),
+                    'graded_by' => $dosen->id,
+                    'score' => 80,
+                    'graded_at' => now(),
                 ]);
             }
         }

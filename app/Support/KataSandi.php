@@ -26,11 +26,11 @@ class KataSandi
     public static function pesan(): array
     {
         return [
-            'password.required'  => 'Kata sandi baru wajib diisi.',
+            'password.required' => 'Kata sandi baru wajib diisi.',
             'password.confirmed' => 'Konfirmasi kata sandi tidak cocok.',
-            'password.min'       => 'Kata sandi minimal 8 karakter.',
-            'password.letters'   => 'Kata sandi harus mengandung huruf.',
-            'password.numbers'   => 'Kata sandi harus mengandung angka.',
+            'password.min' => 'Kata sandi minimal 8 karakter.',
+            'password.letters' => 'Kata sandi harus mengandung huruf.',
+            'password.numbers' => 'Kata sandi harus mengandung angka.',
             'password.different' => 'Kata sandi baru tidak boleh sama dengan kata sandi saat ini.',
         ];
     }
@@ -44,7 +44,7 @@ class KataSandi
     public static function ganti(User $user, string $kataSandiBaru, ?string $sesiSaatIni = null): void
     {
         $user->forceFill([
-            'password'       => $kataSandiBaru, // di-hash oleh cast 'hashed'
+            'password' => $kataSandiBaru, // di-hash oleh cast 'hashed'
             'remember_token' => Str::random(60),
         ])->save();
 

@@ -63,12 +63,12 @@ class AdminStudentController extends Controller
             ],
         ], [
             'student_id.required' => 'Silakan pilih mahasiswa.',
-            'student_id.exists'   => 'Mahasiswa yang dipilih tidak ditemukan.',
-            'course_id.required'  => 'Silakan pilih mata kuliah.',
-            'course_id.exists'    => 'Mata kuliah tidak ditemukan atau sudah diarsipkan.',
+            'student_id.exists' => 'Mahasiswa yang dipilih tidak ditemukan.',
+            'course_id.required' => 'Silakan pilih mata kuliah.',
+            'course_id.exists' => 'Mata kuliah tidak ditemukan atau sudah diarsipkan.',
         ]);
 
-        $course  = Course::findOrFail($data['course_id']);
+        $course = Course::findOrFail($data['course_id']);
         $student = User::findOrFail($data['student_id']);
 
         Gate::authorize('manageEnrollment', $course);

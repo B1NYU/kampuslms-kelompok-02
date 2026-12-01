@@ -21,11 +21,11 @@ class CourseController extends Controller
         $user = $request->user();
 
         $query = match ($user->role) {
-            'admin'     => Course::query(),
-            'dosen'     => $user->taughtCourses(),
+            'admin' => Course::query(),
+            'dosen' => $user->taughtCourses(),
             'mahasiswa' => $user->courses()                 // membawa pivot enrolled_at
                 ->whereIn('courses.status', ['active', 'archived']),
-            default     => abort(403),
+            default => abort(403),
         };
 
         $perPage = max(1, min(50, $request->integer('per_page', 15)));

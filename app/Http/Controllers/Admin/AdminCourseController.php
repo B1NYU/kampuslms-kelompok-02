@@ -34,10 +34,10 @@ class AdminCourseController extends Controller
         $matkulList = Course::query()
             ->with('lecturer')
             ->when($search !== '', function ($query) use ($search) {
-                $like = '%' . $search . '%';
+                $like = '%'.$search.'%';
                 $query->where(function ($w) use ($like) {
                     $w->where('code', 'like', $like)
-                      ->orWhere('name', 'like', $like);
+                        ->orWhere('name', 'like', $like);
                 });
             })
             ->when($status, fn ($query) => $query->where('status', $status))
@@ -50,8 +50,8 @@ class AdminCourseController extends Controller
         $dosenList = User::where('role', 'dosen')->orderBy('name')->get(['id', 'name']);
 
         $filters = [
-            'q'           => $search,
-            'status'      => $status,
+            'q' => $search,
+            'status' => $status,
             'lecturer_id' => $lecturerId,
         ];
 
@@ -108,8 +108,8 @@ class AdminCourseController extends Controller
     private function redirectFilters(Request $request): array
     {
         return array_filter([
-            'q'           => $request->input('redirect_q'),
-            'status'      => $request->input('redirect_status'),
+            'q' => $request->input('redirect_q'),
+            'status' => $request->input('redirect_status'),
             'lecturer_id' => $request->input('redirect_lecturer_id'),
         ]);
     }
@@ -117,14 +117,14 @@ class AdminCourseController extends Controller
     private function transform(Course $course): array
     {
         return [
-            'id'            => $course->id,
-            'code'          => $course->code,
-            'name'          => $course->name,
-            'sks'           => $course->sks,
-            'lecturer_id'   => $course->lecturer_id,
+            'id' => $course->id,
+            'code' => $course->code,
+            'name' => $course->name,
+            'sks' => $course->sks,
+            'lecturer_id' => $course->lecturer_id,
             'lecturer_name' => $course->lecturer?->name,
-            'status'        => $course->status,
-            'description'   => $course->description,
+            'status' => $course->status,
+            'description' => $course->description,
         ];
     }
 }

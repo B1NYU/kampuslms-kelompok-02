@@ -20,7 +20,7 @@ class AdminMaterialController extends Controller
 
         $materials = Material::with(['course', 'uploader'])
             ->when($courseId, fn ($q) => $q->where('course_id', $courseId))
-            ->when($search !== '', fn ($q) => $q->where('title', 'like', '%' . $search . '%'))
+            ->when($search !== '', fn ($q) => $q->where('title', 'like', '%'.$search.'%'))
             ->latest()
             ->paginate(10)
             ->withQueryString();
@@ -40,25 +40,25 @@ class AdminMaterialController extends Controller
 
     public function store(StoreMaterialRequest $request)
     {
-        $data   = $request->validated();
+        $data = $request->validated();
         $course = Course::findOrFail($data['course_id']);
 
         Gate::authorize('create', [Material::class, $course]);
 
         $payload = [
             'uploaded_by' => $request->user()->id,
-            'title'       => $data['title'],
+            'title' => $data['title'],
             'description' => $data['description'] ?? null,
-            'type'        => $data['type'],
+            'type' => $data['type'],
         ];
 
         if ($data['type'] === 'file') {
             $file = $request->file('file');
 
             $payload['original_name'] = $file->getClientOriginalName();
-            $payload['file_size']     = $file->getSize();
-            $payload['mime_type']     = $file->getMimeType();
-            $payload['file_path']     = $file->store("materials/{$course->id}", 'local');
+            $payload['file_size'] = $file->getSize();
+            $payload['mime_type'] = $file->getMimeType();
+            $payload['file_path'] = $file->store("materials/{$course->id}", 'local');
         } else {
             $payload['external_url'] = $data['external_url'];
         }
@@ -75,7 +75,7 @@ class AdminMaterialController extends Controller
         Gate::authorize('update', $material);
 
         $rules = [
-            'title'       => ['required', 'string', 'max:255'],
+            'title' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string', 'max:2000'],
         ];
 
@@ -90,7 +90,7 @@ class AdminMaterialController extends Controller
         $data = $request->validateWithBag('editMaterial', $rules);
 
         $payload = [
-            'title'       => $data['title'],
+            'title' => $data['title'],
             'description' => $data['description'] ?? null,
         ];
 
@@ -105,10 +105,10 @@ class AdminMaterialController extends Controller
                     Storage::disk('local')->delete($material->file_path);
                 }
 
-                $payload['file_path']     = $newPath;
+                $payload['file_path'] = $newPath;
                 $payload['original_name'] = $file->getClientOriginalName();
-                $payload['file_size']     = $file->getSize();
-                $payload['mime_type']     = $file->getMimeType();
+                $payload['file_size'] = $file->getSize();
+                $payload['mime_type'] = $file->getMimeType();
             }
         } else {
             $payload['external_url'] = $data['external_url'];

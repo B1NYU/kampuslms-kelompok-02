@@ -95,14 +95,14 @@ class AttendanceController extends Controller
         // Simpan presensi mahasiswa
         Attendance::create([
             'attendance_session_id' => $session->id,
-            'user_id'               => $student->id,
-            'status'                => 'hadir',
-            'attended_at'           => now(),
-            'notes'                 => 'Hadir mandiri melalui halaman mata kuliah',
+            'user_id' => $student->id,
+            'status' => 'hadir',
+            'attended_at' => now(),
+            'notes' => 'Hadir mandiri melalui halaman mata kuliah',
         ]);
 
         return redirect($redirectUrl)
-            ->with('success', "Presensi berhasil! Anda tercatat HADIR pada mata kuliah {$session->course->code} - {$session->course->name} ({$session->title}) pada " . now()->format('H:i') . ' WIB.');
+            ->with('success', "Presensi berhasil! Anda tercatat HADIR pada mata kuliah {$session->course->code} - {$session->course->name} ({$session->title}) pada ".now()->format('H:i').' WIB.');
     }
 
     /**
@@ -111,7 +111,7 @@ class AttendanceController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([
-            'code'      => ['required', 'string', 'max:20'],
+            'code' => ['required', 'string', 'max:20'],
             'course_id' => ['nullable', 'integer', 'exists:courses,id'],
         ], [
             'code.required' => 'Silakan masukkan kode presensi.',
@@ -135,15 +135,15 @@ class AttendanceController extends Controller
         // Simpan presensi mahasiswa
         Attendance::create([
             'attendance_session_id' => $session->id,
-            'user_id'               => $student->id,
-            'status'                => 'hadir',
-            'attended_at'           => now(),
-            'notes'                 => 'Hadir mandiri melalui kode unik',
+            'user_id' => $student->id,
+            'status' => 'hadir',
+            'attended_at' => now(),
+            'notes' => 'Hadir mandiri melalui kode unik',
         ]);
 
         return redirect()
             ->route('mahasiswa.presensi.index')
-            ->with('success', "Presensi berhasil! Anda tercatat HADIR pada mata kuliah {$session->course->code} - {$session->course->name} ({$session->title}) pada " . now()->format('H:i') . ' WIB.');
+            ->with('success', "Presensi berhasil! Anda tercatat HADIR pada mata kuliah {$session->course->code} - {$session->course->name} ({$session->title}) pada ".now()->format('H:i').' WIB.');
     }
 
     /**
@@ -188,7 +188,8 @@ class AttendanceController extends Controller
 
         if ($existing) {
             $waktu = $existing->attended_at ? $existing->attended_at->format('d M Y H:i') : '-';
-            return "Anda sudah melakukan presensi pada sesi '{$session->title}' ini sebelumnya pada {$waktu} WIB dengan status " . strtoupper($existing->status) . ".";
+
+            return "Anda sudah melakukan presensi pada sesi '{$session->title}' ini sebelumnya pada {$waktu} WIB dengan status ".strtoupper($existing->status).'.';
         }
 
         return null;

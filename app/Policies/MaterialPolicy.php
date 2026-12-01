@@ -31,7 +31,7 @@ class MaterialPolicy
     public function create(User $user, ?Course $course = null): bool
     {
         // Jika diakses dari halaman global admin/dosen tanpa spesifik course
-        if (!$course) {
+        if (! $course) {
             return in_array($user->role, ['admin', 'dosen']);
         }
 

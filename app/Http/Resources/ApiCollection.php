@@ -12,8 +12,8 @@ abstract class ApiCollection extends ResourceCollection
         return [
             'meta' => [
                 'current_page' => $paginated['current_page'],
-                'last_page'    => $paginated['last_page'],
-                'total'        => $paginated['total'],
+                'last_page' => $paginated['last_page'],
+                'total' => $paginated['total'],
             ],
         ];
     }

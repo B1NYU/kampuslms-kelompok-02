@@ -59,7 +59,7 @@ class DemoAccountSeeder extends Seeder
 
         if ($masalah !== []) {
             throw new RuntimeException(
-                "DemoAccountSeeder dibatalkan, tidak ada akun yang diubah:\n- " . implode("\n- ", $masalah)
+                "DemoAccountSeeder dibatalkan, tidak ada akun yang diubah:\n- ".implode("\n- ", $masalah)
             );
         }
     }

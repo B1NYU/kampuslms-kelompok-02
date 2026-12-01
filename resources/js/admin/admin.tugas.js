@@ -28,8 +28,8 @@ document.addEventListener('DOMContentLoaded', function() {
     if (taskSession) {
         taskSession.addEventListener('change', function() {
             const sessionVal = this.value;
-            if (sessionVal && (!modalTugasTitle.value || modalTugasTitle.value.startsWith('Tugas Pertemuan'))) {
-                modalTugasTitle.value = `Tugas Pertemuan ${sessionVal}: `;
+            if (sessionVal && (!modalTugasTitle.value || modalTugasTitle.value.startsWith('Assignment Pertemuan'))) {
+                modalTugasTitle.value = `Assignment Pertemuan ${sessionVal}: `;
                 modalTugasTitle.focus();
             }
         });
@@ -140,8 +140,8 @@ document.addEventListener('DOMContentLoaded', function() {
     function openModal(isEdit = false, card = null) {
         if (!modalOverlay || !formTugas) return;
         if (isEdit && card) {
-            if (modalTitle) modalTitle.textContent = 'Edit Tugas Perkuliahan';
-            if (btnSubmitText) btnSubmitText.textContent = 'Perbarui Tugas';
+            if (modalTitle) modalTitle.textContent = 'Edit Assignment';
+            if (btnSubmitText) btnSubmitText.textContent = 'Perbarui Assignment';
             if (editTugasId) editTugasId.value = card.dataset.id;
             formTugas.action = `/admin/tugas/${card.dataset.id}`;
             if (formMethodField) formMethodField.value = 'PUT';
@@ -175,8 +175,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 modalTugasStatus.value = card.dataset.status || 'published';
             }
         } else {
-            if (modalTitle) modalTitle.textContent = 'Buat Penugasan Baru';
-            if (btnSubmitText) btnSubmitText.textContent = 'Simpan Tugas';
+            if (modalTitle) modalTitle.textContent = 'Buat Assignment Baru';
+            if (btnSubmitText) btnSubmitText.textContent = 'Simpan Assignment';
             formTugas.action = storeUrl;
             if (formMethodField) formMethodField.value = '';
             if (editTugasId) editTugasId.value = '';

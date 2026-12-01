@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Course;
 use App\Models\Submission;
-use Carbon\Carbon;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
@@ -50,31 +50,60 @@ class AdminGradeController extends Controller
 
         // Helper predikat huruf mutu
         $getGradeLetter = function ($score) {
-            if ($score === null) return '-';
+            if ($score === null) {
+                return '-';
+            }
             $s = (float) $score;
-            if ($s >= 85) return 'A';
-            if ($s >= 80) return 'A-';
-            if ($s >= 75) return 'B+';
-            if ($s >= 70) return 'B';
-            if ($s >= 65) return 'B-';
-            if ($s >= 60) return 'C+';
-            if ($s >= 55) return 'C';
-            if ($s >= 40) return 'D';
+            if ($s >= 85) {
+                return 'A';
+            }
+            if ($s >= 80) {
+                return 'A-';
+            }
+            if ($s >= 75) {
+                return 'B+';
+            }
+            if ($s >= 70) {
+                return 'B';
+            }
+            if ($s >= 65) {
+                return 'B-';
+            }
+            if ($s >= 60) {
+                return 'C+';
+            }
+            if ($s >= 55) {
+                return 'C';
+            }
+            if ($s >= 40) {
+                return 'D';
+            }
+
             return 'E';
         };
 
         // Helper CSS class predikat
         $getGradeClass = function ($letter) {
-            if (str_starts_with($letter, 'A')) return 'grade-pill-a';
-            if (str_starts_with($letter, 'B')) return 'grade-pill-b';
-            if (str_starts_with($letter, 'C')) return 'grade-pill-c';
-            if (in_array($letter, ['D', 'E'])) return 'grade-pill-d';
+            if (str_starts_with($letter, 'A')) {
+                return 'grade-pill-a';
+            }
+            if (str_starts_with($letter, 'B')) {
+                return 'grade-pill-b';
+            }
+            if (str_starts_with($letter, 'C')) {
+                return 'grade-pill-c';
+            }
+            if (in_array($letter, ['D', 'E'])) {
+                return 'grade-pill-d';
+            }
+
             return 'grade-pill-pending';
         };
 
         $gradeItems = $dbSubmissions->through(function ($sub) use ($getGradeLetter, $getGradeClass) {
             $score = $sub->grade_score !== null ? (float) $sub->grade_score : null;
             $letter = $getGradeLetter($score);
+
             return [
                 'id' => $sub->id,
                 'student_name' => $sub->student_name ?? 'Mahasiswa',
@@ -82,17 +111,17 @@ class AdminGradeController extends Controller
                 'course_code' => $sub->course_code ?? 'MK001',
                 'course_name' => $sub->course_name ?? 'Mata Kuliah',
                 'lecturer_name' => $sub->lecturer_name ?? ($sub->grader_name ?? 'Dosen Pengampu'),
-                'assignment_title' => $sub->assignment_title ?? 'Tugas Kuliah',
-                'submitted_at' => $sub->submitted_at ? Carbon::parse($sub->submitted_at)->format('d M Y, H:i') : '-',
+                'assignment_title' => $sub->assignment_title ?? 'Assignment',
+                'submitted_at' => $sub->submitted_at ? Carbon::parse($sub->submitted_at)->translatedFormat('d M Y, H:i').' WITA' : '-',
                 'is_late' => (bool) $sub->is_late,
                 'score' => $score !== null ? number_format($score, 1) : null,
                 'letter' => $letter,
                 'letter_class' => $getGradeClass($letter),
                 'status' => $score !== null ? 'graded' : 'pending',
-                'feedback' => $sub->grade_feedback ?? 'Belum ada catatan umpan balik.',
-                'graded_at' => $sub->grade_graded_at ? Carbon::parse($sub->grade_graded_at)->format('d M Y, H:i') : '-',
+                'feedback' => $sub->grade_feedback ?? 'Belum ada catatan feedback.',
+                'graded_at' => $sub->grade_graded_at ? Carbon::parse($sub->grade_graded_at)->translatedFormat('d M Y, H:i').' WITA' : '-',
                 'file_name' => $sub->original_name ?? 'tugas_mahasiswa.pdf',
-                'file_size' => $sub->file_size ? number_format($sub->file_size / 1024, 1) . ' KB' : '1.4 MB',
+                'file_size' => $sub->file_size ? number_format($sub->file_size / 1024, 1).' KB' : '1.4 MB',
             ];
         });
 
@@ -101,8 +130,8 @@ class AdminGradeController extends Controller
         // grades.submission_id unik dan berelasi ke submissions, jadi jumlah nilai = pengumpulan yang sudah dinilai.
         $g = DB::table('grades')->selectRaw(
             'count(*) as graded, avg(score) as avg_score, '
-            . 'sum(case when score >= 80 then 1 else 0 end) as count_a, '
-            . 'sum(case when score >= 65 and score < 80 then 1 else 0 end) as count_b'
+            .'sum(case when score >= 80 then 1 else 0 end) as count_a, '
+            .'sum(case when score >= 65 and score < 80 then 1 else 0 end) as count_b'
         )->first();
 
         $totalCount = $dbSubmissions->total();
