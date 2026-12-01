@@ -46,7 +46,7 @@ Halaman pendukung:
 | Detail tugas, sudah dikumpulkan (mahasiswa) | `/assignments/14` | 11 | 92.83 | 3 MB | 7 |
 | Rekap nilai (mahasiswa) | `/mahasiswa/nilai` | tidak terukur | | | |
 
-> Rekap nilai mahasiswa tidak tercatat pada pengukuran sebelum, karena Debugbar saat itu menampilkan request AJAX `/notifikasi/ringkas`, bukan halaman nilainya. Halaman ini hanya punya angka sesudah.
+> Rekap nilai mahasiswa tidak tercatat pada pengukuran sebelum, karena Debugbar saat itu menampilkan request AJAX `/notifikasi/ringkas`, bukan halaman nilainya. Kode sebelum build 3 tidak diukur ulang, sehingga halaman ini hanya punya angka sesudah.
 
 > **Variasi antar pengukuran.** Dashboard dosen diukur dua kali sebelum optimisasi dashboard: pertama 10 query, 110 ms, lalu 9 query, 200 ms. Jumlah model tetap 69. Karena itu waktu tidak dipakai sebagai bukti tunggal.
 
@@ -65,16 +65,29 @@ Perubahan dihitung terhadap bagian 2. Tanda `+1` atau `-n` pada query adalah sel
 | Daftar mata kuliah (mahasiswa) | 8 | 115 | 3 MB | 3 | +1 | -4 |
 | Detail tugas, belum dikumpulkan (mahasiswa) | 10 | 97.52 | 3 MB | 5 | 0 | 0 |
 | Detail tugas, sudah dikumpulkan (mahasiswa) | 11 | 176 | 3 MB | 6 | 0 | -1 |
-| Rekap nilai (mahasiswa) | 9 | 462 | 3 MB | 5 | n/a | n/a |
+| Rekap nilai (mahasiswa) | 9 | 470 | 4 MB | 14 | n/a | n/a |
 
 Url sesudah: `/mahasiswa/mata-kuliah/1`, `/dosen/dashboard`, `/assignments/1` (tampilan dosen), `/dosen/rekap-nilai/1`, `/mahasiswa/dashboard`, `/dosen/courses/1/assignments`, `/mahasiswa/mata-kuliah`, `/assignments/1` (tampilan mahasiswa), `/assignments/2`, `/mahasiswa/nilai`.
 
 Catatan membaca tabel:
 
+- **Rekap nilai (mahasiswa)** diukur ulang pada 1 Desember 2026 dengan Debugbar (`/mahasiswa/nilai`, akun Mahasiswa Demo): 9 query, 470 ms, 4 MB, 14 models. Jumlah query sama dengan pengukuran awal (9). Jumlah models lebih besar daripada pengukuran awal (5), kemungkinan karena data uji berbeda.
+
 - **Waktu tidak dipakai untuk menyimpulkan.** Nilai seperti 549 ms (daftar pengumpulan) dan 462 ms (rekap nilai mahasiswa) kemungkinan request pertama setelah cache dingin.
 - **Jumlah model turun** pada halaman yang terkena build 3, 5, dan 6.
 - **Jumlah query tidak turun.** Empat halaman bertambah satu query. Dugaan: `paginate()` menambah satu query `COUNT` (build 5). Dashboard dosen tetap 10 query karena `CACHE_STORE=database` membuat pembacaan cache juga satu query.
 - **Target modul** "rekap nilai di bawah 15 query" terpenuhi sebelum maupun sesudah (9 lalu 10 query).
+
+### Detail mata kuliah (mahasiswa) setelah build 8
+
+Baris "Detail mata kuliah (mahasiswa)" di tabel atas diukur sebelum build 8, sehingga masih 16 query. Pengukuran ulang setelah build 8 pada 1 Desember 2026 (`/mahasiswa/mata-kuliah/1`, akun Mahasiswa Demo, Debugbar):
+
+| Kondisi | Query | Waktu (ms) | Memori | Models |
+|---------|------:|-----------:|-------:|-------:|
+| Sebelum build 8 | 16 | 217 | 4 MB | 30 |
+| Sesudah build 8 | 14 | 173 | 4 MB | 16 |
+
+Query turun dari 16 menjadi 14. Jumlah models tidak dibandingkan langsung (30 menjadi 16), karena pengukuran awal memakai mata kuliah SI6477 dengan 17 mahasiswa, sedangkan pengukuran ulang memakai SI0934 dengan 15 mahasiswa, 2 tugas published, dan 7 materi. Jumlah query tidak bergantung pada banyaknya data, dibuktikan oleh `MahasiswaDetailQueryCountTest`.
 
 ### Dashboard dosen per kondisi cache
 
@@ -87,7 +100,7 @@ Catatan membaca tabel:
 
 ## 4. Halaman yang Perlu Diperhatikan
 
-- **Detail mata kuliah (mahasiswa)** tetap 16 query setelah semua build. Belum ada perbaikan yang menyentuhnya. Ini kandidat pekerjaan berikutnya.
+- **Detail mata kuliah (mahasiswa)** tetap 16 query sampai build 7. Build 8 menganalisisnya: ternyata bukan N+1, jumlahnya tetap berapa pun datanya (temuan 4). Pemborosan nyata hanya pada presensi (3 query menjadi 2).
 - **Dashboard dosen** adalah perbaikan paling jelas: 69 model menjadi 2.
 - **Rekap nilai (dosen)** turun dari 62 ke 31 model, kemungkinan karena mahasiswa dipaginasi (10 per halaman). Perubahan ini punya efek samping, lihat temuan 3.
 
@@ -96,10 +109,35 @@ Catatan membaca tabel:
 | # | Halaman | Temuan | Bukti | Status |
 |---|---------|--------|-------|--------|
 | 1 | Dashboard dosen | Empat angka statistik dihitung di dalam Blade dengan memuat seluruh `students`, `materials`, dan `assignments.submissions.grade` ke memori, lalu dihitung di PHP. Ada empat percabangan yang masing-masing memuat relasi yang sama. | Kode lama `dosen.dashboard.blade.php` baris 35 sampai 54; Debugbar: 69 model untuk empat angka, sesudah perbaikan 2 model | Diperbaiki (build 6) |
-| 2 | Detail tugas (dosen) | Setelah pagination, jumlah "Berkas Masuk" dan judul "Pengumpulan Mahasiswa" memakai `$submissions->count()`, yang hanya menghitung baris pada halaman aktif (maksimal 10), bukan total. | Tampilan menunjukkan "10 Berkas Masuk" padahal kartu tugas yang sama menunjukkan 14 dari 17 mahasiswa; `resources/views/assignments/show.blade.php` baris 119 dan 341 | Ditinjau ulang |
-| 3 | Rekap nilai (dosen) | Kartu ringkasan "Dinilai / Menunggu" dan "Rata-rata kelas" dihitung di dalam `through()` yang hanya melewati 10 mahasiswa pada halaman aktif, sehingga angkanya tidak mewakili seluruh kelas. | Kartu menunjukkan 5 dinilai + 6 menunggu = 11, padahal dua tugas published punya 14 + 6 = 20 pengumpulan; `Dosen/RekapNilaiController.php`, akumulator `$gradedCells`, `$waitingCells`, `$sumPercentAll` | Ditinjau ulang |
-| 4 | Detail mata kuliah (mahasiswa) | Terjadi kueri berulang pada relasi materi dan tugas yang belum di-eager load secara optimal di controller. | Tab Queries Debugbar mencatat 16 query terpisah untuk memuat komponen rencana pertemuan dan detail materi. | Perlu optimisasi lanjutan |
+| 2 | Detail tugas (dosen) | Setelah pagination, jumlah "Berkas Masuk" dan judul "Pengumpulan Mahasiswa" memakai `$submissions->count()`, yang hanya menghitung baris pada halaman aktif (maksimal 10), bukan total. | Tampilan menunjukkan "10 Berkas Masuk" padahal kartu tugas yang sama menunjukkan 14 dari 17 mahasiswa; `resources/views/assignments/show.blade.php` (dua tempat) | Diperbaiki (build 8): diganti `$submissions->total()`, yang membaca total dari paginator tanpa query tambahan |
+| 3 | Rekap nilai (dosen) | Kartu ringkasan "Dinilai / Menunggu" dan "Rata-rata kelas" dihitung hanya dari 10 mahasiswa pada halaman aktif, sehingga angkanya tidak mewakili seluruh kelas. | Kartu menunjukkan 5 dinilai + 6 menunggu = 11, padahal dua tugas published punya 14 + 6 = 20 pengumpulan | Diperbaiki (commit `5c7e1ac`): logika dipindah ke `App\Support\RekapNilaiService`; statistik dihitung dari seluruh mahasiswa kelas, baris tabel dari halaman aktif saja. Dibuktikan `tests/Feature/RekapNilaiPaginasiTest.php` |
+| 4 | Detail mata kuliah (mahasiswa) | Dugaan awal: query berulang pada relasi materi dan tugas karena belum di-eager load. **Dugaan ini salah.** Materi, tugas, pengumpulan, dan nilai sudah di-eager load, dan `Model::preventLazyLoading()` aktif di lingkungan non-produksi (akan melempar error bila ada lazy load). 16 query adalah jumlah tetap, bukan N+1. Satu-satunya pemborosan nyata: presensi memakai 3 query (sesi aktif, riwayat, lalu eager load `session`). | Rincian query di bawah tabel ini; `tests/Feature/MahasiswaDetailQueryCountTest.php` membuktikan jumlah query sama untuk 1 tugas dan 8 tugas | Diperbaiki sebagian (build 8): presensi 3 menjadi 2 query. Sisanya memang diperlukan |
 | 5 | Daftar tugas (dosen) | Gate 9: pemeriksaan Policy per kartu tugas dipanggil berulang di dalam loop Blade. | Debugbar mencatat 9 panggilan Gate authorization di halaman daftar tugas. | Tidak memicu kueri tambahan |
+
+### Rincian 16 query halaman detail mata kuliah (temuan 4)
+
+Susunan di bawah dibuat dari membaca kode, lalu dicocokkan dengan tab Queries Debugbar. Setelah build 8 terukur 14 query (bagian 3), sama dengan jumlah baris di tabel ini.
+
+| # | Query | Sumber | Jenis |
+|--:|-------|--------|-------|
+| 1 | `sessions` (baca sesi login) | `SESSION_DRIVER=database` | kerangka |
+| 2 | `users` (pengguna login) | autentikasi | kerangka |
+| 3 | `courses where id = ?` | route model binding | halaman |
+| 4 | `course_user` (`exists`) | `CoursePolicy@view` > `isEnrolled()` | halaman |
+| 5 | `users` (dosen pengampu) | eager load `lecturer` | halaman |
+| 6 | `materials` | eager load `materials` | halaman |
+| 7 | `assignments` (published) | eager load `assignments` | halaman |
+| 8 | `submissions` (milik mahasiswa) | eager load `assignments.submissions` | halaman |
+| 9 | `grades` | eager load `assignments.submissions.grade` | halaman |
+| 10 | `count students` | `loadCount('students')` | halaman |
+| 11 | `attendance_sessions` | satu query untuk sesi aktif dan judul riwayat (build 8) | halaman |
+| 12 | `attendances` | riwayat presensi mahasiswa | halaman |
+| 13 | `notifications count` | `<x-notification-bell>` di navbar | kerangka |
+| 14 | `sessions` (simpan sesi) | akhir request | kerangka |
+
+Sebelum build 8, baris 11 dan 12 dipecah menjadi tiga query: sesi aktif, riwayat presensi, dan eager load `session` untuk tiap riwayat. Sebelum build 8 Debugbar mencatat 16 query. Presensi hanya menjelaskan selisih satu (3 menjadi 2), sedangkan hasil ukur sesudahnya turun dua, jadi satu query sebelum build 8 tidak teridentifikasi dari kode. Pengukuran sebelum dan sesudah memakai mata kuliah dan data yang berbeda.
+
+Cara membuktikan di Debugbar: buka halaman, tab **Queries**, cari query dengan kata `attendance_sessions`. Sebelum build 8 ada query `attendance_sessions` dengan `is_active = 1`, dan query `attendance_sessions where id in (...)` dari eager load `session`. Sesudah build 8 hanya satu query `attendance_sessions` dan tidak ada yang berpola `where id in`. Pembuktian otomatis: `php artisan test --filter=MahasiswaDetailQueryCountTest`.
 
 ### Hasil EXPLAIN (bukti index, build 4)
 
@@ -129,6 +167,7 @@ Catatan hasil: Index terpasang dan digunakan sesuai perencanaan. Seluruh query d
 | 5 | Pagination `paginate()` + `withQueryString()` di halaman daftar (PR #87) | `Dosen/StudentController.php`, `Dosen/RekapNilaiController.php`, dll. | Model turun pada rekap nilai dan daftar pengumpulan; query +1 |
 | 6 | Statistik dashboard dosen dipindah dari Blade ke class, dihitung dengan `COUNT`, tiga angka di-cache 10 menit | `app/Support/DosenDashboardStats.php` (baru), `dosen.dashboard.blade.php`, model `Assignment`, `Material`, `Course`, `Dosen/StudentController`, `Admin/AdminStudentController` | Models 69 menjadi 2; query tetap 10 |
 | 7 | Tidak ada `env()` di luar `config/` | Berkas controller & konfigurasi | Verifikasi: pencarian `env(` di `app`, `routes`, `resources`, `database`, `bootstrap` menghasilkan nol hasil |
+| 8 | Detail mata kuliah mahasiswa: sesi presensi diambil satu kali (sesi aktif disaring di PHP, judul riwayat dipasang dari koleksi yang sama); `lecturer` hanya `id, name`; `$submissions->total()` di detail tugas | `Mahasiswa/MahasiswaCourseController.php`, `assignments/show.blade.php`, `tests/Feature/MahasiswaDetailQueryCountTest.php` | Presensi 3 menjadi 2 query; jumlah query terbukti tetap |
 
 ## 7. Cache
 
@@ -163,8 +202,8 @@ Pembersihan dilakukan di model, bukan di tiap controller, supaya semua jalur pen
 - **Yang membaik jelas:** Jumlah model. Dashboard dosen turun dari 69 ke 2. Rekap nilai dosen turun dari 62 ke 31 dan daftar pengumpulan dari 50 ke 30.
 - **Yang tidak membaik:** Jumlah query. Lima halaman tetap, empat bertambah satu (karena kueri `COUNT` dari pagination).
 - **Index (build 4):** Terbukti dipakai pada kueri-kueri utama (seperti pencarian tugas dan kueri relasi pengguna/kursus).
-- **Efek samping yang ditemukan:** Pagination membuat jumlah berkas masuk dan kartu ringkasan rekap nilai hanya mencerminkan halaman aktif (temuan 2 dan 3).
-- **Belum diperbaiki:** Detail mata kuliah mahasiswa tetap 16 query.
+- **Efek samping yang ditemukan:** Pagination membuat jumlah berkas masuk dan kartu ringkasan rekap nilai hanya mencerminkan halaman aktif (temuan 2 dan 3). Keduanya sudah diperbaiki.
+- **Detail mata kuliah mahasiswa:** bukan N+1. Jumlah query tetap berapa pun datanya, dan satu-satunya pemborosan (presensi) sudah dikurangi. Sisa query adalah kerangka (sesi, autentikasi, notifikasi) dan data yang memang dibutuhkan halaman.
 
 ## 9. Keterbatasan
 

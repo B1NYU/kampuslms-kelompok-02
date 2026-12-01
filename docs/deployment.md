@@ -2,7 +2,8 @@
 
 **Aplikasi live:** https://kampuslms-kelompok-02-production.up.railway.app      
 **Repositori:** https://github.com/B1NYU/kampuslms-kelompok-02          
-**Tanggal deployment dan uji:** 10 November 2026
+**Tanggal deployment dan uji:** 10 November 2026  
+**Terakhir diperbarui:** 1 Desember 2026 (worker lewat supervisord, seeder kata sandi demo, startup `docker/start.sh`)
 
 ---
 
@@ -34,7 +35,7 @@ Rincian dan tangkapan layar ada di `PANDUAN_DEPLOY_RAILWAY.md`. Ringkasannya:
 4. Hubungkan repo GitHub, branch `main`, aktifkan Auto Deploy.
 5. **Generate Domain** (Settings → Networking, port `8080`).
 6. Isi **Variables** (tabel di bawah). Domain harus dibuat dulu karena `APP_URL` bergantung padanya.
-7. Deploy. Migrasi dan seed berjalan otomatis lewat `CMD` Dockerfile.
+7. Deploy pertama pada database kosong: tambahkan `FRESH_SEED=true`, deploy, lalu **hapus variabel itu** (lihat bagian 7 untuk alasannya). Migrasi, seed, dan penggantian kata sandi demo dijalankan oleh `docker/start.sh`.
 8. Buka situs, login dengan akun demo, uji fitur.
 
 Variabel utama (nilai rahasia tidak ditulis di sini):
@@ -48,14 +49,16 @@ Variabel utama (nilai rahasia tidak ditulis di sini):
 | `SESSION_DRIVER` / `QUEUE_CONNECTION` | `database` |
 | `SESSION_SECURE_COOKIE` | `true` |
 | `LOG_CHANNEL` | `stderr` |
+| `DEMO_ADMIN_PASSWORD`, `DEMO_DOSEN_PASSWORD`, `DEMO_MAHASISWA_PASSWORD` | kata sandi akun demo, minimal 12 karakter, **wajib terisi** (bagian 7) |
+| `FRESH_SEED` / `RUN_SEED` | hanya sementara, `true` untuk deploy pertama (bagian 7), lalu dihapus |
 
 ---
 
 ## 3. Deploy Ulang
 
 1. Perbaiki kode di lokal, lalu `git push origin main`.
-2. Railway otomatis membangun ulang image dan menjalankan `migrate --force`.
-3. Cek **Deploy Logs**, pastikan tidak ada error, lalu buka situsnya.
+2. Railway otomatis membangun ulang image. Saat container start, `docker/start.sh` menjalankan `migrate --force` dan `DemoAccountSeeder`. Kalau salah satunya gagal, container berhenti dan penyebabnya tampil di Deploy Logs.
+3. Cek **Deploy Logs**, cari baris berawalan `[start]`, pastikan tidak ada error, lalu buka situsnya.
 
 Manual tanpa push: `Ctrl + K`, ketik `redeploy`, Enter.
 
@@ -122,13 +125,47 @@ Admin mengakses dashboard Admin ..................... PASSED (200)
 
 ## 6. Queue Worker
 
-`QUEUE_CONNECTION=database`, sehingga tanpa worker notifikasi menumpuk di tabel `jobs` tanpa pesan error. `CMD` Dockerfile hanya menjalankan Apache. Karena Railway tidak memakai Supervisor, worker dijalankan sebagai service terpisah dari repo yang sama dengan start command:
+`QUEUE_CONNECTION=database`, sehingga tanpa worker notifikasi menumpuk di tabel `jobs` tanpa pesan error. Worker sekarang berjalan **di container yang sama** dengan Apache, dikelola **supervisord** (`docker/supervisord.conf`, dipasang di Dockerfile). Tidak ada lagi service worker terpisah di Railway.
+
+| Program | Perintah | Catatan |
+|---|---|---|
+| `apache` | `apache2-foreground` | prioritas 10, otomatis dijalankan ulang bila mati |
+| `queue-worker` | `php artisan queue:work --sleep=3 --tries=3 --max-time=3600` | berjalan sebagai `www-data`, prioritas 20, otomatis dijalankan ulang |
+
+Alur startup: `CMD` Dockerfile menjalankan `docker/start.sh` (migrasi, seeder sandi demo, `chown`), lalu `exec supervisord`. Supervisord menjadi proses utama container (PID 1) dan menjalankan kedua program di atas. Keluaran keduanya diteruskan ke stdout/stderr, jadi log worker ikut tampil di **Deploy Logs**.
+
+Pilihan desain:
+
+- `--max-time=3600`: worker berhenti sendiri tiap satu jam lalu dijalankan ulang supervisord, sehingga kebocoran memori tidak menumpuk.
+- `stopwaitsecs=60`: saat deploy, worker diberi waktu 60 detik menyelesaikan job yang sedang berjalan.
+- `queue:restart` tidak diperlukan di Railway, karena tiap deploy membangun container baru (hanya relevan untuk `scripts/deploy.sh` di VPS).
+- Kalau sebelumnya ada service worker terpisah di Railway, **hapus atau matikan** agar tidak ada dua worker.
+
+### Cara memeriksa
+
+Dari terminal lokal (Railway CLI sudah login dan terhubung ke project):
 
 ```bash
-php artisan queue:work --sleep=3 --tries=3 --max-time=3600
+railway ssh
+supervisorctl status
 ```
 
-Status *queue worker* aktif di Railway dan berhasil memproses antrean notifikasi secara otomatis di latar belakang.
+Format keluaran yang diharapkan (kedua program berstatus `RUNNING`):
+
+```text
+apache                           RUNNING   pid 14, uptime 0:12:40
+queue-worker                     RUNNING   pid 15, uptime 0:12:40
+```
+
+![Keluaran supervisorctl status di container produksi](image/devina-supervisorctl-status.png)
+
+> Berkas gambar di atas diganti dengan tangkapan layar `supervisorctl status` milik sendiri dari produksi, bukan contoh keluaran di atas.
+
+Bukti worker memproses antrean:
+
+1. Login sebagai dosen, buat tugas baru (notifikasi tugas baru memakai `ShouldQueue`).
+2. Login sebagai mahasiswa peserta mata kuliah itu: lonceng notifikasi menampilkan notifikasi baru dalam beberapa detik.
+3. Tabel `jobs` kembali kosong dan `failed_jobs` tidak bertambah.
 
 ---
 
@@ -140,7 +177,25 @@ Status *queue worker* aktif di Railway dan berhasil memproses antrean notifikasi
 | Dosen | `dosen@kampuslms.test` |
 | Mahasiswa | `mahasiswa@kampuslms.test` |
 
-Kata sandi diberikan terpisah ke dosen pengampu, tidak ditulis di repo publik. Kata sandi bawaan seeder telah diamankan di lingkungan produksi, dan uji coba login memastikan ketiganya dapat masuk sesuai peran masing-masing.
+**Kebijakan kata sandi (sesuai ketentuan dosen pengampu):** kata sandi tidak ditulis di repo, README, laporan, maupun dokumen ini. Kata sandi diberikan terpisah kepada dosen pengampu. Kata sandi bawaan seeder (`password`) tidak boleh berlaku di produksi.
+
+Cara kerjanya:
+
+1. `DatabaseSeeder` tetap membuat ketiga akun dengan kata sandi bawaan, karena dipakai untuk data uji lokal dan CI.
+2. Di produksi, `DemoAccountSeeder` menggantinya dengan nilai dari tiga variabel Railway: `DEMO_ADMIN_PASSWORD`, `DEMO_DOSEN_PASSWORD`, `DEMO_MAHASISWA_PASSWORD`. Nilainya dibaca lewat `config('demo.accounts')` (`config/demo.php`), bukan `env()` langsung, sehingga tetap berfungsi setelah `config:cache`.
+3. Seeder ini dijalankan `docker/start.sh` di **setiap start container**, sebelum Apache dibuka. Pada deploy pertama dengan `FRESH_SEED=true`, kata sandi `password` sudah diganti sebelum ada pengguna yang bisa mengakses situs.
+4. Aturan: semua variabel harus terisi dan minimal 12 karakter. Kalau ada yang tidak memenuhi, tidak ada akun yang diubah dan **startup gagal dengan pesan jelas di Deploy Logs**, bukan diam-diam memakai `password`.
+5. Seeder hanya mengubah kata sandi (dan membatalkan token "ingat saya"). Data lain tidak disentuh, sehingga aman diulang.
+
+Mengganti kata sandi demo: ubah nilai variabel di Railway lalu redeploy. Tanpa redeploy, jalankan lewat `railway ssh`:
+
+```bash
+php artisan db:seed --class=DemoAccountSeeder --force
+```
+
+Variabel `FRESH_SEED` dan `RUN_SEED` hanya dipakai sementara pada deploy pertama. `FRESH_SEED=true` menjalankan `migrate:fresh` yang **menghapus semua data**, jadi variabelnya wajib dihapus setelah deploy pertama selesai.
+
+Akibat yang disengaja: kalau dosen atau mahasiswa demo mengubah kata sandinya lewat menu "Ubah kata sandi", nilainya dikembalikan ke variabel Railway pada deploy berikutnya.
 
 ---
 
@@ -187,5 +242,6 @@ Masalah lain dari panduan:
 ## 9. Keterbatasan
 
 - **Berkas upload bisa hilang saat redeploy**, karena filesystem container Railway bersifat sementara (Railway Volume dipasang pada `storage/app` untuk menjaga persistensi data unggahan).
-- `db:seed` berjalan di tiap deploy (cocok untuk demo, tidak untuk aplikasi sungguhan), dan `migrate` memakai `|| true` sehingga kegagalan migrasi hanya terlihat di Deploy Logs.
+- Sebelumnya `db:seed` berjalan di tiap deploy dengan `|| true`, sehingga kegagalan seed maupun migrasi senyap. Sekarang `docker/start.sh` memakai `set -e`: `migrate` yang gagal menghentikan startup, `db:seed` lengkap hanya jalan bila `RUN_SEED=true` atau `FRESH_SEED=true`, dan `DemoAccountSeeder` selalu jalan. Konsekuensinya, ketiga variabel `DEMO_*` wajib terisi sebelum deploy, kalau tidak container berhenti dan berulang kali dijalankan ulang oleh Railway.
+- `DemoAccountSeeder` hanya mengamankan tiga akun demo. Akun lain dari `DatabaseSeeder` (`dosenB@kampuslms.test` dan akun acak dari factory) masih memakai kata sandi `password` di database yang di-seed. Untuk aplikasi sungguhan, jangan jalankan seed lengkap di produksi.
 - `APP_KEY` sempat tertulis di repo publik (`PANDUAN_DEPLOY_RAILWAY.md`), namun kunci enkripsi telah diganti dengan yang baru pada 10 November 2026 dan referensi dalam panduan telah diperbarui menjadi placeholder.
