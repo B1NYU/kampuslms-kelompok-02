@@ -9,7 +9,7 @@
                     <circle cx="24" cy="20" r="11" stroke="#F9B804" stroke-width="3.5" fill="none" opacity="0.95" />
                 </svg>
                 <div class="flex flex-col shrink-0">
-                    <span class="text-sm font-black text-slate-900 tracking-wider leading-none">KAMPUS LMS</span>
+                    <span class="text-sm font-black text-slate-900 tracking-wider leading-none">KampusLMS</span>
                     <span class="text-[9px] font-extrabold tracking-widest uppercase bg-gradient-to-r from-sky-500 to-sky-400 text-white px-2 py-0.5 rounded-full w-fit mt-1 leading-none shadow-xs">
                         PORTAL MAHASISWA
                     </span>
@@ -47,7 +47,7 @@
                             <circle cx="12" cy="8" r="7"></circle>
                             <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
                         </svg>
-                        <span>Nilai</span>
+                        <span>Grade</span>
                     </a>
                 </li>
             </ul>
@@ -94,7 +94,7 @@
                     <form id="logout-form-mhs" action="{{ route('logout') }}" method="POST" class="hidden">@csrf</form>
                     <a href="#"
                        class="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition-colors cursor-pointer"
-                       title="Keluar dari Akun Mahasiswa"
+                       title="Logout dari Akun Mahasiswa"
                        onclick="event.preventDefault(); document.getElementById('logout-form-mhs').submit();">
                         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
@@ -152,7 +152,7 @@
                         <circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
                     </svg>
                 </span>
-                <span>Nilai Saya</span>
+                <span>Grade Saya</span>
             </a>
         </div>
         <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
@@ -161,8 +161,8 @@
                 <a href="{{ route('akun.kata-sandi') }}" class="text-xs font-bold text-sky-600 hover:text-sky-700 py-1 px-2.5 rounded-lg bg-sky-50">
                     Sandi
                 </a>
-                <button onclick="event.preventDefault(); document.getElementById('logout-form-mhs').submit();" class="text-xs font-bold text-red-600 hover:text-red-700 py-1 px-2.5 rounded-lg bg-red-50 cursor-pointer">
-                    Keluar
+                <button onclick="event.preventDefault(); document.getElementById('logout-form-mhs').submit();" class="text-xs font-bold text-rose-600 hover:text-rose-700 py-1 px-2.5 rounded-lg bg-rose-50 cursor-pointer">
+                    Logout
                 </button>
             </div>
         </div>

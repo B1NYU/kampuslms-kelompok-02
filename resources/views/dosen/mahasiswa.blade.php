@@ -205,7 +205,7 @@
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit"
-                                                            class="btn-icon-danger btn-delete-student p-1.5 rounded-lg text-red-500 hover:bg-red-50 hover:text-red-700 border border-transparent hover:border-red-200 transition cursor-pointer inline-flex items-center justify-center"
+                                                            class="btn-icon-danger btn-delete-student p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 hover:text-rose-700 border border-transparent hover:border-rose-200 transition cursor-pointer inline-flex items-center justify-center"
                                                             title="Keluarkan dari mata kuliah">
                                                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                                             <polyline points="3 6 5 6 21 6"></polyline>
@@ -219,8 +219,15 @@
                                         </tr>
                                     @empty
                                         <tr id="emptyCourseRow">
-                                            <td colspan="5" class="text-center py-10 px-4 text-slate-400 font-bold">
-                                                Belum ada mahasiswa yang terdaftar di mata kuliah ini.
+                                            <td colspan="5" class="text-center py-10 px-4">
+                                                <div class="flex flex-col items-center justify-center max-w-sm mx-auto">
+                                                    <svg class="w-10 h-10 text-slate-300 mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                                        <circle cx="9" cy="7" r="4"></circle>
+                                                    </svg>
+                                                    <p class="text-sm font-extrabold text-slate-700">Belum ada mahasiswa terdaftar.</p>
+                                                    <p class="text-xs text-slate-500 mt-1">Klik tombol 'Daftarkan Mahasiswa' untuk menambahkan peserta mata kuliah ini.</p>
+                                                </div>
                                             </td>
                                         </tr>
                                     @endforelse

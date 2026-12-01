@@ -152,17 +152,17 @@
                                             </svg>
                                             <div class="flex flex-col min-w-0">
                                                 <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                                                    Batas Waktu{{ $a->allow_late ? ' (boleh terlambat)' : '' }}
+                                                    Deadline{{ $a->allow_late ? ' (boleh terlambat)' : '' }}
                                                 </span>
                                                 <span class="text-xs font-black text-slate-800 truncate">
-                                                    {{ $a->due_at->translatedFormat('d M Y') }} &middot; {{ $a->due_at->format('H:i') }} WITA
+                                                    {{ $a->due_at->translatedFormat('d M Y, H:i') }} WITA
                                                 </span>
                                             </div>
                                         </div>
 
                                         <div>
                                             <div class="flex items-center justify-between text-[11px] font-bold mb-1.5">
-                                                <span class="text-slate-500">Progress Pengumpulan</span>
+                                                <span class="text-slate-500">Progress Submission</span>
                                                 <span class="text-slate-700"><strong>{{ $a->submissions_count }}</strong>/{{ $studentCount }} Mhs ({{ $pct }}%)</span>
                                             </div>
                                             <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
@@ -195,12 +195,12 @@
                                             @if ($a->submissions_count === 0)
                                                 @can('delete', $a)
                                                 <form action="{{ route('dosen.assignments.destroy', $a) }}" method="POST"
-                                                      onsubmit="return confirm('Hapus tugas ini? Tindakan ini tidak dapat dibatalkan.')"
+                                                      onsubmit="return confirm('Hapus assignment ini? Tindakan ini tidak dapat dibatalkan.')"
                                                       class="inline m-0">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit"
-                                                            class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-red-600 bg-red-50 hover:bg-red-100 border border-red-200 transition cursor-pointer">
+                                                            class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition cursor-pointer">
                                                         Hapus
                                                     </button>
                                                 </form>
@@ -212,8 +212,8 @@
                             @empty
                                 <div class="empty-state text-center py-12 px-4 col-span-full bg-slate-50 rounded-2xl border-2 border-dashed border-sky-200/80">
                                     <div class="text-4xl mb-2">📝</div>
-                                    <div class="text-sm font-black text-slate-800 mb-1">Belum Ada Tugas untuk Mata Kuliah Ini</div>
-                                    <p class="text-xs text-slate-500 mb-4 max-w-md mx-auto">Mata kuliah ini belum memiliki penugasan aktif. Klik tombol di bawah untuk membuat tugas pertama.</p>
+                                    <div class="text-sm font-extrabold text-slate-700 mb-1">Belum ada assignment untuk mata kuliah ini.</div>
+                                    <p class="text-xs text-slate-500 mb-4 max-w-md mx-auto">Mata kuliah ini belum memiliki assignment aktif. Klik tombol di bawah untuk membuat assignment pertama.</p>
                                     @can('create', [\App\Models\Assignment::class, $course])
                                     <button type="button"
                                             class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-600 hover:to-sky-700 shadow-xs cursor-pointer mx-auto"

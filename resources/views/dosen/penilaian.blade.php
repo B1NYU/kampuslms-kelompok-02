@@ -71,8 +71,8 @@
                                 </svg>
                             </div>
                             <div>
-                                <h2 class="text-base sm:text-lg font-black text-slate-900 leading-tight">Penilaian &amp; Umpan Balik Pengumpulan Mahasiswa</h2>
-                                <p class="text-xs text-slate-500 font-bold">Evaluasi tugas mahasiswa, berikan skor angka, dan cantumkan catatan konstruktif.</p>
+                                <h2 class="text-base sm:text-lg font-black text-slate-900 leading-tight">Grade &amp; Feedback Submission Mahasiswa</h2>
+                                <p class="text-xs text-slate-500 font-bold">Evaluasi submission mahasiswa, berikan grade angka, dan cantumkan feedback konstruktif.</p>
                             </div>
                         </div>
                         <span class="text-xs font-extrabold px-3 py-1.5 rounded-full bg-sky-50 text-sky-700 border border-sky-100">
@@ -94,12 +94,12 @@
                                 </svg>
                             </div>
                             <div class="flex-1 min-w-0">
-                                <span class="text-[11px] font-black text-slate-500 uppercase tracking-wider block">Total Semua Tugas</span>
+                                <span class="text-[11px] font-black text-slate-500 uppercase tracking-wider block">Total Semua Assignment</span>
                                 <div class="flex items-baseline gap-1.5 my-0.5">
                                     <span id="kpiTotalAll" class="text-2xl sm:text-3xl font-black text-slate-900 leading-none">{{ $totalSubmissions }}</span>
-                                    <span class="text-xs font-bold text-slate-500">Pengumpulan</span>
+                                    <span class="text-xs font-bold text-slate-500">Submission</span>
                                 </div>
-                                <span class="text-[11px] text-slate-400 font-semibold block truncate">Semua berkas tugas mahasiswa</span>
+                                <span class="text-[11px] text-slate-400 font-semibold block truncate">Semua berkas submission mahasiswa</span>
                             </div>
                         </div>
 
@@ -143,14 +143,14 @@
                     <!-- Filter & Summary Bar -->
                     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2">
                         <div class="flex items-center gap-2 flex-wrap">
-                            <button class="filter-submission-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 [&.active]:bg-sky-50 [&.active]:text-sky-600 [&.active]:border-sky-300 [&.active]:font-black [&.active]:shadow-xs active" data-sub-filter="all">Semua Pengumpulan</button>
+                            <button class="filter-submission-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 [&.active]:bg-sky-50 [&.active]:text-sky-600 [&.active]:border-sky-300 [&.active]:font-black [&.active]:shadow-xs active" data-sub-filter="all">Semua Submission</button>
                             <button class="filter-submission-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 [&.active]:bg-sky-50 [&.active]:text-sky-600 [&.active]:border-sky-300 [&.active]:font-black [&.active]:shadow-xs" data-sub-filter="pending">Belum Dinilai</button>
                             <button class="filter-submission-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 [&.active]:bg-sky-50 [&.active]:text-sky-600 [&.active]:border-sky-300 [&.active]:font-black [&.active]:shadow-xs" data-sub-filter="graded">Sudah Dinilai</button>
                         </div>
 
                         <div class="flex items-center gap-3 flex-wrap">
                             <div class="relative">
-                                <input type="text" id="filterSearchInput" placeholder="Cari nama / tugas / berkas..."
+                                <input type="text" id="filterSearchInput" placeholder="Cari nama / assignment / berkas..."
                                        class="pl-8 pr-3 py-1.5 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-400 w-52">
                                 <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <circle cx="11" cy="11" r="8"></circle>
@@ -169,10 +169,10 @@
                             <thead class="bg-slate-50/80 border-b border-slate-200/80 text-[11px] font-black uppercase tracking-wider text-slate-500 sticky top-0 z-10">
                                 <tr>
                                     <th class="px-5 py-3.5">Mahasiswa</th>
-                                    <th class="px-5 py-3.5">Tugas yang Dikumpulkan</th>
-                                    <th class="px-5 py-3.5">Waktu Pengumpulan</th>
-                                    <th class="px-5 py-3.5">Berkas Tugas</th>
-                                    <th class="px-5 py-3.5">Nilai</th>
+                                    <th class="px-5 py-3.5">Assignment</th>
+                                    <th class="px-5 py-3.5">Waktu Submission</th>
+                                    <th class="px-5 py-3.5">Berkas Submission</th>
+                                    <th class="px-5 py-3.5">Grade</th>
                                     <th class="px-5 py-3.5">Feedback Dosen</th>
                                     <th class="px-5 py-3.5 text-right">Aksi</th>
                                 </tr>
@@ -246,11 +246,11 @@
                                         <td class="px-5 py-3.5">
                                             @if ($sub->is_late)
                                                 <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-50 text-amber-700 border border-amber-200">
-                                                    Terlambat ({{ $sub->submitted_at ? $sub->submitted_at->format('d M, H:i') : '-' }})
+                                                    Terlambat ({{ $sub->submitted_at ? $sub->submitted_at->translatedFormat('d M, H:i') : '-' }})
                                                 </span>
                                             @else
                                                 <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                                    Tepat Waktu ({{ $sub->submitted_at ? $sub->submitted_at->format('d M, H:i') : '-' }})
+                                                    Tepat Waktu ({{ $sub->submitted_at ? $sub->submitted_at->translatedFormat('d M, H:i') : '-' }})
                                                 </span>
                                             @endif
                                             <div class="text-[11px] text-slate-500 font-semibold mt-1">
@@ -334,8 +334,15 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="7" class="text-center py-10 px-4 text-slate-400 font-bold">
-                                            Belum ada pengumpulan tugas dari mahasiswa di mata kuliah Anda.
+                                        <td colspan="7" class="text-center py-10 px-4">
+                                            <div class="flex flex-col items-center justify-center max-w-sm mx-auto">
+                                                <svg class="w-10 h-10 text-slate-300 mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                                </svg>
+                                                <p class="text-sm font-extrabold text-slate-700">Belum ada submission dari mahasiswa.</p>
+                                                <p class="text-xs text-slate-500 mt-1">Submission mahasiswa pada mata kuliah Anda akan muncul di sini.</p>
+                                            </div>
                                         </td>
                                     </tr>
                                 @endforelse

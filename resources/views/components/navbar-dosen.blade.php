@@ -10,7 +10,7 @@
                     <circle cx="24" cy="20" r="11" stroke="#F9B804" stroke-width="3.5" fill="none" opacity="0.95" />
                 </svg>
                 <div class="flex flex-col shrink-0">
-                    <span class="text-xs sm:text-sm font-black text-slate-900 tracking-wider leading-none">KAMPUS LMS</span>
+                    <span class="text-xs sm:text-sm font-black text-slate-900 tracking-wider leading-none">KampusLMS</span>
                     <span class="text-[8.5px] sm:text-[9px] font-extrabold tracking-widest uppercase bg-gradient-to-r from-sky-500 to-sky-400 text-white px-1.5 sm:px-2 py-0.5 rounded-full w-fit mt-1 leading-none shadow-xs">
                         PORTAL DOSEN
                     </span>
@@ -61,7 +61,7 @@
                             <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
                             <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
                         </svg>
-                        <span>Buat Tugas</span>
+                        <span>Buat Assignment</span>
                     </a>
                 </li>
                 <li>
@@ -81,7 +81,7 @@
                             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
                             <polyline points="22 4 12 14.01 9 11.01"></polyline>
                         </svg>
-                        <span>Penilaian & Feedback</span>
+                        <span>Grade & Feedback</span>
                     </a>
                 </li>
                 <li>
@@ -92,7 +92,7 @@
                             <line x1="12" y1="20" x2="12" y2="4"></line>
                             <line x1="6" y1="20" x2="6" y2="14"></line>
                         </svg>
-                        <span>Rekap Nilai</span>
+                        <span>Rekap Grade</span>
                     </a>
                 </li>
             </ul>
@@ -147,8 +147,8 @@
                     </a>
                     <form id="logout-form" action="{{ route('logout') }}" method="POST" class="hidden">@csrf</form>
                     <a href="#"
-                       class="flex items-center gap-2 px-3 py-2 text-xs font-extrabold text-red-500 bg-red-50 hover:bg-red-500 hover:text-white rounded-lg border border-red-100 hover:border-red-500 transition duration-150"
-                       title="Keluar dari Portal Dosen"
+                       class="flex items-center gap-2 px-3 py-2 text-xs font-extrabold text-rose-600 bg-rose-50 hover:bg-rose-600 hover:text-white rounded-lg border border-rose-200 hover:border-rose-600 transition duration-150"
+                       title="Logout dari Portal Dosen"
                        onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
@@ -215,7 +215,7 @@
                         <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
                     </svg>
                 </span>
-                <span>Buat Tugas</span>
+                <span>Buat Assignment</span>
             </a>
             <a href="{{ route('dosen.presensi.index') }}"
                class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm transition duration-150 {{ request()->is('dosen/presensi*') || request()->routeIs('dosen.presensi*') ? 'bg-sky-50 text-sky-600 font-black shadow-xs' : 'text-slate-600 hover:text-sky-600 hover:bg-sky-50/60 font-bold' }}">
@@ -233,7 +233,7 @@
                         <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline>
                     </svg>
                 </span>
-                <span>Penilaian & Feedback</span>
+                <span>Grade & Feedback</span>
             </a>
             <a href="{{ route('dosen.rekap') }}"
                class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm transition duration-150 {{ request()->is('dosen/rekap-nilai*') || request()->is('dosen/rekap*') || request()->routeIs('dosen.rekap*') ? 'bg-sky-50 text-sky-600 font-black shadow-xs' : 'text-slate-600 hover:text-sky-600 hover:bg-sky-50/60 font-bold' }}">
@@ -242,7 +242,7 @@
                         <line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line>
                     </svg>
                 </span>
-                <span>Rekap Nilai</span>
+                <span>Rekap Grade</span>
             </a>
         </div>
         <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
@@ -251,8 +251,8 @@
                 <a href="{{ route('akun.kata-sandi') }}" class="text-xs font-bold text-sky-600 hover:text-sky-700 py-1 px-2.5 rounded-lg bg-sky-50">
                     Sandi
                 </a>
-                <button onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="text-xs font-bold text-red-600 hover:text-red-700 py-1 px-2.5 rounded-lg bg-red-50 cursor-pointer">
-                    Keluar
+                <button onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="text-xs font-bold text-rose-600 hover:text-rose-700 py-1 px-2.5 rounded-lg bg-rose-50 cursor-pointer">
+                    Logout
                 </button>
             </div>
         </div>
@@ -262,7 +262,7 @@
 <!-- Notifikasi Alert Session -->
 @if(session('success'))
     <div class="w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 mt-4">
-        <div class="bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-bold px-4 py-3 rounded-xl flex items-center justify-between shadow-xs">
+        <div class="bg-emerald-50 border-l-4 border-emerald-500 text-emerald-800 text-xs sm:text-sm font-bold px-4 py-3 rounded-xl flex items-center justify-between shadow-xs">
             <div class="flex items-center gap-2">
                 <svg class="w-4 h-4 text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="20 6 9 17 4 12"></polyline>
@@ -276,16 +276,16 @@
 
 @if(session('error'))
     <div class="w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 mt-4">
-        <div class="bg-red-50 border border-red-200 text-red-800 text-xs sm:text-sm font-bold px-4 py-3 rounded-xl flex items-center justify-between shadow-xs">
+        <div class="bg-rose-50 border-l-4 border-rose-500 text-rose-800 text-xs sm:text-sm font-bold px-4 py-3 rounded-xl flex items-center justify-between shadow-xs">
             <div class="flex items-center gap-2">
-                <svg class="w-4 h-4 text-red-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="w-4 h-4 text-rose-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="10"></circle>
                     <line x1="12" y1="8" x2="12" y2="12"></line>
                     <line x1="12" y1="16" x2="12.01" y2="16"></line>
                 </svg>
                 <span>{{ session('error') }}</span>
             </div>
-            <button onclick="this.closest('div.bg-red-50').parentElement.style.display='none'" class="text-red-700 hover:text-red-900 font-black text-base cursor-pointer leading-none">&times;</button>
+            <button onclick="this.closest('div.bg-rose-50').parentElement.style.display='none'" class="text-rose-700 hover:text-rose-900 font-black text-base cursor-pointer leading-none">&times;</button>
         </div>
     </div>
 @endif

@@ -69,8 +69,9 @@
             </header>
 
             @if (session('success'))
-                <div class="p-3.5 sm:p-4 rounded-xl text-xs sm:text-sm font-bold text-emerald-800 bg-emerald-50 border border-emerald-200">
-                    {{ session('success') }}
+                <div class="p-3.5 sm:p-4 rounded-xl text-xs sm:text-sm font-bold text-emerald-800 bg-emerald-50 border-l-4 border-emerald-500 flex items-center justify-between gap-2">
+                    <span>{{ session('success') }}</span>
+                    <button type="button" onclick="this.parentElement.style.display='none'" class="text-emerald-700 hover:text-emerald-900 font-black text-base cursor-pointer leading-none">&times;</button>
                 </div>
             @endif
 
@@ -89,8 +90,21 @@
                 </div>
 
                 @if ($notifications->isEmpty())
-                    <div class="py-12 px-4 text-center text-slate-400 font-bold text-xs sm:text-sm">
-                        {{ $filter === 'belum' ? 'Tidak ada notifikasi yang belum dibaca.' : 'Belum ada notifikasi.' }}
+                    <div class="text-center py-10 px-4">
+                        <svg class="w-10 h-10 text-slate-300 mx-auto mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                        @if ($filter === 'belum')
+                            <p class="text-sm font-extrabold text-slate-700">Data tidak ditemukan untuk filter ini.</p>
+                            <p class="text-xs text-slate-500 mt-1">Tidak ada notifikasi yang belum dibaca.</p>
+                            <a href="{{ route('notifikasi.index') }}" class="mt-3 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-all no-underline">
+                                Reset Filter
+                            </a>
+                        @else
+                            <p class="text-sm font-extrabold text-slate-700">Belum ada notifikasi.</p>
+                            <p class="text-xs text-slate-500 mt-1">Pemberitahuan assignment atau grade baru akan muncul di sini.</p>
+                        @endif
                     </div>
                 @else
                     <ul class="flex flex-col gap-2.5 list-none m-0 p-0">

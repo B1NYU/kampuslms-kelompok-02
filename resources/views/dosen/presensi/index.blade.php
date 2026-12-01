@@ -189,7 +189,7 @@
                                     </td>
                                     <td class="px-5 py-4">
                                         <div class="text-xs font-black text-slate-800">
-                                            {{ $session->start_time->format('d/m/Y') }} ({{ $session->start_time->format('H:i') }} - {{ $session->expires_at->format('H:i') }})
+                                            {{ $session->start_time->translatedFormat('d M Y') }} ({{ $session->start_time->translatedFormat('H:i') }} - {{ $session->expires_at->translatedFormat('H:i') }} WITA)
                                         </div>
                                         <div class="text-[11px] font-bold mt-0.5 {{ $isOpen ? 'text-emerald-600' : ($isExpired ? 'text-red-600' : 'text-slate-500') }}">
                                             {{ $session->remainingTimeForHumans() }}
@@ -249,7 +249,7 @@
                                             <form method="POST" action="{{ route('dosen.presensi.destroy', $session) }}" class="inline m-0" onsubmit="return confirm('Apakah Anda yakin ingin menghapus sesi presensi ini?')">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="p-1.5 rounded-lg text-red-500 hover:bg-red-50 hover:text-red-700 border border-transparent hover:border-red-200 transition cursor-pointer" title="Hapus Sesi">
+                                                <button type="submit" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 hover:text-rose-700 border border-transparent hover:border-rose-200 transition cursor-pointer" title="Hapus Sesi">
                                                     <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                                                         <polyline points="3 6 5 6 21 6"></polyline>
                                                         <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>

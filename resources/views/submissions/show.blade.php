@@ -78,16 +78,20 @@
             </header>
 
             @if (session('success'))
-                <div role="status" class="p-3.5 sm:p-4 rounded-xl text-xs sm:text-sm font-bold text-emerald-800 bg-emerald-50 border border-emerald-200">
-                    {{ session('success') }}
+                <div role="status" class="p-3.5 sm:p-4 rounded-xl text-xs sm:text-sm font-bold text-emerald-800 bg-emerald-50 border-l-4 border-emerald-500 flex items-center justify-between gap-2">
+                    <span>{{ session('success') }}</span>
+                    <button type="button" onclick="this.parentElement.style.display='none'" class="text-emerald-700 hover:text-emerald-900 font-black text-base cursor-pointer leading-none">&times;</button>
                 </div>
             @endif
 
             @if ($errors->any())
-                <div role="alert" class="p-3.5 sm:p-4 rounded-xl text-xs sm:text-sm font-bold text-rose-800 bg-rose-50 border border-rose-200 space-y-1">
-                    @foreach ($errors->all() as $pesan)
-                        <div>{{ $pesan }}</div>
-                    @endforeach
+                <div role="alert" class="p-3.5 sm:p-4 rounded-xl text-xs sm:text-sm font-bold text-rose-800 bg-rose-50 border-l-4 border-rose-500 flex items-start justify-between gap-2">
+                    <div class="space-y-1">
+                        @foreach ($errors->all() as $pesan)
+                            <div>{{ $pesan }}</div>
+                        @endforeach
+                    </div>
+                    <button type="button" onclick="this.parentElement.style.display='none'" class="text-rose-700 hover:text-rose-900 font-black text-base cursor-pointer leading-none">&times;</button>
                 </div>
             @endif
 
