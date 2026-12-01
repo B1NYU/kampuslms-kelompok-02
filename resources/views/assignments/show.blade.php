@@ -127,7 +127,7 @@
                             @if(auth()->user()->role === 'mahasiswa')
                                 {{ $mySubmission ? 'Sudah Dikumpulkan' : 'Belum Dikumpulkan' }}
                             @else
-                                {{ $submissions->count() }} Berkas Masuk
+                                {{ $submissions->total() }} Berkas Masuk
                             @endif
                         </span>
                     </div>
@@ -344,7 +344,7 @@
                                 </svg>
                             </div>
                             <div>
-                                <h2 class="text-base sm:text-lg font-black text-slate-900 leading-snug">Pengumpulan Mahasiswa ({{ $submissions->count() }})</h2>
+                                <h2 class="text-base sm:text-lg font-black text-slate-900 leading-snug">Pengumpulan Mahasiswa ({{ $submissions->total() }})</h2>
                                 <p class="text-xs sm:text-sm font-bold text-slate-500 mt-0.5">Daftar seluruh mahasiswa yang telah mengirimkan berkas pengumpulan tugas ini.</p>
                             </div>
                         </div>

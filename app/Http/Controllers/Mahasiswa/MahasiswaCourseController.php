@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Mahasiswa;
 
 use App\Http\Controllers\Controller;
+use App\Models\Attendance;
 use App\Models\Course;
 use App\Models\Submission;
 use App\Models\User;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
@@ -14,7 +16,7 @@ class MahasiswaCourseController extends Controller
 {
     /**
      * Daftar mata kuliah yang DIIKUTI mahasiswa, tanpa yang berstatus draft
-     * (MK draft tidak terlihat mahasiswa — Q4).
+     * (MK draft tidak terlihat mahasiswa, Q4).
      */
     public function index(): View
     {
@@ -22,7 +24,7 @@ class MahasiswaCourseController extends Controller
 
         $courses = $student->courses()
             ->whereIn('courses.status', ['active', 'archived'])
-            ->with('lecturer')
+            ->with('lecturer:id,name')
             ->withCount([
                 'students',
                 'assignments as published_assignments_count' => fn ($q) => $q->where('status', 'published'),
@@ -42,15 +44,15 @@ class MahasiswaCourseController extends Controller
 
         $matkulList = $courses;
 
-        return view()->file(
-            resource_path('views/courses/index.blade.php'),
-            compact('courses', 'matkulList', 'terkumpul')
-        );
+        return view('courses.index', compact('courses', 'matkulList', 'terkumpul'));
     }
 
     /**
      * Rincian MK. CoursePolicy@view memastikan mahasiswa terdaftar DAN MK bukan draft.
      * Hanya tugas published, dan hanya pengumpulan/nilai MILIKNYA yang dimuat.
+     *
+     * Jumlah query halaman ini TETAP (tidak naik bila tugas/materi/sesi bertambah):
+     * tiap relasi di-eager load satu kali. Rinciannya ada di docs/performa.md, temuan 4.
      */
     public function show(Course $mata_kuliah): View
     {
@@ -59,8 +61,9 @@ class MahasiswaCourseController extends Controller
         Gate::authorize('view', $mata_kuliah);
 
         // 'students' tidak dimuat: view hanya butuh jumlahnya, jadi cukup COUNT.
+        // Dosen hanya butuh nama (id dibutuhkan Eloquent untuk mencocokkan relasi).
         $course = $mata_kuliah->load([
-            'lecturer',
+            'lecturer:id,name',
             'materials' => fn ($q) => $q->orderBy('created_at'),
             'assignments' => fn ($q) => $q->where('status', 'published')->orderBy('due_at'),
             'assignments.submissions' => fn ($q) => $q->where('user_id', $student->id),
@@ -70,27 +73,42 @@ class MahasiswaCourseController extends Controller
         $mataKuliah = $this->formatCourseMetadata($course);
         $nilaiData = $this->calculateGradesAndTasks($course, $student);
 
-        // Data presensi khusus untuk mata kuliah yang dibuka ini
-        $activeSessions = $course->attendanceSessions()
-            ->where('is_active', true)
-            ->where('expires_at', '>=', now())
-            ->where('start_time', '<=', now())
-            ->orderBy('expires_at')
-            ->get();
+        // Presensi: SEMUA sesi MK ini diambil dalam satu query. Sesi yang sedang aktif disaring
+        // di PHP, dan judul sesi untuk riwayat diambil dari koleksi yang sama. Jadi tidak perlu
+        // query "sesi aktif" tersendiri maupun eager load 'session' pada riwayat.
+        // Kolom 'code' (kode presensi) sengaja TIDAK dipilih: mahasiswa tidak boleh menerimanya.
+        $sessions = $course->attendanceSessions()
+            ->select(['id', 'course_id', 'title', 'start_time', 'expires_at', 'is_active'])
+            ->get()
+            ->keyBy('id');
 
-        // Satu query (subquery id sesi) menggantikan pluck id + dua query Attendance.
-        $attendanceHistory = \App\Models\Attendance::where('user_id', $student->id)
-            ->whereIn('attendance_session_id', $course->attendanceSessions()->select('id'))
-            ->with('session')
+        $now = now();
+        $activeSessions = $sessions
+            ->filter(fn ($s) => $s->is_active && $s->start_time <= $now && $s->expires_at >= $now)
+            ->sortBy('expires_at')
+            ->values();
+
+        $attendanceHistory = Attendance::where('user_id', $student->id)
+            ->whereIn('attendance_session_id', $sessions->keys())
             ->orderByDesc('attended_at')
-            ->get();
+            ->get()
+            // Relasi session dipasang manual dari koleksi di atas (tanpa query tambahan).
+            ->each(fn ($a) => $a->setRelation('session', $sessions->get($a->attendance_session_id)));
 
         $attendedSessionIds = $attendanceHistory->pluck('attendance_session_id')->all();
 
-        return view()->file(
-            resource_path('views/courses/show.blade.php'),
+        return view(
+            'courses.show',
             compact('course', 'mataKuliah', 'nilaiData', 'student', 'activeSessions', 'attendedSessionIds', 'attendanceHistory')
         );
+    }
+
+    /** /mahasiswa/presensi: presensi dilakukan di halaman mata kuliah, jadi diarahkan ke daftar MK. */
+    public function presensiRedirect(): RedirectResponse
+    {
+        return redirect()
+            ->route('mahasiswa.mata-kuliah.index')
+            ->with('info', 'Presensi dilakukan langsung pada halaman mata kuliah yang Anda ikuti.');
     }
 
     private function formatCourseMetadata(Course $course): array
