@@ -36,7 +36,7 @@
                     <circle cx="16" cy="20" r="11" stroke="#039FFA" stroke-width="3.5" fill="none" opacity="0.95" />
                     <circle cx="24" cy="20" r="11" stroke="#F9B804" stroke-width="3.5" fill="none" opacity="0.95" />
                 </svg>
-                <span class="anggota-brand-name">KAMPUS LMS</span>
+                <span class="anggota-brand-name">KampusLMS</span>
             </div>
         </header>
 

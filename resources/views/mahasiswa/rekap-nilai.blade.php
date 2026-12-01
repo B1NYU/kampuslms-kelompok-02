@@ -60,7 +60,7 @@
                     <span class="text-2xl sm:text-3xl font-black text-slate-900 mt-2">{{ $rekap->count() }}</span>
                 </div>
                 <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm hover:shadow-md hover:border-sky-300 transition-all flex flex-col justify-between">
-                    <span class="text-xs font-black uppercase tracking-wider text-slate-500">Tugas Dinilai</span>
+                    <span class="text-xs font-black uppercase tracking-wider text-slate-500">Assignment Dinilai</span>
                     <span class="text-2xl sm:text-3xl font-black text-sky-600 mt-2">
                         {{ $totalGraded }} <span class="text-sm font-bold text-slate-400">/ {{ $totalTugas }}</span>
                     </span>
@@ -84,7 +84,7 @@
                                     <span class="px-2 py-0.5 text-xs font-black rounded-md bg-sky-100 text-sky-700 border border-sky-200">{{ $r['course']->code }}</span>
                                     <span>{{ $r['course']->name }}</span>
                                 </h3>
-                                <small class="text-xs font-semibold text-slate-500 mt-0.5 block">{{ $r['graded'] }} dari {{ $r['total'] }} tugas sudah dinilai</small>
+                                <small class="text-xs font-semibold text-slate-500 mt-0.5 block">{{ $r['graded'] }} dari {{ $r['total'] }} assignment sudah dinilai</small>
                             </div>
                             <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-sky-50 text-sky-700 border border-sky-200 w-fit">
                                 Rata-rata: {{ $r['average'] !== null ? $fmt($r['average']) . '%' : '-' }}
@@ -92,16 +92,23 @@
                         </div>
 
                         @if ($r['total'] === 0)
-                            <p class="text-xs sm:text-sm font-bold text-slate-400 py-3">Belum ada tugas yang dipublikasikan.</p>
+                            <div class="text-center py-10 px-4">
+                                <svg class="w-10 h-10 text-slate-300 mx-auto mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                </svg>
+                                <p class="text-sm font-extrabold text-slate-700">Belum ada assignment pada mata kuliah ini.</p>
+                                <p class="text-xs text-slate-500 mt-1">Assignment baru dari dosen akan muncul di sini.</p>
+                            </div>
                         @else
                             <div class="overflow-x-auto rounded-xl border border-slate-200/80">
                                 <table class="w-full text-left border-collapse text-xs sm:text-sm">
                                     <thead>
                                         <tr class="bg-slate-50/80 text-slate-600 uppercase font-black tracking-wider text-[11px] border-b border-slate-200">
-                                            <th class="p-3.5">Tugas</th>
-                                            <th class="p-3.5">Batas Waktu</th>
+                                            <th class="p-3.5">Assignment</th>
+                                            <th class="p-3.5">Deadline</th>
                                             <th class="p-3.5">Status</th>
-                                            <th class="p-3.5 text-right">Nilai</th>
+                                            <th class="p-3.5 text-right">Grade</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -133,7 +140,6 @@
                                                             </span>
                                                         @endif
 
-<<<<<<< HEAD
                                                         @if ($it['late'])
                                                             <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-black bg-amber-100 text-amber-800 border border-amber-300">
                                                                 Terlambat
@@ -148,7 +154,7 @@
                                                         </a>
                                                     @elseif ($it['submission_id'])
                                                         <a href="{{ route('submissions.show', $it['submission_id']) }}" class="text-xs font-bold text-slate-500 hover:text-sky-600 hover:underline">
-                                                            Lihat pengumpulan &rarr;
+                                                            Lihat submission &rarr;
                                                         </a>
                                                     @else
                                                         <span class="text-slate-300">&mdash;</span>
@@ -162,8 +168,13 @@
                         @endif
                     </div>
                 @empty
-                    <div class="py-12 text-center text-xs sm:text-sm font-semibold text-slate-400">
-                        Anda belum terdaftar di mata kuliah aktif mana pun.
+                    <div class="text-center py-10 px-4">
+                        <svg class="w-10 h-10 text-slate-300 mx-auto mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="8" r="7"></circle>
+                            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                        </svg>
+                        <p class="text-sm font-extrabold text-slate-700">Belum ada mata kuliah aktif.</p>
+                        <p class="text-xs text-slate-500 mt-1">Anda belum terdaftar di mata kuliah aktif mana pun.</p>
                     </div>
                 @endforelse
 
@@ -175,7 +186,7 @@
                 @endif
 
                 <p class="text-xs font-semibold text-slate-500 mt-2">
-                    Rata-rata dihitung dari persentase (nilai &divide; nilai maksimal tugas) pada tugas yang sudah dinilai. Klik nilai untuk melihat umpan balik dosen.
+                    Rata-rata dihitung dari persentase (grade &divide; grade maksimal assignment) pada assignment yang sudah dinilai. Klik grade untuk melihat feedback dosen.
                 </p>
             </section>
 

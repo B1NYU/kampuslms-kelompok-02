@@ -652,27 +652,33 @@
             <!-- VIEW 3: PRESENSI KELAS KHUSUS MATA KULIAH INI -->
             <div id="panelCoursePresensi" style="{{ $activeTab === 'presensi' ? '' : 'display: none;' }}" class="flex flex-col gap-6">
                 @if (session('success'))
-                    <div class="bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-xl p-4 font-bold flex items-center gap-3 shadow-xs">
-                        <svg class="w-5 h-5 text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
-                        </svg>
-                        <span>{{ session('success') }}</span>
+                    <div class="bg-emerald-50 text-emerald-800 border-l-4 border-emerald-500 rounded-xl p-4 font-bold flex items-center justify-between gap-3 shadow-xs">
+                        <div class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                            <span>{{ session('success') }}</span>
+                        </div>
+                        <button type="button" onclick="this.parentElement.style.display='none'" class="text-emerald-700 hover:text-emerald-900 font-black text-base cursor-pointer leading-none">&times;</button>
                     </div>
                 @endif
 
                 @if ($errors->any())
-                    <div class="bg-rose-50 text-rose-800 border border-rose-200 rounded-xl p-4 font-bold flex items-center gap-3 shadow-xs">
-                        <svg class="w-5 h-5 text-rose-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <line x1="12" y1="8" x2="12" y2="12"></line>
-                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
-                        </svg>
-                        <div>
-                            @foreach ($errors->all() as $err)
-                                <div>{{ $err }}</div>
-                            @endforeach
+                    <div class="bg-rose-50 text-rose-800 border-l-4 border-rose-500 rounded-xl p-4 font-bold flex items-center justify-between gap-3 shadow-xs">
+                        <div class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-rose-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="8" x2="12" y2="12"></line>
+                                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                            </svg>
+                            <div>
+                                @foreach ($errors->all() as $err)
+                                    <div>{{ $err }}</div>
+                                @endforeach
+                            </div>
                         </div>
+                        <button type="button" onclick="this.parentElement.style.display='none'" class="text-rose-700 hover:text-rose-900 font-black text-base cursor-pointer leading-none">&times;</button>
                     </div>
                 @endif
 
@@ -728,7 +734,7 @@
                                         {{ $active->title }}
                                     </div>
                                     <div class="text-xs text-slate-500 font-semibold mt-1">
-                                        Masa berlaku sampai <strong>{{ $active->expires_at->format('H:i') }} WIB</strong> ({{ $active->remainingTimeForHumans() }})
+                                        Masa berlaku sampai <strong>{{ $active->expires_at->translatedFormat('H:i') }} WITA</strong> ({{ $active->remainingTimeForHumans() }})
                                     </div>
                                 </div>
 
@@ -802,7 +808,7 @@
                                             {{ $att->session?->title ?? '-' }}
                                         </td>
                                         <td class="p-4 text-slate-600 font-bold">
-                                            {{ $att->attended_at ? $att->attended_at->format('d/m/Y H:i') . ' WIB' : '-' }}
+                                            {{ $att->attended_at ? $att->attended_at->translatedFormat('d M Y, H:i') . ' WITA' : '-' }}
                                         </td>
                                         <td class="p-4">
                                             <span class="px-2.5 py-1 rounded-full text-[11px] font-black uppercase {{ $badgeClass }}">

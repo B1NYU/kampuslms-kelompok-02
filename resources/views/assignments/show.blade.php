@@ -114,8 +114,8 @@
                 <!-- Ringkasan Info Detail -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                     <div class="bg-slate-50/80 border border-sky-100/80 rounded-xl p-3.5 sm:p-4">
-                        <span class="block text-[11px] font-black text-slate-400 uppercase tracking-wider">Tenggat Pengumpulan</span>
-                        <span class="block text-sm sm:text-base font-black text-slate-800 mt-1">{{ $assignment->due_at->format('d M Y, H:i') }} WIB</span>
+                        <span class="block text-[11px] font-black text-slate-400 uppercase tracking-wider">Deadline Submission</span>
+                        <span class="block text-sm sm:text-base font-black text-slate-800 mt-1">{{ $assignment->due_at->translatedFormat('d M Y, H:i') }} WITA</span>
                     </div>
                     <div class="bg-slate-50/80 border border-sky-100/80 rounded-xl p-3.5 sm:p-4">
                         <span class="block text-[11px] font-black text-slate-400 uppercase tracking-wider">Skor Maksimal</span>
@@ -173,16 +173,20 @@
                     @endphp
 
                     @if (session('success'))
-                        <div role="status" class="p-3.5 sm:p-4 rounded-xl text-xs sm:text-sm font-bold text-emerald-800 bg-emerald-50 border border-emerald-200">
-                            {{ session('success') }}
+                        <div role="status" class="p-3.5 sm:p-4 rounded-xl text-xs sm:text-sm font-bold text-emerald-800 bg-emerald-50 border-l-4 border-emerald-500 flex items-center justify-between gap-2">
+                            <span>{{ session('success') }}</span>
+                            <button type="button" onclick="this.parentElement.style.display='none'" class="text-emerald-700 hover:text-emerald-900 font-black text-base cursor-pointer leading-none">&times;</button>
                         </div>
                     @endif
 
                     @if ($errors->any())
-                        <div role="alert" class="p-3.5 sm:p-4 rounded-xl text-xs sm:text-sm font-bold text-rose-800 bg-rose-50 border border-rose-200 space-y-1">
-                            @foreach ($errors->all() as $pesan)
-                                <div>{{ $pesan }}</div>
-                            @endforeach
+                        <div role="alert" class="p-3.5 sm:p-4 rounded-xl text-xs sm:text-sm font-bold text-rose-800 bg-rose-50 border-l-4 border-rose-500 flex items-start justify-between gap-2">
+                            <div class="space-y-1">
+                                @foreach ($errors->all() as $pesan)
+                                    <div>{{ $pesan }}</div>
+                                @endforeach
+                            </div>
+                            <button type="button" onclick="this.parentElement.style.display='none'" class="text-rose-700 hover:text-rose-900 font-black text-base cursor-pointer leading-none">&times;</button>
                         </div>
                     @endif
 
@@ -197,7 +201,7 @@
                                 </span>
                             </div>
                             <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-black uppercase bg-emerald-100 text-emerald-800 border border-emerald-200 shrink-0">
-                                Terkumpul {{ $mySubmission->submitted_at ? $mySubmission->submitted_at->format('d M Y, H:i') : '' }}
+                                Terkumpul {{ $mySubmission->submitted_at ? $mySubmission->submitted_at->translatedFormat('d M Y, H:i') . ' WITA' : '' }}
                             </span>
                         </div>
                     @endif
@@ -205,22 +209,22 @@
                     @if ($nilaiSaya)
                         <div class="bg-sky-50 border border-sky-200 rounded-xl p-4">
                             <div class="text-xs sm:text-sm font-black text-sky-900">
-                                Nilai: {{ rtrim(rtrim(number_format((float) $nilaiSaya->score, 2), '0'), '.') }} / {{ $assignment->max_score }}
+                                Grade: {{ rtrim(rtrim(number_format((float) $nilaiSaya->score, 2), '0'), '.') }} / {{ $assignment->max_score }}
                             </div>
                             @if ($nilaiSaya->feedback)
                                 <div class="text-xs sm:text-sm text-slate-700 mt-1.5 font-semibold leading-relaxed">{!! nl2br(e($nilaiSaya->feedback)) !!}</div>
                             @endif
-                            <div class="text-xs text-slate-500 mt-2 font-bold">Tugas yang sudah dinilai tidak dapat dikumpulkan ulang.</div>
+                            <div class="text-xs text-slate-500 mt-2 font-bold">Assignment yang sudah dinilai tidak dapat dikumpulkan ulang.</div>
                         </div>
                     @elseif ($ditutup)
                         <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs sm:text-sm font-bold text-amber-900">
-                            Batas waktu pengumpulan telah berakhir dan tugas ini tidak menerima pengumpulan terlambat.
+                            Deadline submission telah berakhir dan assignment ini tidak menerima pengumpulan terlambat.
                             Hubungi dosen pengampu bila memerlukan dispensasi.
                         </div>
                     @else
                         @if ($tenggatLewat)
                             <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 sm:p-3.5 text-xs sm:text-sm font-bold text-amber-900">
-                                Tenggat sudah lewat. Pengumpulan tetap diterima tetapi akan ditandai terlambat.
+                                Deadline sudah lewat. Submission tetap diterima tetapi akan ditandai Terlambat.
                             </div>
                         @endif
 
@@ -405,7 +409,7 @@
                                         </td>
                                         <td class="px-4 sm:px-6 py-3.5 text-xs sm:text-sm">
                                             <span class="font-bold text-slate-700">
-                                                {{ $s->submitted_at ? $s->submitted_at->format('d M Y, H:i') : '-' }}
+                                                {{ $s->submitted_at ? $s->submitted_at->translatedFormat('d M Y, H:i') . ' WITA' : '-' }}
                                             </span>
                                             @if($s->is_late)
                                                 <span class="ml-1.5 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-amber-100 text-amber-800 border border-amber-200">

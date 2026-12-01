@@ -132,7 +132,7 @@
                 <!-- Info Masa Berlaku & Aksi Cepat Dosen -->
                 <div class="relative z-10 mt-6 pt-5 border-t border-white/20 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                     <div class="text-sm font-semibold text-white">
-                        <div>Waktu Presensi: <strong>{{ $session->start_time->format('H:i') }} &ndash; {{ $session->expires_at->format('H:i') }} WIB</strong> ({{ $session->start_time->format('d M Y') }})</div>
+                        <div>Waktu Presensi: <strong>{{ $session->start_time->translatedFormat('H:i') }} &ndash; {{ $session->expires_at->translatedFormat('H:i') }} WITA</strong> ({{ $session->start_time->translatedFormat('d M Y') }})</div>
                         <div class="text-xs sm:text-sm text-sky-100 mt-0.5">
                             Status waktu: <strong>{{ $session->remainingTimeForHumans() }}</strong>
                         </div>
@@ -243,7 +243,7 @@
                                             {{ $row['student']->name }}
                                         </td>
                                         <td class="px-4 sm:px-6 py-3.5 text-slate-600 font-semibold text-xs sm:text-sm">
-                                            {{ $row['attended_at'] ? $row['attended_at']->format('H:i:s') . ' WIB' : '-' }}
+                                            {{ $row['attended_at'] ? $row['attended_at']->translatedFormat('H:i:s') . ' WITA' : '-' }}
                                         </td>
                                         <td class="px-4 sm:px-6 py-3.5">
                                             @php

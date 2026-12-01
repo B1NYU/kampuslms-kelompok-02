@@ -113,7 +113,7 @@
                 <!-- 3. Tugas Aktif -->
                 <a href="{{ route('dosen.tugas') }}" class="bg-white rounded-2xl p-5 border border-sky-100 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition duration-200 flex flex-col justify-between gap-3 group no-underline text-inherit">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Tugas Aktif</span>
+                        <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Assignment Aktif</span>
                         <div class="w-10 h-10 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center shrink-0 group-hover:bg-orange-500 group-hover:text-white transition duration-200">
                             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                 <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
@@ -126,7 +126,7 @@
                     <div>
                         <span class="text-3xl font-black text-slate-900 tracking-tight" id="statActiveAssignments">{{ $totalAssignments }}</span>
                         <div class="mt-2 text-xs font-bold text-orange-600 flex items-center gap-1 group-hover:gap-1.5 transition-all">
-                            <span>Dengan batas waktu</span>
+                            <span>Dengan deadline</span>
                             <span>&rarr;</span>
                         </div>
                     </div>
@@ -146,7 +146,7 @@
                     <div>
                         <span class="text-3xl font-black text-slate-900 tracking-tight" id="statPendingGrading">{{ $pendingGrading }}</span>
                         <div class="mt-2 text-xs font-bold text-red-600 flex items-center gap-1 group-hover:gap-1.5 transition-all">
-                            <span>Pengumpulan mahasiswa</span>
+                            <span>Submission mahasiswa</span>
                             <span>&rarr;</span>
                         </div>
                     </div>
@@ -165,7 +165,7 @@
                         </div>
                         <div>
                             <h4 class="text-sm font-black text-slate-900 leading-tight">Jadwal Perkuliahan Berikutnya</h4>
-                            <span class="text-xs font-bold text-slate-500 mt-0.5 inline-block">Senin, 08.00 - 10.30 WIB &bull; Lab Komputer 3 &bull; Pemrograman Web (SI-A)</span>
+                            <span class="text-xs font-bold text-slate-500 mt-0.5 inline-block">Senin, 08.00 - 10.30 WITA &bull; Lab Komputer 3 &bull; Pemrograman Web (SI-A)</span>
                         </div>
                     </div>
                     <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-600 border border-emerald-200/60 w-fit shrink-0">
