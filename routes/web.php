@@ -25,16 +25,12 @@ use App\Http\Controllers\SubmissionController;
 use Illuminate\Support\Facades\Route;
 
 
-Route::get('/', function () {
-    return view('welcome');
-});
-
-Route::get('/tentang', function () {
-    return view()->file(resource_path('views/mahasiswa/anggota.blade.php'));
-});
+// Rute statis memakai Route::view / Route::redirect (bukan closure) supaya `route:cache` jalan.
+Route::view('/', 'welcome');
+Route::view('/tentang', 'mahasiswa.anggota');
 
 // Autentikasi sungguhan (Auth::attempt). Halaman login = halaman utama ('/').
-Route::get('/login', fn () => redirect('/'))->name('login');
+Route::redirect('/login', '/')->name('login');
 Route::post('/login', [AuthController::class, 'login'])->middleware('guest')->name('login.attempt');
 
 // Lupa / reset kata sandi lewat email (dosen & mahasiswa). Nama 'password.reset' dipakai
@@ -73,9 +69,7 @@ Route::middleware('auth')->group(function () {
 
     // ===== Mahasiswa =====
     Route::middleware('role:mahasiswa')->prefix('mahasiswa')->name('mahasiswa.')->group(function () {
-        Route::get('/dashboard', function () {
-            return view()->file(resource_path('views/mahasiswa/mahasiswa.dashboard.blade.php'));
-        })->name('dashboard');
+        Route::view('/dashboard', 'mahasiswa.dashboard')->name('dashboard');
 
         Route::prefix('mata-kuliah')->name('mata-kuliah.')->group(function () {
             Route::get('/', [MahasiswaCourseController::class, 'index'])->name('index');
@@ -94,7 +88,7 @@ Route::middleware('auth')->group(function () {
             ->name('assignments.submissions.store');
 
         // Presensi Kelas Mahasiswa diarahkan ke mata kuliah
-        Route::get('/presensi', fn () => redirect()->route('mahasiswa.mata-kuliah.index')->with('info', 'Presensi dilakukan langsung pada halaman mata kuliah yang Anda ikuti.'))->name('presensi.index');
+        Route::get('/presensi', [MahasiswaCourseController::class, 'presensiRedirect'])->name('presensi.index');
         Route::post('/presensi', [MahasiswaAttendanceController::class, 'store'])
             ->middleware('throttle:10,1')
             ->name('presensi.store');
@@ -121,13 +115,7 @@ Route::middleware('auth')->group(function () {
 
     // ===== Dosen =====
     Route::middleware('role:dosen')->prefix('dosen')->name('dosen.')->group(function () {
-        Route::get('/dashboard', function () {
-            $path = resource_path('views/dosen/dosen.dashboard.blade.php');
-            if (file_exists($path)) {
-                return view()->file($path);
-            }
-            return view('dosen.dashboard');
-        })->name('dashboard');
+        Route::view('/dashboard', 'dosen.dashboard')->name('dashboard');
 
         // Presensi Kelas Dosen (berbasis kode unik dengan masa berlaku)
         Route::get('/presensi', [DosenAttendanceController::class, 'index'])->name('presensi.index');
@@ -173,13 +161,7 @@ Route::middleware('auth')->group(function () {
 
     // ===== Admin =====
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
-        Route::get('/dashboard', function () {
-            $path = resource_path('views/admin/admin.dashboard.blade.php');
-            if (file_exists($path)) {
-                return view()->file($path);
-            }
-            return view('admin.dashboard');
-        })->name('dashboard');
+        Route::view('/dashboard', 'admin.dashboard')->name('dashboard');
 
         Route::get('/pengguna', [AdminUserController::class, 'index'])->name('pengguna');
         Route::post('/pengguna', [AdminUserController::class, 'store'])->name('pengguna.store');
@@ -190,10 +172,6 @@ Route::middleware('auth')->group(function () {
         Route::post('/mata-kuliah', [AdminCourseController::class, 'store'])->name('matkul.store');
         Route::put('/mata-kuliah/{matkul}', [AdminCourseController::class, 'update'])->name('matkul.update');
         Route::delete('/mata-kuliah/{matkul}', [AdminCourseController::class, 'destroy'])->name('matkul.destroy');
-
-        Route::get('/pendaftaran', function () {
-            return view()->file(resource_path('views/admin/admin.pendaftaran.blade.php'));
-        })->name('pendaftaran');
 
         Route::get('/materi', [AdminMaterialController::class, 'index'])->name('materi');
         Route::post('/materi', [AdminMaterialController::class, 'store'])->name('materi.store');
