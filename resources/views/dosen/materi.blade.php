@@ -76,7 +76,7 @@
                             </div>
                             <div>
                                 <h2 class="text-base sm:text-lg font-black text-slate-900 leading-tight">Publikasi &amp; Distribusi Modul Perkuliahan</h2>
-                                <span class="text-xs text-slate-500 font-bold">Bagikan modul PDF, presentasi PPTX, atau tautan referensi</span>
+                                <span class="text-xs text-slate-500 font-bold">Bagikan modul PDF, presentasi PPTX, dokumen DOCX, atau tautan referensi</span>
                             </div>
                         </div>
                         <div class="flex items-center gap-2.5">
@@ -303,7 +303,7 @@
                                         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                                         <polyline points="14 2 14 8 20 8"></polyline>
                                     </svg>
-                                    <span>Berkas File (PDF / PPTX)</span>
+                                    <span>Berkas File (PDF / PPTX / DOCX)</span>
                                 </div>
                                 <div class="type-pill flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-bold text-slate-600 bg-white hover:border-sky-300 cursor-pointer transition [&.active]:border-sky-500 [&.active]:bg-sky-50 [&.active]:text-sky-600 [&.active]:shadow-xs" data-type="link">
                                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -316,18 +316,18 @@
                         </div>
 
                         <div id="fileUploadContainer">
-                            <label class="block text-xs font-black text-slate-700 mb-1.5">Unggah Berkas File (PDF / PPTX)</label>
+                            <label class="block text-xs font-black text-slate-700 mb-1.5">Unggah Berkas File (PDF / PPTX / DOCX)</label>
                             <div class="relative border-2 border-dashed border-sky-200 hover:border-sky-400 bg-sky-50/40 hover:bg-sky-50/70 rounded-2xl p-6 text-center transition flex flex-col items-center justify-center gap-2 cursor-pointer" id="materialDropzone">
                                 <svg class="w-8 h-8 text-sky-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                                     <polyline points="17 8 12 3 7 8"></polyline>
                                     <line x1="12" y1="3" x2="12" y2="15"></line>
                                 </svg>
-                                <span class="text-xs sm:text-sm font-bold text-slate-700" id="dropzoneText">Klik untuk memilih file PDF atau PPTX, atau seret berkas ke sini</span>
-                                <span class="text-[11px] font-semibold text-slate-400">Maksimal ukuran file: 50MB (Format PDF, PPT, PPTX)</span>
+                                <span class="text-xs sm:text-sm font-bold text-slate-700" id="dropzoneText">Klik untuk memilih file PDF, PPTX, atau DOCX, atau seret berkas ke sini</span>
+                                <span class="text-[11px] font-semibold text-slate-400">Maksimal ukuran file: 20 MB (Format PDF, PPT, PPTX, DOCX)</span>
 
                                 {{-- Input menutupi seluruh dropzone (transparan) --}}
-                                <input type="file" id="materialFileInput" name="file" accept=".pdf,.pptx,.ppt" title=" "
+                                <input type="file" id="materialFileInput" name="file" accept=".pdf,.pptx,.ppt,.docx" title=" "
                                        class="absolute inset-0 w-full h-full opacity-0 cursor-pointer block">
                             </div>
 
@@ -437,8 +437,8 @@
                         <div id="editFileContainer">
                             <label for="editMaterialFile" class="block text-xs font-black text-slate-700 mb-1.5">Ganti Berkas (opsional)</label>
                             <div id="editCurrentFile" class="text-xs text-slate-500 font-bold mb-1.5 truncate"></div>
-                            <input type="file" id="editMaterialFile" name="file" accept=".pdf,.pptx,.ppt" class="w-full px-3.5 py-2 text-xs text-slate-800 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-400">
-                            <span class="block text-[11px] text-slate-400 mt-1">Kosongkan jika tidak ingin mengganti berkas. Maks 50MB (PDF, PPT, PPTX).</span>
+                            <input type="file" id="editMaterialFile" name="file" accept=".pdf,.ppt,.pptx,.docx" class="w-full px-3.5 py-2 text-xs text-slate-800 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-400">
+                            <span class="block text-[11px] text-slate-400 mt-1">Kosongkan jika tidak ingin mengganti berkas. Maks 20 MB (PDF, PPT, PPTX, DOCX)</span>
                         </div>
 
                         <div id="editLinkContainer" style="display: none;">
