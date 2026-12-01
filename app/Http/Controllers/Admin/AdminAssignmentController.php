@@ -29,7 +29,8 @@ class AdminAssignmentController extends Controller
             'creator',
         ])
             ->withCount('submissions')
-            ->orderBy('due_at')
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
             ->paginate(10)
             ->withQueryString();
 
