@@ -5,7 +5,6 @@ namespace Database\Factories;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
 
 class UserFactory extends Factory
 {
@@ -18,7 +17,7 @@ class UserFactory extends Factory
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
-            'nim_nip' => 'USR-' . fake()->unique()->numerify('######'),
+            'nim_nip' => 'USR-'.fake()->unique()->numerify('######'),
         ];
     }
 
@@ -38,7 +37,7 @@ class UserFactory extends Factory
     public function admin(): static
     {
         return $this->state(fn () => [
-            'nim_nip' => 'ADMIN-' . fake()->unique()->numerify('###'),
+            'nim_nip' => 'ADMIN-'.fake()->unique()->numerify('###'),
         ])->afterCreating(function (User $user) {
             $user->role = 'admin';
             $user->save();
@@ -48,7 +47,7 @@ class UserFactory extends Factory
     public function dosen(): static
     {
         return $this->state(fn () => [
-            'nim_nip' => 'NIP-' . fake()->unique()->numerify('######'),
+            'nim_nip' => 'NIP-'.fake()->unique()->numerify('######'),
         ])->afterCreating(function (User $user) {
             $user->role = 'dosen';
             $user->save();

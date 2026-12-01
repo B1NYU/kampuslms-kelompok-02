@@ -17,15 +17,25 @@ class IdorTest extends TestCase
     use RefreshDatabase;
 
     private User $admin;
+
     private User $dosen;       // pengampu
+
     private User $dosenLain;
+
     private User $budi;        // mahasiswa terdaftar
+
     private User $siti;        // mahasiswa terdaftar
+
     private User $outsider;    // mahasiswa TIDAK terdaftar
+
     private Course $course;
+
     private Course $courseLain; // diampu dosenLain
+
     private Assignment $assignment;
+
     private Submission $subBudi;
+
     private Submission $subSiti;
 
     protected function setUp(): void

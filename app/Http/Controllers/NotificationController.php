@@ -38,19 +38,19 @@ class NotificationController extends Controller
             ->paginate(self::PER_HALAMAN)
             ->withQueryString()
             ->through(fn ($n) => [
-                'id'       => $n->id,
-                'message'  => (string) ($n->data['message'] ?? 'Notifikasi baru'),
-                'course'   => (string) ($n->data['course_name'] ?? ''),
-                'dibaca'   => $n->read_at !== null,
-                'has_url'  => $this->urlAman($n->data['url'] ?? null) !== null,
-                'time'     => $n->created_at->locale('id')->diffForHumans(),
-                'waktu'    => $n->created_at->locale('id')->translatedFormat('d M Y, H:i'),
+                'id' => $n->id,
+                'message' => (string) ($n->data['message'] ?? 'Notifikasi baru'),
+                'course' => (string) ($n->data['course_name'] ?? ''),
+                'dibaca' => $n->read_at !== null,
+                'has_url' => $this->urlAman($n->data['url'] ?? null) !== null,
+                'time' => $n->created_at->locale('id')->diffForHumans(),
+                'waktu' => $n->created_at->locale('id')->translatedFormat('d M Y, H:i'),
             ]);
 
         return view('notifications.index', [
             'notifications' => $notifications,
-            'filter'        => $filter,
-            'unreadCount'   => $user->unreadNotifications()->count(),
+            'filter' => $filter,
+            'unreadCount' => $user->unreadNotifications()->count(),
         ]);
     }
 
@@ -70,17 +70,17 @@ class NotificationController extends Controller
             ->limit(self::TAMPIL)
             ->get()
             ->map(fn ($n) => [
-                'id'      => $n->id,
+                'id' => $n->id,
                 'message' => (string) ($n->data['message'] ?? 'Notifikasi baru'),
-                'url'     => $this->urlAman($n->data['url'] ?? null),
-                'time'    => $n->created_at->locale('id')->diffForHumans(),
+                'url' => $this->urlAman($n->data['url'] ?? null),
+                'time' => $n->created_at->locale('id')->diffForHumans(),
             ])
             ->values();
 
         return response()
             ->json([
                 'unread_count' => $user->unreadNotifications()->count(),
-                'items'        => $items,
+                'items' => $items,
             ])
             ->header('Cache-Control', 'no-store, private');
     }

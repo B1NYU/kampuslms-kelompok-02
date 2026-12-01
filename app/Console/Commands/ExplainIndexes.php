@@ -30,12 +30,12 @@ class ExplainIndexes extends Command
         $this->info("Database: {$driver}");
 
         // Ambil id nyata dari data yang ada supaya query-nya relevan.
-        $courseId   = (int) (DB::table('assignments')->value('course_id') ?? 1);
+        $courseId = (int) (DB::table('assignments')->value('course_id') ?? 1);
         $lecturerId = (int) (DB::table('courses')->where('id', $courseId)->value('lecturer_id') ?? 1);
-        $userId     = (int) (DB::table('course_user')->where('course_id', $courseId)->value('user_id') ?? 1);
+        $userId = (int) (DB::table('course_user')->where('course_id', $courseId)->value('user_id') ?? 1);
 
         $assignmentIds = DB::table('assignments')->where('course_id', $courseId)->orderBy('id')->limit(2)->pluck('id')->map(fn ($v) => (int) $v)->all() ?: [1];
-        $studentIds    = DB::table('course_user')->where('course_id', $courseId)->orderBy('user_id')->limit(3)->pluck('user_id')->map(fn ($v) => (int) $v)->all() ?: [1];
+        $studentIds = DB::table('course_user')->where('course_id', $courseId)->orderBy('user_id')->limit(3)->pluck('user_id')->map(fn ($v) => (int) $v)->all() ?: [1];
 
         $aList = implode(',', $assignmentIds);
         $uList = implode(',', $studentIds);
@@ -53,7 +53,7 @@ class ExplainIndexes extends Command
         $tabel = [];
 
         foreach ($queries as [$no, $index, $sql]) {
-            $hasil = DB::select($prefix . $sql);
+            $hasil = DB::select($prefix.$sql);
             $tabel[] = [$no, $index, $this->ringkas($driver, $hasil)];
         }
 
@@ -75,7 +75,7 @@ class ExplainIndexes extends Command
 
         return match ($driver) {
             'mysql', 'mariadb' => collect($rows)->map(function ($r) {
-                $extra = ! empty($r['Extra']) ? ', Extra=' . $r['Extra'] : '';
+                $extra = ! empty($r['Extra']) ? ', Extra='.$r['Extra'] : '';
 
                 return sprintf(
                     '%s: type=%s, key=%s, rows=%s%s',

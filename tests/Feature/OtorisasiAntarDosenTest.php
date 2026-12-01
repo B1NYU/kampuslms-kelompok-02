@@ -32,11 +32,17 @@ class OtorisasiAntarDosenTest extends TestCase
     use RefreshDatabase;
 
     private User $admin;
+
     private User $dosen;        // pengampu $course
+
     private User $dosenLain;    // pengampu $courseLain, BUKAN pengampu $course
+
     private User $mhs;          // terdaftar di $course
+
     private User $outsider;     // tidak terdaftar di mana pun
+
     private Course $course;
+
     private Course $courseLain;
 
     protected function setUp(): void
@@ -45,13 +51,13 @@ class OtorisasiAntarDosenTest extends TestCase
         $this->withoutVite();
         Storage::fake('local');
 
-        $this->admin     = User::factory()->admin()->create();
-        $this->dosen     = User::factory()->dosen()->create();
+        $this->admin = User::factory()->admin()->create();
+        $this->dosen = User::factory()->dosen()->create();
         $this->dosenLain = User::factory()->dosen()->create();
-        $this->mhs       = User::factory()->mahasiswa()->create();
-        $this->outsider  = User::factory()->mahasiswa()->create();
+        $this->mhs = User::factory()->mahasiswa()->create();
+        $this->outsider = User::factory()->mahasiswa()->create();
 
-        $this->course     = Course::factory()->create(['lecturer_id' => $this->dosen->id, 'status' => 'active']);
+        $this->course = Course::factory()->create(['lecturer_id' => $this->dosen->id, 'status' => 'active']);
         $this->courseLain = Course::factory()->create(['lecturer_id' => $this->dosenLain->id, 'status' => 'active']);
         $this->course->students()->attach($this->mhs->id, ['enrolled_at' => now()]);
     }
@@ -59,13 +65,13 @@ class OtorisasiAntarDosenTest extends TestCase
     private function buatSesi(array $override = []): AttendanceSession
     {
         return AttendanceSession::create(array_merge([
-            'course_id'  => $this->course->id,
+            'course_id' => $this->course->id,
             'created_by' => $this->dosen->id,
-            'title'      => 'Pertemuan Uji',
-            'code'       => 'UJI001',
+            'title' => 'Pertemuan Uji',
+            'code' => 'UJI001',
             'start_time' => now(),
             'expires_at' => now()->addMinutes(30),
-            'is_active'  => true,
+            'is_active' => true,
         ], $override));
     }
 
@@ -74,9 +80,9 @@ class OtorisasiAntarDosenTest extends TestCase
     public function test_dosen_lain_tidak_bisa_mengunggah_materi_ke_mata_kuliah_dosen_lain(): void
     {
         $this->actingAs($this->dosenLain)->post(route('dosen.materi.store'), [
-            'course_id'    => $this->course->id,
-            'title'        => 'Materi Sisipan',
-            'type'         => 'link',
+            'course_id' => $this->course->id,
+            'title' => 'Materi Sisipan',
+            'type' => 'link',
             'external_url' => 'https://contoh.test/materi',
         ])->assertForbidden();
 
@@ -86,9 +92,9 @@ class OtorisasiAntarDosenTest extends TestCase
     public function test_dosen_pengampu_bisa_mengunggah_materi_tautan(): void
     {
         $this->actingAs($this->dosen)->post(route('dosen.materi.store'), [
-            'course_id'    => $this->course->id,
-            'title'        => 'Materi Resmi',
-            'type'         => 'link',
+            'course_id' => $this->course->id,
+            'title' => 'Materi Resmi',
+            'type' => 'link',
             'external_url' => 'https://contoh.test/materi',
         ])->assertRedirect(route('dosen.materi'));
 

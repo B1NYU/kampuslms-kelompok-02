@@ -61,12 +61,14 @@ class Material extends Model
         return Attribute::make(
             get: function () {
                 $bytes = $this->file_size;
-                if (! $bytes) return '0 B';
+                if (! $bytes) {
+                    return '0 B';
+                }
 
                 $units = ['B', 'KB', 'MB', 'GB'];
                 $i = floor(log($bytes, 1024));
 
-                return round($bytes / pow(1024, $i), 2) . ' ' . $units[$i];
+                return round($bytes / pow(1024, $i), 2).' '.$units[$i];
             }
         );
     }

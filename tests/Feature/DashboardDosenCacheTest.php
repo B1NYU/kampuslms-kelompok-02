@@ -23,8 +23,11 @@ class DashboardDosenCacheTest extends TestCase
     use RefreshDatabase;
 
     private User $dosen;
+
     private User $mhs1;
+
     private Course $course;
+
     private Submission $submission;
 
     protected function setUp(): void
@@ -33,8 +36,8 @@ class DashboardDosenCacheTest extends TestCase
         $this->withoutVite();
 
         $this->dosen = User::factory()->dosen()->create();
-        $this->mhs1  = User::factory()->mahasiswa()->create();
-        $mhs2        = User::factory()->mahasiswa()->create();
+        $this->mhs1 = User::factory()->mahasiswa()->create();
+        $mhs2 = User::factory()->mahasiswa()->create();
 
         $this->course = Course::factory()->create(['lecturer_id' => $this->dosen->id, 'status' => 'active']);
         foreach ([$this->mhs1, $mhs2] as $mhs) {
@@ -49,7 +52,7 @@ class DashboardDosenCacheTest extends TestCase
         // Satu pengumpulan yang belum dinilai.
         $this->submission = Submission::factory()->create([
             'assignment_id' => $tugas->id,
-            'user_id'       => $this->mhs1->id,
+            'user_id' => $this->mhs1->id,
         ]);
     }
 
@@ -131,7 +134,7 @@ class DashboardDosenCacheTest extends TestCase
 
         Grade::factory()->create([
             'submission_id' => $this->submission->id,
-            'graded_by'     => $this->dosen->id,
+            'graded_by' => $this->dosen->id,
         ]);
 
         // Cache tiga angka lain tidak disentuh, tetapi "perlu dinilai" langsung turun.

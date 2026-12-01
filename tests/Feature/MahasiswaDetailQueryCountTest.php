@@ -22,7 +22,9 @@ class MahasiswaDetailQueryCountTest extends TestCase
     use RefreshDatabase;
 
     private User $dosen;
+
     private User $mahasiswa;
+
     private Course $course;
 
     protected function setUp(): void

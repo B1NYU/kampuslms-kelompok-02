@@ -10,15 +10,15 @@ class AssignmentResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id'           => $this->id,
-            'course_id'    => $this->course_id,
-            'created_by'   => $this->created_by,
-            'title'        => $this->title,
+            'id' => $this->id,
+            'course_id' => $this->course_id,
+            'created_by' => $this->created_by,
+            'title' => $this->title,
             'instructions' => $this->instructions,
-            'due_at'       => $this->due_at?->toIso8601String(),
-            'max_score'    => $this->max_score,
-            'allow_late'   => (bool) $this->allow_late,
-            'status'       => $this->status,
+            'due_at' => $this->due_at?->toIso8601String(),
+            'max_score' => $this->max_score,
+            'allow_late' => (bool) $this->allow_late,
+            'status' => $this->status,
 
             // Dosen/admin: jumlah pengumpulan (withCount).
             'submissions_count' => $this->whenCounted('submissions'),
@@ -33,7 +33,7 @@ class AssignmentResource extends JsonResource
                     return match (true) {
                         $submission === null => 'belum',
                         $submission->is_late => 'terlambat',
-                        default              => 'terkumpul',
+                        default => 'terkumpul',
                     };
                 }
             ),

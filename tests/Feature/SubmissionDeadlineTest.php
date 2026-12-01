@@ -23,22 +23,22 @@ class SubmissionDeadlineTest extends TestCase
 
         $course = Course::factory()->create([
             'lecturer_id' => $dosen->id,
-            'status'      => 'active',
+            'status' => 'active',
         ]);
 
         // Daftarkan mahasiswa ke mata kuliah langsung via tabel pivot course_user
         DB::table('course_user')->insert([
-            'course_id'  => $course->id,
-            'user_id'    => $mahasiswa->id,
+            'course_id' => $course->id,
+            'user_id' => $mahasiswa->id,
             'created_at' => now(),
             'updated_at' => now(),
         ]);
 
         $assignment = Assignment::factory()->create([
-            'course_id'  => $course->id,
-            'status'     => 'published',
+            'course_id' => $course->id,
+            'status' => 'published',
             'allow_late' => $allowLate,
-            'due_at'     => $dueAt,
+            'due_at' => $dueAt,
         ]);
 
         return [$mahasiswa, $assignment];
@@ -71,8 +71,8 @@ class SubmissionDeadlineTest extends TestCase
         $responseWeb->assertSessionHas('success');
         $this->assertDatabaseHas('submissions', [
             'assignment_id' => $assignment->id,
-            'user_id'       => $mahasiswa->id,
-            'is_late'       => false,
+            'user_id' => $mahasiswa->id,
+            'is_late' => false,
         ]);
 
         // 2. Uji Jalur API (gunakan tugas kedua agar tidak kena aturan 1x submit)
@@ -122,7 +122,7 @@ class SubmissionDeadlineTest extends TestCase
         $responseWeb->assertForbidden();
         $this->assertDatabaseMissing('submissions', [
             'assignment_id' => $assignment->id,
-            'user_id'       => $mahasiswa->id,
+            'user_id' => $mahasiswa->id,
         ]);
 
         // 2. Uji Jalur API (harus ditolak 403 sesuai kontrak)
@@ -144,7 +144,7 @@ class SubmissionDeadlineTest extends TestCase
 
         $this->assertDatabaseMissing('submissions', [
             'assignment_id' => $assignment->id,
-            'user_id'       => $mahasiswa->id,
+            'user_id' => $mahasiswa->id,
         ]);
     }
 }

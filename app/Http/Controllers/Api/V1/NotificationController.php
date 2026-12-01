@@ -20,11 +20,11 @@ class NotificationController extends Controller
     public function index(Request $request): NotificationCollection
     {
         $request->validate([
-            'filter'   => ['nullable', Rule::in(['semua', 'belum'])],
+            'filter' => ['nullable', Rule::in(['semua', 'belum'])],
             'per_page' => ['nullable', 'integer', 'min:1', 'max:50'],
         ]);
 
-        $user    = $request->user();
+        $user = $request->user();
         $perPage = max(1, min(50, $request->integer('per_page', 15)));
 
         $query = $request->query('filter') === 'belum'

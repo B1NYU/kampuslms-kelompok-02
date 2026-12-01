@@ -33,9 +33,9 @@ class GradingController extends Controller
             ->whereHas('assignment', fn ($q) => $q->whereIn('course_id', $courseIds));
 
         $totalSubmissions = (clone $submissionsQuery)->count();
-        $totalGraded      = (clone $submissionsQuery)->whereHas('grade')->count();
-        $totalPending     = $totalSubmissions - $totalGraded;
-        $persenGraded     = $totalSubmissions > 0 ? (int) round(($totalGraded / $totalSubmissions) * 100) : 0;
+        $totalGraded = (clone $submissionsQuery)->whereHas('grade')->count();
+        $totalPending = $totalSubmissions - $totalGraded;
+        $persenGraded = $totalSubmissions > 0 ? (int) round(($totalGraded / $totalSubmissions) * 100) : 0;
 
         $allSubmissions = $submissionsQuery
             ->with(['assignment.course', 'student', 'grade'])
@@ -65,8 +65,8 @@ class GradingController extends Controller
             ['submission_id' => $submission->id],
             [
                 'graded_by' => $request->user()->id,
-                'score'     => $data['score'],
-                'feedback'  => $data['feedback'],
+                'score' => $data['score'],
+                'feedback' => $data['feedback'],
                 'graded_at' => now(),
             ]
         );
@@ -81,8 +81,8 @@ class GradingController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => 'Nilai dan feedback berhasil disimpan.',
-                'grade'   => [
-                    'score'    => (float) $grade->score,
+                'grade' => [
+                    'score' => (float) $grade->score,
                     'feedback' => $grade->feedback,
                 ],
             ]);

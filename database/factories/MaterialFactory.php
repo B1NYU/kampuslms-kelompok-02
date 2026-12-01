@@ -10,7 +10,7 @@ class MaterialFactory extends Factory
 {
     public function definition(): array
     {
-        $name = fake()->slug(3) . '.pdf';
+        $name = fake()->slug(3).'.pdf';
 
         return [
             'course_id' => Course::factory(),
@@ -19,7 +19,7 @@ class MaterialFactory extends Factory
             'title' => ucfirst(fake()->words(3, true)),
             'description' => fake()->optional(0.5)->sentence(),
             'type' => 'file',
-            'file_path' => 'materials/' . fake()->uuid() . '.pdf',
+            'file_path' => 'materials/'.fake()->uuid().'.pdf',
             'original_name' => $name,
             'file_size' => fake()->numberBetween(20_000, 2_000_000),
             'mime_type' => 'application/pdf',

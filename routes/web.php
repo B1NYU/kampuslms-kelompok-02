@@ -6,11 +6,10 @@ use App\Http\Controllers\Admin\AdminGradeController;
 use App\Http\Controllers\Admin\AdminMaterialController;
 use App\Http\Controllers\Admin\AdminStudentController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
-use App\Http\Controllers\AssignmentController;
 use App\Http\Controllers\AkunKataSandiController;
+use App\Http\Controllers\AssignmentController;
 use App\Http\Controllers\Auth\LupaKataSandiController;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\Dosen\AssignmentController as DosenAssignmentController;
 use App\Http\Controllers\Dosen\AttendanceController as DosenAttendanceController;
 use App\Http\Controllers\Dosen\GradingController;
@@ -21,9 +20,9 @@ use App\Http\Controllers\Mahasiswa\AttendanceController as MahasiswaAttendanceCo
 use App\Http\Controllers\Mahasiswa\MahasiswaCourseController;
 use App\Http\Controllers\Mahasiswa\RekapNilaiController as MahasiswaRekapNilaiController;
 use App\Http\Controllers\MaterialController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\SubmissionController;
 use Illuminate\Support\Facades\Route;
-
 
 // Rute statis memakai Route::view / Route::redirect (bukan closure) supaya `route:cache` jalan.
 Route::view('/', 'welcome');

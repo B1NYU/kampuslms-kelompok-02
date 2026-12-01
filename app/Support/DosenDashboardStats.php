@@ -47,10 +47,10 @@ class DosenDashboardStats
             $hitung = self::hitung($ids);
 
             return [
-                'courses'     => $courses->map(fn ($c) => $c->only(['id', 'code', 'name', 'sks']))->all(),
-                'courseIds'   => $ids,
-                'students'    => $hitung['students'],
-                'materials'   => $hitung['materials'],
+                'courses' => $courses->map(fn ($c) => $c->only(['id', 'code', 'name', 'sks']))->all(),
+                'courseIds' => $ids,
+                'students' => $hitung['students'],
+                'materials' => $hitung['materials'],
                 'assignments' => $hitung['assignments'],
             ];
         };
@@ -80,12 +80,12 @@ class DosenDashboardStats
         }
 
         return [
-            'courses'          => collect($data['courses'])->map(fn ($c) => (object) $c),
-            'totalStudents'    => $data['students'],
-            'totalMaterials'   => $data['materials'],
+            'courses' => collect($data['courses'])->map(fn ($c) => (object) $c),
+            'totalStudents' => $data['students'],
+            'totalMaterials' => $data['materials'],
             'totalAssignments' => $data['assignments'],
             // Tidak di-cache: lihat catatan di atas class.
-            'pendingGrading'   => self::perluDinilai($data['courseIds']),
+            'pendingGrading' => self::perluDinilai($data['courseIds']),
         ];
     }
 
@@ -142,13 +142,13 @@ class DosenDashboardStats
         return [
             // Unik: mahasiswa yang ikut dua mata kuliah dosen yang sama dihitung sekali.
             // Akun yang sudah dihapus (soft delete) tidak dihitung, sama seperti relasi students() sebelumnya.
-            'students'    => DB::table('course_user')
+            'students' => DB::table('course_user')
                 ->join('users', 'users.id', '=', 'course_user.user_id')
                 ->whereNull('users.deleted_at')
                 ->whereIn('course_user.course_id', $courseIds)
                 ->distinct()
                 ->count('course_user.user_id'),
-            'materials'   => Material::whereIn('course_id', $courseIds)->count(),
+            'materials' => Material::whereIn('course_id', $courseIds)->count(),
             'assignments' => Assignment::whereIn('course_id', $courseIds)->count(),
         ];
     }

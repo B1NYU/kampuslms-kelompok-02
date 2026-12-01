@@ -35,7 +35,7 @@ class AssignmentController extends Controller
     {
         Gate::authorize('viewAny', [Assignment::class, $course]);
 
-        return $this->page($course, new Assignment());
+        return $this->page($course, new Assignment);
     }
 
     /** Form tambah ada di halaman index; method ini menjaga route resource lama tetap valid. */
@@ -114,27 +114,27 @@ class AssignmentController extends Controller
     {
         $request->merge([
             'due_at' => $request->filled('due_date') && $request->filled('due_time')
-                ? $request->input('due_date') . ' ' . $request->input('due_time')
+                ? $request->input('due_date').' '.$request->input('due_time')
                 : $request->input('due_at'),
             'allow_late' => $request->boolean('allow_late'),
         ]);
 
         return $request->validate([
-            'session'      => ['nullable', 'integer', 'between:1,16'],
-            'title'        => ['required', 'string', 'max:255'],
+            'session' => ['nullable', 'integer', 'between:1,16'],
+            'title' => ['required', 'string', 'max:255'],
             'instructions' => ['required', 'string'],
-            'due_at'       => ['required', 'date'],
-            'max_score'    => ['required', 'integer', 'min:1', 'max:100'],
-            'allow_late'   => ['boolean'],
-            'status'       => ['required', Rule::in(['draft', 'published'])],
+            'due_at' => ['required', 'date'],
+            'max_score' => ['required', 'integer', 'min:1', 'max:100'],
+            'allow_late' => ['boolean'],
+            'status' => ['required', Rule::in(['draft', 'published'])],
         ], [], [
-            'session'      => 'pertemuan',
-            'title'        => 'judul tugas',
+            'session' => 'pertemuan',
+            'title' => 'judul tugas',
             'instructions' => 'instruksi',
-            'due_at'       => 'batas waktu',
-            'max_score'    => 'nilai maksimal',
-            'allow_late'   => 'boleh keterlambatan',
-            'status'       => 'status',
+            'due_at' => 'batas waktu',
+            'max_score' => 'nilai maksimal',
+            'allow_late' => 'boleh keterlambatan',
+            'status' => 'status',
         ]);
     }
 }

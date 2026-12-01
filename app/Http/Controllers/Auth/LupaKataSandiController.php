@@ -54,12 +54,12 @@ class LupaKataSandiController extends Controller
             }
         }
 
-        $menit = (int) config('auth.passwords.' . config('auth.defaults.passwords') . '.expire');
+        $menit = (int) config('auth.passwords.'.config('auth.defaults.passwords').'.expire');
 
         return redirect()->route('password.request')->with(
             'status',
-            "Jika akun dosen atau mahasiswa dengan data tersebut terdaftar, tautan atur ulang kata sandi "
-            . "telah dikirim ke email yang terdaftar. Periksa kotak masuk dan folder spam. Tautan berlaku {$menit} menit."
+            'Jika akun dosen atau mahasiswa dengan data tersebut terdaftar, tautan atur ulang kata sandi '
+            ."telah dikirim ke email yang terdaftar. Periksa kotak masuk dan folder spam. Tautan berlaku {$menit} menit."
         );
     }
 
@@ -81,12 +81,12 @@ class LupaKataSandiController extends Controller
         ]);
 
         $validator = Validator::make($request->all(), [
-            'token'    => ['required', 'string'],
-            'email'    => ['required', 'email'],
+            'token' => ['required', 'string'],
+            'email' => ['required', 'email'],
             'password' => ['required', 'confirmed', KataSandi::aturan()],
         ], KataSandi::pesan() + [
             'email.required' => 'Tautan tidak lengkap. Minta tautan reset baru.',
-            'email.email'    => 'Tautan tidak valid. Minta tautan reset baru.',
+            'email.email' => 'Tautan tidak valid. Minta tautan reset baru.',
         ]);
 
         if ($validator->fails()) {

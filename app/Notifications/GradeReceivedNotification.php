@@ -37,16 +37,16 @@ class GradeReceivedNotification extends Notification implements ShouldQueue
         $judul = $assignment->title;
 
         return [
-            'kind'          => 'grade_received',
+            'kind' => 'grade_received',
             'submission_id' => $this->submission->id,
             'assignment_id' => $assignment->id,
-            'course_name'   => $assignment->course->name,
-            'title'         => $judul,
-            'regraded'      => $this->regraded,
-            'message'       => $this->regraded
+            'course_name' => $assignment->course->name,
+            'title' => $judul,
+            'regraded' => $this->regraded,
+            'message' => $this->regraded
                 ? "Nilai tugas \"{$judul}\" diperbarui."
                 : "Nilai tugas \"{$judul}\" sudah keluar.",
-            'url'           => route('submissions.show', $this->submission, false),
+            'url' => route('submissions.show', $this->submission, false),
         ];
     }
 
@@ -54,7 +54,7 @@ class GradeReceivedNotification extends Notification implements ShouldQueue
     {
         Log::error('Notifikasi nilai gagal dikirim.', [
             'submission_id' => $this->submission->getKey(),
-            'error'         => $exception->getMessage(),
+            'error' => $exception->getMessage(),
         ]);
     }
 }

@@ -7,7 +7,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Str;
 
 class AttendanceSession extends Model
 {
@@ -125,10 +124,10 @@ class AttendanceSession extends Model
         }
 
         if ($this->isExpired()) {
-            return 'Kedaluwarsa ' . $this->expires_at->diffForHumans();
+            return 'Kedaluwarsa '.$this->expires_at->diffForHumans();
         }
 
-        return 'Berakhir ' . $this->expires_at->diffForHumans(['parts' => 2]);
+        return 'Berakhir '.$this->expires_at->diffForHumans(['parts' => 2]);
     }
 
     public function course(): BelongsTo

@@ -7,6 +7,7 @@ use App\Models\Submission;
 use App\Models\User;
 use App\Policies\Concerns\ChecksCourseAccess;
 use Illuminate\Auth\Access\Response;
+use Illuminate\Support\Carbon;
 
 /**
  * PENTING: jangan memasang Gate::before() "admin boleh semua" di aplikasi ini.
@@ -80,7 +81,7 @@ class SubmissionPolicy
         }
 
         // Pastikan due_at dibandingkan dalam format Carbon yang presisi
-        $dueAt = \Illuminate\Support\Carbon::parse($assignment->due_at);
+        $dueAt = Carbon::parse($assignment->due_at);
 
         if (now()->greaterThan($dueAt) && ! (bool) $assignment->allow_late) {
             return Response::deny('Batas waktu pengumpulan sudah lewat.');
@@ -88,7 +89,7 @@ class SubmissionPolicy
 
         if ($assignment->submissions()->where('user_id', $user->id)->exists()) {
             return Response::deny('Anda sudah mengumpulkan tugas ini dan pengumpulan tidak dapat diubah.');
-        }   
+        }
 
         return true;
     }

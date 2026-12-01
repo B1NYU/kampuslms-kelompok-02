@@ -41,13 +41,13 @@ class SubmissionController extends Controller
 
         try {
             $submission = $assignment->submissions()->create([
-                'user_id'       => $request->user()->id,
-                'file_path'     => $path,
+                'user_id' => $request->user()->id,
+                'file_path' => $path,
                 'original_name' => $file->getClientOriginalName(),
-                'file_size'     => $file->getSize(),
-                'note'          => $request->validated('note'),
-                'submitted_at'  => now(),
-                'is_late'       => now()->greaterThan($assignment->due_at),
+                'file_size' => $file->getSize(),
+                'note' => $request->validated('note'),
+                'submitted_at' => now(),
+                'is_late' => now()->greaterThan($assignment->due_at),
             ]);
         } catch (UniqueConstraintViolationException) {
             Storage::delete($path);

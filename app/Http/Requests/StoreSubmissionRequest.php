@@ -29,12 +29,12 @@ class StoreSubmissionRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'file.required'   => 'Pilih berkas jawaban yang akan dikumpulkan.',
-            'file.file'       => 'Berkas gagal diunggah. Ukurannya mungkin melebihi batas server.',
-            'file.mimes'      => 'Berkas harus berformat PDF, DOC, DOCX, ZIP, atau TXT.',
+            'file.required' => 'Pilih berkas jawaban yang akan dikumpulkan.',
+            'file.file' => 'Berkas gagal diunggah. Ukurannya mungkin melebihi batas server.',
+            'file.mimes' => 'Berkas harus berformat PDF, DOC, DOCX, ZIP, atau TXT.',
             'file.extensions' => 'Berkas harus berformat PDF, DOC, DOCX, ZIP, atau TXT.',
-            'file.max'        => 'Ukuran berkas maksimal 10 MB.',
-            'note.max'        => 'Catatan maksimal 1000 karakter.',
+            'file.max' => 'Ukuran berkas maksimal 10 MB.',
+            'note.max' => 'Catatan maksimal 1000 karakter.',
         ];
     }
 }

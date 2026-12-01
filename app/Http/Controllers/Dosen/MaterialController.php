@@ -35,7 +35,7 @@ class MaterialController extends Controller
 
     public function store(StoreMaterialRequest $request)
     {
-        $data   = $request->validated();
+        $data = $request->validated();
         $course = Course::findOrFail($data['course_id']);
 
         // Dosen pengampu, MK draft atau active (MK archived tidak boleh diubah).
@@ -43,20 +43,20 @@ class MaterialController extends Controller
 
         $payload = [
             'uploaded_by' => $request->user()->id,
-            'session'     => $data['session'] ?? null,
-            'title'       => $data['title'],
+            'session' => $data['session'] ?? null,
+            'title' => $data['title'],
             'description' => $data['description'] ?? null,
-            'type'        => $data['type'],
+            'type' => $data['type'],
         ];
 
         if ($data['type'] === 'file') {
             $file = $request->file('file');
 
             $payload['original_name'] = $file->getClientOriginalName();
-            $payload['file_size']     = $file->getSize();
-            $payload['mime_type']     = $file->getMimeType();
+            $payload['file_size'] = $file->getSize();
+            $payload['mime_type'] = $file->getMimeType();
             // Disk 'local' = privat (tidak bisa diakses lewat URL publik).
-            $payload['file_path']     = $file->store("materials/{$course->id}", 'local');
+            $payload['file_path'] = $file->store("materials/{$course->id}", 'local');
         } else {
             $payload['external_url'] = $data['external_url'];
         }
@@ -73,7 +73,7 @@ class MaterialController extends Controller
         Gate::authorize('update', $material);
 
         $rules = [
-            'title'       => ['required', 'string', 'max:255'],
+            'title' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string', 'max:2000'],
         ];
 
@@ -88,7 +88,7 @@ class MaterialController extends Controller
         $data = $request->validateWithBag('editMaterial', $rules);
 
         $payload = [
-            'title'       => $data['title'],
+            'title' => $data['title'],
             'description' => $data['description'] ?? null,
         ];
 
@@ -103,10 +103,10 @@ class MaterialController extends Controller
                     Storage::disk('local')->delete($material->file_path);
                 }
 
-                $payload['file_path']     = $newPath;
+                $payload['file_path'] = $newPath;
                 $payload['original_name'] = $file->getClientOriginalName();
-                $payload['file_size']     = $file->getSize();
-                $payload['mime_type']     = $file->getMimeType();
+                $payload['file_size'] = $file->getSize();
+                $payload['mime_type'] = $file->getMimeType();
             }
         } else {
             $payload['external_url'] = $data['external_url'];

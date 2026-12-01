@@ -15,7 +15,7 @@ class ResetKataSandi extends ResetPassword
 {
     protected function buildMailMessage($url): MailMessage
     {
-        $menit = (int) config('auth.passwords.' . config('auth.defaults.passwords') . '.expire');
+        $menit = (int) config('auth.passwords.'.config('auth.defaults.passwords').'.expire');
 
         return (new MailMessage)
             ->subject('Atur Ulang Kata Sandi KampusLMS')

@@ -32,13 +32,21 @@ class ApiV1EndpointBaruTest extends TestCase
     private const BASE = '/api/v1';
 
     private User $dosenA;
+
     private User $dosenB;
+
     private User $mhs;
+
     private User $mhs2;
+
     private User $outsider;
+
     private Course $courseA;
+
     private Course $courseB;
+
     private Assignment $published;
+
     private Assignment $draft;
 
     protected function setUp(): void
@@ -47,16 +55,16 @@ class ApiV1EndpointBaruTest extends TestCase
 
         Storage::fake();
 
-        $this->dosenA   = User::factory()->dosen()->create();
-        $this->dosenB   = User::factory()->dosen()->create();
-        $this->mhs      = User::factory()->mahasiswa()->create();
-        $this->mhs2     = User::factory()->mahasiswa()->create();
+        $this->dosenA = User::factory()->dosen()->create();
+        $this->dosenB = User::factory()->dosen()->create();
+        $this->mhs = User::factory()->mahasiswa()->create();
+        $this->mhs2 = User::factory()->mahasiswa()->create();
         $this->outsider = User::factory()->mahasiswa()->create();
 
         $this->courseA = Course::factory()->create(['lecturer_id' => $this->dosenA->id]);
         $this->courseB = Course::factory()->create(['lecturer_id' => $this->dosenB->id]);
         $this->courseA->students()->attach([
-            $this->mhs->id  => ['enrolled_at' => now()],
+            $this->mhs->id => ['enrolled_at' => now()],
             $this->mhs2->id => ['enrolled_at' => now()],
         ]);
 
@@ -72,7 +80,7 @@ class ApiV1EndpointBaruTest extends TestCase
     {
         $this->app['auth']->forgetGuards();
 
-        return ['Authorization' => 'Bearer ' . $user->createToken('test')->plainTextToken];
+        return ['Authorization' => 'Bearer '.$user->createToken('test')->plainTextToken];
     }
 
     private function berkas(string $nama = 'jawaban.pdf'): UploadedFile
@@ -84,12 +92,12 @@ class ApiV1EndpointBaruTest extends TestCase
 
     public function test_materi_tanpa_token_401(): void
     {
-        $this->getJson(self::BASE . "/courses/{$this->courseA->id}/materials")->assertStatus(401);
+        $this->getJson(self::BASE."/courses/{$this->courseA->id}/materials")->assertStatus(401);
     }
 
     public function test_materi_mahasiswa_tidak_terdaftar_dan_dosen_lain_mendapat_403(): void
     {
-        $url = self::BASE . "/courses/{$this->courseA->id}/materials";
+        $url = self::BASE."/courses/{$this->courseA->id}/materials";
 
         $this->getJson($url, $this->as($this->outsider))->assertForbidden();
         $this->getJson($url, $this->as($this->dosenB))->assertForbidden();
@@ -100,7 +108,7 @@ class ApiV1EndpointBaruTest extends TestCase
         Material::factory()->count(2)->create(['course_id' => $this->courseA->id]);
         Material::factory()->create(['course_id' => $this->courseB->id, 'uploaded_by' => $this->dosenB->id]);
 
-        $url = self::BASE . "/courses/{$this->courseA->id}/materials";
+        $url = self::BASE."/courses/{$this->courseA->id}/materials";
 
         $hitung = function () use ($url): int {
             $h = $this->as($this->mhs);
@@ -132,7 +140,7 @@ class ApiV1EndpointBaruTest extends TestCase
     public function test_materi_mk_draft_tidak_terbuka_bagi_mahasiswa_tetapi_terbuka_bagi_dosen_pengampu(): void
     {
         $this->courseA->update(['status' => 'draft']);
-        $url = self::BASE . "/courses/{$this->courseA->id}/materials";
+        $url = self::BASE."/courses/{$this->courseA->id}/materials";
 
         $this->getJson($url, $this->as($this->mhs))->assertForbidden();
         $this->getJson($url, $this->as($this->dosenA))->assertOk();
@@ -140,7 +148,7 @@ class ApiV1EndpointBaruTest extends TestCase
 
     public function test_materi_id_tidak_ada_404(): void
     {
-        $this->getJson(self::BASE . '/courses/999999/materials', $this->as($this->dosenA))
+        $this->getJson(self::BASE.'/courses/999999/materials', $this->as($this->dosenA))
             ->assertNotFound()->assertJson(['message' => 'Sumber daya tidak ditemukan.']);
     }
 
@@ -148,12 +156,12 @@ class ApiV1EndpointBaruTest extends TestCase
 
     public function test_daftar_pengumpulan_tanpa_token_401(): void
     {
-        $this->getJson(self::BASE . "/assignments/{$this->published->id}/submissions")->assertStatus(401);
+        $this->getJson(self::BASE."/assignments/{$this->published->id}/submissions")->assertStatus(401);
     }
 
     public function test_daftar_pengumpulan_mahasiswa_dan_dosen_lain_mendapat_403(): void
     {
-        $url = self::BASE . "/assignments/{$this->published->id}/submissions";
+        $url = self::BASE."/assignments/{$this->published->id}/submissions";
         $this->pengumpulan();   // ada data milik mahasiswa; tetap tidak boleh dibaca lewat endpoint ini
 
         // Kontrak: hanya dosen (pemilik). Mahasiswa, termasuk pemilik data, dan dosen lain: 403.
@@ -168,7 +176,7 @@ class ApiV1EndpointBaruTest extends TestCase
         Submission::factory()->create(['assignment_id' => $this->published->id, 'user_id' => $this->mhs2->id]);
         Grade::factory()->create(['submission_id' => $s1->id, 'graded_by' => $this->dosenA->id]);
 
-        $url = self::BASE . "/assignments/{$this->published->id}/submissions";
+        $url = self::BASE."/assignments/{$this->published->id}/submissions";
 
         $hitung = function () use ($url): int {
             $h = $this->as($this->dosenA);          // pembuatan token tidak ikut dihitung
@@ -200,7 +208,7 @@ class ApiV1EndpointBaruTest extends TestCase
     {
         $s = Submission::factory()->count(2)->create(['assignment_id' => $this->draft->id]);
 
-        $res = $this->getJson(self::BASE . "/assignments/{$this->draft->id}/submissions", $this->as($this->dosenA))
+        $res = $this->getJson(self::BASE."/assignments/{$this->draft->id}/submissions", $this->as($this->dosenA))
             ->assertOk()
             ->assertJsonCount(2, 'data')
             ->assertJsonPath('meta.total', 2);
@@ -212,12 +220,12 @@ class ApiV1EndpointBaruTest extends TestCase
 
     public function test_kumpul_tanpa_token_401(): void
     {
-        $this->postJson(self::BASE . "/assignments/{$this->published->id}/submissions")->assertStatus(401);
+        $this->postJson(self::BASE."/assignments/{$this->published->id}/submissions")->assertStatus(401);
     }
 
     public function test_kumpul_oleh_dosen_mendapat_403(): void
     {
-        $this->post(self::BASE . "/assignments/{$this->published->id}/submissions",
+        $this->post(self::BASE."/assignments/{$this->published->id}/submissions",
             ['file' => $this->berkas()], $this->as($this->dosenA) + ['Accept' => 'application/json'])
             ->assertForbidden();
     }
@@ -225,19 +233,19 @@ class ApiV1EndpointBaruTest extends TestCase
     public function test_kumpul_oleh_mahasiswa_tidak_terdaftar_403_sebelum_validasi(): void
     {
         // Tanpa file sama sekali: kalau validasi jalan dulu hasilnya 422, bukan 403.
-        $this->postJson(self::BASE . "/assignments/{$this->published->id}/submissions", [], $this->as($this->outsider))
+        $this->postJson(self::BASE."/assignments/{$this->published->id}/submissions", [], $this->as($this->outsider))
             ->assertForbidden();
     }
 
     public function test_kumpul_berhasil_201_dan_user_id_dipaksa_dari_token_bukan_dari_input(): void
     {
         $res = $this->post(
-            self::BASE . "/assignments/{$this->published->id}/submissions",
+            self::BASE."/assignments/{$this->published->id}/submissions",
             ['file' => $this->berkas(), 'note' => 'Halo', 'user_id' => $this->mhs2->id],   // upaya IDOR
             $this->as($this->mhs) + ['Accept' => 'application/json'],
         )->assertCreated()
-         ->assertJsonPath('data.assignment_id', $this->published->id)
-         ->assertJsonPath('data.is_late', false);
+            ->assertJsonPath('data.assignment_id', $this->published->id)
+            ->assertJsonPath('data.is_late', false);
 
         $this->assertArrayNotHasKey('file_path', $res->json('data'));
         $this->assertDatabaseHas('submissions', [
@@ -248,8 +256,8 @@ class ApiV1EndpointBaruTest extends TestCase
 
     public function test_kumpul_dua_kali_ditolak_403_dan_pengumpulan_pertama_tidak_berubah(): void
     {
-        $url = self::BASE . "/assignments/{$this->published->id}/submissions";
-        $h   = $this->as($this->mhs) + ['Accept' => 'application/json'];
+        $url = self::BASE."/assignments/{$this->published->id}/submissions";
+        $h = $this->as($this->mhs) + ['Accept' => 'application/json'];
 
         $this->post($url, ['file' => $this->berkas()], $h)->assertCreated();
         $this->post($url, ['file' => $this->berkas('lain.pdf')], $h)->assertForbidden();
@@ -259,8 +267,8 @@ class ApiV1EndpointBaruTest extends TestCase
 
     public function test_kumpul_validasi_berkas_422(): void
     {
-        $url = self::BASE . "/assignments/{$this->published->id}/submissions";
-        $h   = $this->as($this->mhs) + ['Accept' => 'application/json'];
+        $url = self::BASE."/assignments/{$this->published->id}/submissions";
+        $h = $this->as($this->mhs) + ['Accept' => 'application/json'];
 
         $this->post($url, [], $h)->assertStatus(422)->assertJsonValidationErrors('file');
         $this->post($url, ['file' => UploadedFile::fake()->create('malware.exe', 10)], $h)
@@ -269,7 +277,7 @@ class ApiV1EndpointBaruTest extends TestCase
 
     public function test_kumpul_ke_tugas_draft_ditolak_403(): void
     {
-        $this->post(self::BASE . "/assignments/{$this->draft->id}/submissions",
+        $this->post(self::BASE."/assignments/{$this->draft->id}/submissions",
             ['file' => $this->berkas()], $this->as($this->mhs) + ['Accept' => 'application/json'])
             ->assertForbidden();
     }
@@ -286,13 +294,13 @@ class ApiV1EndpointBaruTest extends TestCase
     public function test_nilai_tanpa_token_401(): void
     {
         $s = $this->pengumpulan();
-        $this->putJson(self::BASE . "/submissions/{$s->id}/grade", ['score' => 80, 'feedback' => 'ok'])->assertStatus(401);
+        $this->putJson(self::BASE."/submissions/{$s->id}/grade", ['score' => 80, 'feedback' => 'ok'])->assertStatus(401);
     }
 
     public function test_nilai_oleh_mahasiswa_403_dan_dosen_lain_403(): void
     {
-        $s    = $this->pengumpulan();
-        $url  = self::BASE . "/submissions/{$s->id}/grade";
+        $s = $this->pengumpulan();
+        $url = self::BASE."/submissions/{$s->id}/grade";
         $body = ['score' => 80, 'feedback' => 'ok'];
 
         $this->putJson($url, $body, $this->as($this->mhs))->assertForbidden();
@@ -305,15 +313,15 @@ class ApiV1EndpointBaruTest extends TestCase
         $s = $this->pengumpulan();
 
         // Body kosong: dosen lain tetap 403 (bukan 422).
-        $this->putJson(self::BASE . "/submissions/{$s->id}/grade", [], $this->as($this->dosenB))->assertForbidden();
+        $this->putJson(self::BASE."/submissions/{$s->id}/grade", [], $this->as($this->dosenB))->assertForbidden();
     }
 
     public function test_nilai_berhasil_201_lalu_nilai_ulang_200_menimpa_dan_batas_mengikuti_max_score(): void
     {
         Event::fake([SubmissionGraded::class]);
 
-        $s   = $this->pengumpulan();
-        $url = self::BASE . "/submissions/{$s->id}/grade";
+        $s = $this->pengumpulan();
+        $url = self::BASE."/submissions/{$s->id}/grade";
 
         // Nilai pertama = 201 Created; menilai ulang (menimpa) = 200.
         $this->putJson($url, ['score' => 85.5, 'feedback' => 'Bagus'], $this->as($this->dosenA))
@@ -342,7 +350,7 @@ class ApiV1EndpointBaruTest extends TestCase
         $s = $this->pengumpulan();
         $this->courseA->update(['status' => 'archived']);
 
-        $this->putJson(self::BASE . "/submissions/{$s->id}/grade", ['score' => 80, 'feedback' => 'ok'], $this->as($this->dosenA))
+        $this->putJson(self::BASE."/submissions/{$s->id}/grade", ['score' => 80, 'feedback' => 'ok'], $this->as($this->dosenA))
             ->assertForbidden();
     }
 
@@ -350,9 +358,9 @@ class ApiV1EndpointBaruTest extends TestCase
     {
         Event::fake([SubmissionGraded::class]);
 
-        $s   = $this->pengumpulan();
-        $url = self::BASE . "/submissions/{$s->id}/grade";
-        $b   = ['score' => 70, 'feedback' => 'Cukup'];
+        $s = $this->pengumpulan();
+        $url = self::BASE."/submissions/{$s->id}/grade";
+        $b = ['score' => 70, 'feedback' => 'Cukup'];
 
         $this->putJson($url, $b, $this->as($this->dosenA))->assertCreated();
         $this->putJson($url, $b, $this->as($this->dosenA))->assertOk();
@@ -365,16 +373,16 @@ class ApiV1EndpointBaruTest extends TestCase
     private function notifikasi(User $untuk, array $data = [], bool $dibaca = false): DatabaseNotification
     {
         return $untuk->notifications()->create([
-            'id'      => (string) Str::uuid(),
-            'type'    => 'App\\Notifications\\GradeReceivedNotification',
-            'data'    => $data + ['kind' => 'grade_received', 'message' => 'Nilai keluar', 'course_name' => 'MK A', 'rahasia' => 'JANGAN-BOCOR'],
+            'id' => (string) Str::uuid(),
+            'type' => 'App\\Notifications\\GradeReceivedNotification',
+            'data' => $data + ['kind' => 'grade_received', 'message' => 'Nilai keluar', 'course_name' => 'MK A', 'rahasia' => 'JANGAN-BOCOR'],
             'read_at' => $dibaca ? now() : null,
         ]);
     }
 
     public function test_daftar_notifikasi_tanpa_token_401(): void
     {
-        $this->getJson(self::BASE . '/notifications')->assertStatus(401);
+        $this->getJson(self::BASE.'/notifications')->assertStatus(401);
     }
 
     public function test_daftar_notifikasi_hanya_milik_sendiri_daftar_putih_dan_unread_count(): void
@@ -383,7 +391,7 @@ class ApiV1EndpointBaruTest extends TestCase
         $this->notifikasi($this->mhs, [], true);
         $orangLain = $this->notifikasi($this->mhs2);
 
-        $res = $this->getJson(self::BASE . '/notifications', $this->as($this->mhs))
+        $res = $this->getJson(self::BASE.'/notifications', $this->as($this->mhs))
             ->assertOk()
             ->assertJsonCount(2, 'data')
             ->assertJsonPath('meta.total', 2)
@@ -399,10 +407,10 @@ class ApiV1EndpointBaruTest extends TestCase
         $this->notifikasi($this->mhs);
         $this->notifikasi($this->mhs, [], true);
 
-        $this->getJson(self::BASE . '/notifications?filter=belum', $this->as($this->mhs))
+        $this->getJson(self::BASE.'/notifications?filter=belum', $this->as($this->mhs))
             ->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('data.0.is_read', false);
 
-        $this->getJson(self::BASE . '/notifications?filter=ngawur', $this->as($this->mhs))
+        $this->getJson(self::BASE.'/notifications?filter=ngawur', $this->as($this->mhs))
             ->assertStatus(422)->assertJsonValidationErrors('filter');
     }
 
@@ -410,7 +418,7 @@ class ApiV1EndpointBaruTest extends TestCase
     {
         $this->notifikasi($this->mhs, ['assignment_id' => 5, 'submission_id' => 9]);
 
-        $item = $this->getJson(self::BASE . '/notifications', $this->as($this->mhs))
+        $item = $this->getJson(self::BASE.'/notifications', $this->as($this->mhs))
             ->assertOk()->json('data.0');
 
         $this->assertSame(5, $item['assignment_id']);
@@ -426,14 +434,14 @@ class ApiV1EndpointBaruTest extends TestCase
     public function test_tandai_dibaca_tanpa_token_401(): void
     {
         $n = $this->notifikasi($this->mhs);
-        $this->postJson(self::BASE . "/notifications/{$n->id}/read")->assertStatus(401);
+        $this->postJson(self::BASE."/notifications/{$n->id}/read")->assertStatus(401);
     }
 
     public function test_tandai_dibaca_notifikasi_orang_lain_404_bukan_403_dan_tidak_berubah(): void
     {
         $milikDia = $this->notifikasi($this->mhs2);
 
-        $this->postJson(self::BASE . "/notifications/{$milikDia->id}/read", [], $this->as($this->mhs))
+        $this->postJson(self::BASE."/notifications/{$milikDia->id}/read", [], $this->as($this->mhs))
             ->assertNotFound();
 
         $this->assertNull($milikDia->fresh()->read_at);
@@ -443,8 +451,8 @@ class ApiV1EndpointBaruTest extends TestCase
     {
         $h = $this->as($this->mhs);
 
-        $this->postJson(self::BASE . '/notifications/bukan-uuid/read', [], $h)->assertNotFound();
-        $this->postJson(self::BASE . '/notifications/' . Str::uuid() . '/read', [], $h)->assertNotFound();
+        $this->postJson(self::BASE.'/notifications/bukan-uuid/read', [], $h)->assertNotFound();
+        $this->postJson(self::BASE.'/notifications/'.Str::uuid().'/read', [], $h)->assertNotFound();
     }
 
     public function test_tandai_dibaca_berhasil_200_dan_idempoten(): void
@@ -452,12 +460,12 @@ class ApiV1EndpointBaruTest extends TestCase
         $n = $this->notifikasi($this->mhs);
         $h = $this->as($this->mhs);
 
-        $this->postJson(self::BASE . "/notifications/{$n->id}/read", [], $h)
+        $this->postJson(self::BASE."/notifications/{$n->id}/read", [], $h)
             ->assertOk()->assertJsonPath('data.is_read', true);
 
         $this->assertNotNull($n->fresh()->read_at);
 
-        $this->postJson(self::BASE . "/notifications/{$n->id}/read", [], $h)->assertOk();
-        $this->getJson(self::BASE . '/notifications', $h)->assertJsonPath('meta.unread_count', 0);
+        $this->postJson(self::BASE."/notifications/{$n->id}/read", [], $h)->assertOk();
+        $this->getJson(self::BASE.'/notifications', $h)->assertJsonPath('meta.unread_count', 0);
     }
 }

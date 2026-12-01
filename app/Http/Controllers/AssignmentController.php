@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Assignment;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
@@ -19,7 +20,7 @@ class AssignmentController extends Controller
         if ($user->role === 'mahasiswa') {
             // Mahasiswa: hanya melihat pengumpulan milik sendiri
             $mySubmission = $assignment->submissions()->with('grade')->where('user_id', $user->id)->first();
-            $submissions = new \Illuminate\Pagination\LengthAwarePaginator([], 0, 10);
+            $submissions = new LengthAwarePaginator([], 0, 10);
         } else {
             // Dosen & Admin: melihat semua berkas pengumpulan mahasiswa
             $mySubmission = null;

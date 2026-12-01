@@ -14,11 +14,11 @@ class AuthController extends Controller
     {
         $data = $request->validate([
             'identifier' => ['required', 'string', 'max:255'],
-            'password'   => ['required', 'string'],
+            'password' => ['required', 'string'],
         ]);
 
         // Batasi percobaan login: 5 kali per menit per kombinasi identitas + IP.
-        $throttleKey = strtolower($data['identifier']) . '|' . $request->ip();
+        $throttleKey = strtolower($data['identifier']).'|'.$request->ip();
 
         if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
             $detik = RateLimiter::availableIn($throttleKey);

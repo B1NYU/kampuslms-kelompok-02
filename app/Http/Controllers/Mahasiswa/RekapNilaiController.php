@@ -33,13 +33,13 @@ class RekapNilaiController extends Controller
         $totalGraded = 0;
         $totalPercent = 0.0;
 
-        $rekap = $courses->through(function ($course) use ($student, &$totalGraded, &$totalPercent) {
+        $rekap = $courses->through(function ($course) use (&$totalGraded, &$totalPercent) {
             $items = [];
             $graded = 0;
             $sumPercent = 0.0;
 
             foreach ($course->assignments as $assignment) {
-                
+
                 $sub = $assignment->submissions->first();
                 $grade = $sub?->grade;
 
@@ -54,19 +54,19 @@ class RekapNilaiController extends Controller
                 }
 
                 $items[] = [
-                    'assignment'    => $assignment,
-                    'state'         => $state,
-                    'score'         => $grade ? (float) $grade->score : null,
-                    'late'          => (bool) $sub?->is_late,
+                    'assignment' => $assignment,
+                    'state' => $state,
+                    'score' => $grade ? (float) $grade->score : null,
+                    'late' => (bool) $sub?->is_late,
                     'submission_id' => $sub?->id,
                 ];
             }
 
             return [
-                'course'  => $course,
-                'items'   => $items,
-                'graded'  => $graded,
-                'total'   => count($items),
+                'course' => $course,
+                'items' => $items,
+                'graded' => $graded,
+                'total' => count($items),
                 'average' => $graded > 0 ? round($sumPercent / $graded, 1) : null,
             ];
         });
