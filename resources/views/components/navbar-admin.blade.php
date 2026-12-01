@@ -1,24 +1,22 @@
 <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-sky-100 shadow-sm">
     <!-- [RESPONSIVE-MOBILE] Container Navbar Admin Responsif & Anti-Tabrakan -->
-    <div class="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-6 xl:px-9 h-16 flex items-center justify-between gap-2 sm:gap-3">
-        <!-- Kiri: Brand + Menu Navigasi Admin -->
-        <div class="flex items-center gap-3 lg:gap-4 xl:gap-6 min-w-0">
-            <!-- Brand Logo -->
-            <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 shrink-0 text-decoration-none group">
-                <svg width="28" height="28" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="group-hover:scale-105 transition-transform duration-200">
-                    <circle cx="16" cy="20" r="11" stroke="#039FFA" stroke-width="3.5" fill="none" opacity="0.95" />
-                    <circle cx="24" cy="20" r="11" stroke="#F9B804" stroke-width="3.5" fill="none" opacity="0.95" />
-                </svg>
-                <div class="flex flex-col shrink-0">
-                    <span class="text-sm font-black text-slate-900 tracking-wider leading-none">KampusLMS</span>
-                    <span class="text-[9px] font-extrabold tracking-widest uppercase bg-gradient-to-r from-[#039FFA] to-[#32B3F1] text-white px-2 py-0.5 rounded-full w-fit mt-1 leading-none shadow-sm">
-                        PORTAL ADMIN
-                    </span>
-                </div>
-            </a>
+    <div class="w-full max-w-[1600px] mx-auto px-3 sm:px-5 lg:px-4 xl:px-6 2xl:px-8 h-16 flex items-center justify-between gap-2">
+        <!-- Kiri: Brand Logo -->
+        <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 shrink-0 text-decoration-none group">
+            <svg width="28" height="28" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="group-hover:scale-105 transition-transform duration-200">
+                <circle cx="16" cy="20" r="11" stroke="#039FFA" stroke-width="3.5" fill="none" opacity="0.95" />
+                <circle cx="24" cy="20" r="11" stroke="#F9B804" stroke-width="3.5" fill="none" opacity="0.95" />
+            </svg>
+            <div class="flex flex-col shrink-0">
+                <span class="text-sm font-black text-slate-900 tracking-wider leading-none">KampusLMS</span>
+                <span class="text-[9px] font-extrabold tracking-widest uppercase bg-gradient-to-r from-[#039FFA] to-[#32B3F1] text-white px-2 py-0.5 rounded-full w-fit mt-1 leading-none shadow-sm">
+                    PORTAL ADMIN
+                </span>
+            </div>
+        </a>
 
-            <!-- Navigation Menu Admin (Tanpa Horizontal Scrollbar) -->
-            <ul class="hidden lg:flex items-center gap-0.5 xl:gap-1 list-none m-0 p-0">
+        <!-- Tengah: Navigation Menu Admin (Seimbang di antara Brand dan Profil) -->
+        <ul class="hidden lg:flex items-center justify-center gap-0.5 2xl:gap-1 list-none m-0 p-0">
                 @php
                     $navItems = [
                         ['route' => 'admin.dashboard', 'is_active' => request()->is('admin/dashboard'), 'label' => 'Dashboard', 'icon' => 'dashboard'],
@@ -35,7 +33,7 @@
                     <li>
                         <!-- [RESPONSIVE-MOBILE] Nav item admin: teks rapi dan icon hidden pada lg, tampil di xl -->
                         <a href="{{ $item['route'] ? route($item['route']) : $item['url'] }}" 
-                           class="flex items-center gap-1 xl:gap-1.5 px-1.5 xl:px-2.5 py-1.5 rounded-lg text-[11px] xl:text-xs transition duration-150 whitespace-nowrap {{ $item['is_active'] ? 'bg-sky-50 text-[#039FFA] font-extrabold shadow-sm' : 'text-slate-600 hover:text-[#039FFA] hover:bg-sky-50/60 font-bold' }}">
+                           class="flex items-center gap-1 2xl:gap-1.5 px-1.5 xl:px-2 2xl:px-2.5 py-1.5 rounded-lg text-[11px] xl:text-xs transition duration-150 whitespace-nowrap {{ $item['is_active'] ? 'bg-sky-50 text-[#039FFA] font-extrabold shadow-sm' : 'text-slate-600 hover:text-[#039FFA] hover:bg-sky-50/60 font-bold' }}">
                             @if ($item['icon'] === 'dashboard')
                                 <svg class="hidden xl:block w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect>
@@ -69,8 +67,7 @@
                         </a>
                     </li>
                 @endforeach
-            </ul>
-        </div>
+        </ul>
 
         <!-- Kanan: Identitas Admin dengan Menu Dropdown Keluar + Tombol Hamburger Mobile -->
         <div class="flex items-center gap-2 sm:gap-3 shrink-0">
@@ -87,7 +84,7 @@
                     <div class="w-7 h-7 rounded-full bg-gradient-to-br from-[#039FFA] to-[#32B3F1] text-white flex items-center justify-center text-xs font-black shrink-0 shadow-sm">
                         {{ $initials }}
                     </div>
-                    <div class="hidden sm:flex flex-col leading-tight max-w-[100px] xl:max-w-[150px]">
+                    <div class="hidden sm:flex flex-col leading-tight max-w-[100px] xl:max-w-[145px] 2xl:max-w-[160px]">
                         <span class="text-xs font-extrabold text-slate-800 leading-tight truncate">{{ $adminName }}</span>
                         <span class="text-[10px] font-bold text-[#F96305] leading-none mt-0.5 truncate">Akses Penuh Sistem</span>
                     </div>
