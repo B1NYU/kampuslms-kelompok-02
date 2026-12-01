@@ -23,8 +23,8 @@ class StoreMaterialRequest extends FormRequest
                 'required_if:type,file',
                 'nullable',
                 'file',
-                'mimes:pdf,ppt,pptx',
-                'mimetypes:application/pdf,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/zip',
+                'mimes:pdf,ppt,pptx,docx',
+                'mimetypes:application/pdf,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/zip',
                 'max:20480'
             ],
             'external_url' => ['required_if:type,link', 'nullable', 'url:http,https', 'max:255'],
@@ -35,10 +35,10 @@ class StoreMaterialRequest extends FormRequest
     {
         return [
             'title.required'           => 'Judul materi wajib diisi.',
-            'file.required_if'         => 'Pilih berkas PDF/PPTX yang akan diunggah.',
-            'file.mimes'               => 'Berkas harus berformat PDF, PPT, atau PPTX.',
-            'file.mimetypes'           => 'Format berkas tidak dikenali. Harap unggah berkas PDF, PPT, atau PPTX.',
-            'file.max'                 => 'Ukuran berkas maksimal 50 MB.',
+            'file.required_if'         => 'Pilih berkas PDF, PPT, PPTX, atau DOCX yang akan diunggah.',
+            'file.mimes'               => 'Berkas harus berformat PDF, PPT, PPTX, atau DOCX.',
+            'file.mimetypes'           => 'Format berkas tidak dikenali. Harap unggah berkas PDF, PPT, PPTX, atau DOCX.',
+            'file.max'                 => 'Ukuran berkas maksimal 20 MB.',
             'file.uploaded'            => 'Berkas gagal diunggah. Ukurannya mungkin melebihi batas server (upload_max_filesize).',
             'external_url.required_if' => 'URL tautan wajib diisi.',
             'external_url.url'         => 'URL harus diawali http:// atau https://.',
