@@ -356,9 +356,6 @@
                         </svg>
                         <p class="text-sm font-extrabold text-slate-700">Belum ada assignment.</p>
                         <p class="text-xs text-slate-500 mt-1 max-w-sm">Klik 'Buat Assignment Baru' untuk mulai menambahkan penugasan pada mata kuliah.</p>
-                        <button type="button" class="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-xs text-white bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-600 hover:to-sky-700 shadow-xs cursor-pointer transition-all" onclick="document.getElementById('btnOpenAddModal').click()">
-                            Buat Assignment Baru
-                        </button>
                     </div>
                 @endforelse
 

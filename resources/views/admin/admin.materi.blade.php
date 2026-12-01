@@ -321,11 +321,6 @@
                         </svg>
                         <p class="text-sm font-extrabold text-slate-700">Belum ada materi perkuliahan.</p>
                         <p class="text-xs text-slate-500 mt-1 max-w-sm">Klik 'Unggah Materi Baru' untuk mulai menambahkan dokumen atau tautan pembelajaran.</p>
-                        @can('create', [\App\Models\Material::class, null])
-                            <button type="button" class="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-600 hover:to-sky-700 transition-all cursor-pointer shadow-xs" onclick="document.getElementById('btnOpenUploadMaterialModal').click()">
-                                Unggah Materi Baru
-                            </button>
-                        @endcan
                     </div>
                 @endforelse
 
